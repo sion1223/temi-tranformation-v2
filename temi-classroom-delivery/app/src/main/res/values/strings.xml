@@ -29,7 +29,7 @@
     <string name="setting_voice_mode">음성 활성화 방식</string>
     <string name="voice_mode_tap">버튼을 눌러 원음 LLM 라우팅</string>
     <string name="voice_mode_hold">길게 눌러 원음 LLM 라우팅</string>
-    <string name="voice_mode_temi">‘Hey temi’ 또는 버튼으로 원음 LLM 라우팅</string>
+    <string name="voice_mode_temi">‘하이 테미’ 또는 버튼으로 원음 LLM 라우팅</string>
     <string name="setting_basket_integration">ESP32/Arduino 바구니 연동</string>
     <string name="basket_url_hint">Arduino 주소 (현재 http://192.168.105.177)</string>
     <string name="basket_device_id_hint">장치 ID (예: basket-01)</string>

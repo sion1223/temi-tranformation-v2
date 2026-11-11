@@ -89,6 +89,7 @@ class MainActivity : AppCompatActivity() {
             robot = Robot.getInstance(),
             onActivated = { requestMicrophoneStart(resumeAfterPermission = true) },
             onStatus = viewModel::updateVoiceStatus,
+            log = (application as TemiDeliveryApplication).container.voiceLog::record,
         )
         binding.spinnerVoiceMode.adapter = ArrayAdapter(
             this,
@@ -200,6 +201,7 @@ class MainActivity : AppCompatActivity() {
                 launch { viewModel.uiState.collect(::render) }
                 launch { headController.state.collect(::renderHeadControl) }
                 launch { autoRoam.state.collect(modeController::onRoamState) }
+                launch { container.speechOutput.activity.collect(modeController::onSpeechActivity) }
                 launch {
                     while (true) {
                         modeController.onClockTick()

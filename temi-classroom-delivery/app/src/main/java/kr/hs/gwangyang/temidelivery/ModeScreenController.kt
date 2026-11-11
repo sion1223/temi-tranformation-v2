@@ -42,6 +42,8 @@ class ModeScreenController(
     private var lastTouchAt = SystemClock.elapsedRealtime()
     private var ui: DeliveryUiState? = null
     private var roam = AutoRoamState()
+    private var speech = SpeechActivity()
+    private var stage: VoiceStage? = null
     private var mode = RobotMode.IDLE
     private val clock = SimpleDateFormat("HH:mm", Locale.KOREA)
 
@@ -86,6 +88,22 @@ class ModeScreenController(
     fun onRoamState(state: AutoRoamState) {
         roam = state
         render()
+    }
+
+    fun onSpeechActivity(activity: SpeechActivity) {
+        speech = activity
+        render()
+    }
+
+    /** The conversation step to show; null when temi is neither hearing nor answering anyone. */
+    private fun voiceStage(state: DeliveryUiState): VoiceStage? = when {
+        state.voiceInput.isRecording -> VoiceStage.HEARING
+        state.voiceInput.isTranscribing -> VoiceStage.THINKING
+        // Delivery announcements are spoken too; those must not hide the delivery screen.
+        state.mission.phase.isMissionBusy() -> null
+        speech.stage == SpeechStage.MAKING_VOICE -> VoiceStage.MAKING_VOICE
+        speech.stage == SpeechStage.SPEAKING -> VoiceStage.SPEAKING
+        else -> null
     }
 
     /** Called every few seconds for the clock and the admin timeout. */
@@ -134,8 +152,8 @@ class ModeScreenController(
 
     private fun render() {
         val state = ui ?: return
-        val listening = state.voiceInput.isRecording || state.voiceInput.isTranscribing
-        mode = robotModeOf(state.mission.phase, listening, roam.phase, roam.battery?.charging == true)
+        stage = voiceStage(state)
+        mode = robotModeOf(state.mission.phase, stage != null, roam.phase, roam.battery?.charging == true)
         val accent = color(mode.colorRes)
         val content = content(state)
 
@@ -143,7 +161,7 @@ class ModeScreenController(
             modeSymbol.backgroundTintList = ColorStateList.valueOf(accent)
             ivModeIcon.setImageResource(mode.iconRes)
             tvModeEyebrow.setTextColor(accent)
-            tvModeTitle.setText(mode.titleRes)
+            tvModeTitle.setText(stage?.takeIf { mode == RobotMode.LISTENING }?.titleRes ?: mode.titleRes)
             tvModeDescription.text = content.description
             tvModeProgressLabel.text = content.label
             tvModeProgressDetail.text = content.detail
@@ -187,7 +205,7 @@ class ModeScreenController(
             if (seconds != null) {
                 ModeContent(roam.message, "순찰 시작까지", "${seconds}초", percentOf(IDLE_SECONDS - seconds, IDLE_SECONDS))
             } else {
-                ModeContent(roam.message, "화면을 누르거나 “Hey temi”라고 불러 주세요", "", 0)
+                ModeContent(roam.message, "화면을 누르거나 “하이 테미”라고 불러 주세요", "", 0)
             }
         }
 
@@ -205,7 +223,15 @@ class ModeScreenController(
             ModeContent(state.mission.message, "배부 $done / $total", who, percentOf(done, total))
         }
 
-        RobotMode.LISTENING -> ModeContent(state.voiceInput.status, "말씀하세요", "", 100)
+        RobotMode.LISTENING -> {
+            val heard = state.voiceInput.transcript?.let { "들은 말: “$it”" }.orEmpty()
+            when (stage) {
+                VoiceStage.THINKING -> ModeContent("들은 말을 글로 바꾸고 무엇을 할지 정하고 있어요", "잠시만 기다려 주세요", "2 / 4", 50)
+                VoiceStage.MAKING_VOICE -> ModeContent(speech.text, heard.ifEmpty { "답할 목소리를 만들고 있어요" }, "3 / 4", 75)
+                VoiceStage.SPEAKING -> ModeContent(speech.text, heard.ifEmpty { "temi가 말하고 있어요" }, "4 / 4", 100)
+                else -> ModeContent("지금 말씀하세요. 말이 끝나면 알아서 멈춰요", "듣는 중", "1 / 4", 25)
+            }
+        }
 
         RobotMode.CHARGING -> {
             val percent = roam.battery?.percent ?: 0
@@ -238,6 +264,13 @@ class ModeScreenController(
 
         fun percentOf(part: Int, whole: Int) = if (whole <= 0) 0 else (part * 100 / whole).coerceIn(0, 100)
     }
+}
+
+private enum class VoiceStage(@StringRes val titleRes: Int) {
+    HEARING(R.string.mode_title_listening),
+    THINKING(R.string.mode_title_thinking),
+    MAKING_VOICE(R.string.mode_title_making_voice),
+    SPEAKING(R.string.mode_title_speaking),
 }
 
 @get:ColorRes
