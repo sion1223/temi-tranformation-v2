@@ -39,9 +39,9 @@ object SupplyGuideClientFactory {
                 voiceRoutingGateway = BazeVoiceRoutingGateway(baze),
                 speechSynthesisGateway = BazeSpeechSynthesisGateway(baze),
                 voiceRoutingEnabled = true,
-                voiceRoutingStatusMessage = "Soniox 음성 인식 · Gemini 답변·음성 사용 가능 (PC 불필요)",
+                voiceRoutingStatusMessage = "Gemini 받아쓰기 · 답변·음성 사용 가능 (PC 불필요)",
                 enabled = true,
-                statusMessage = "로봇 직접 연결 · Soniox + Gemini (PC 서버 불필요)",
+                statusMessage = "로봇 직접 연결 · Gemini (PC 서버 불필요)",
             )
         }
 
