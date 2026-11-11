@@ -157,16 +157,35 @@ class AutoRoamControllerTest {
     }
 
     @Test
-    fun `losing the screen mid-drive three times halts patrol`() {
-        clock = 60_000
-        repeat(3) {
-            roam.tick()
-            roam.setForeground(false)
-            roam.setForeground(true)
-            clock += 60_000
+    fun `temi covering the app mid-drive keeps the leg but blocks the next one`() {
+        clock = 60_000; roam.tick()
+        roam.setForeground(false)
+        assertEquals(0, robot.stops)
+
+        roam.onNavigationEvent(event("배부1", NavigationStatus.COMPLETE))
+        clock = 200_000; roam.tick()
+        assertEquals(listOf("배부1"), robot.goTos)
+
+        roam.setForeground(true)
+        clock = 260_000; roam.tick()
+        assertEquals(listOf("배부1", "배부2"), robot.goTos)
+    }
+
+    @Test
+    fun `a leg with no result from temi times out, stops the robot and counts as a failure`() {
+        clock = 60_000; roam.tick()
+        clock = 359_000; roam.tick()
+        assertEquals(0, robot.stops)
+
+        clock = 360_000; roam.tick()
+        assertEquals(1, robot.stops)
+        assertEquals(RoamPhase.WAITING, roam.state.value.phase)
+
+        repeat(2) {
+            clock += 60_000; roam.tick()
+            clock += 300_000; roam.tick()
         }
-        roam.tick()
-        assertEquals(3, robot.goTos.size)
+        assertEquals(3, robot.stops)
         assertEquals(RoamPhase.HALTED, roam.state.value.phase)
     }
 

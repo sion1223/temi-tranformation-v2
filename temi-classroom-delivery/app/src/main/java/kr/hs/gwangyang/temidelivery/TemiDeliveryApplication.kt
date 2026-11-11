@@ -93,8 +93,9 @@ class AppContainer(application: Application) {
         // so poll as well; the low-battery return must not depend on a change event arriving.
         applicationScope.launch {
             while (true) {
-                runCatching { robot.batteryData }.getOrNull()?.let { autoRoam.onBattery(it.toStatus()) }
-                delay(BATTERY_POLL_MILLIS)
+                val data = runCatching { robot.batteryData }.getOrNull()
+                data?.let { autoRoam.onBattery(it.toStatus()) }
+                delay(if (data == null) BATTERY_RETRY_MILLIS else BATTERY_POLL_MILLIS)
             }
         }
         robot.addOnBatteryStatusChangedListener(object : OnBatteryStatusChangedListener {
@@ -121,5 +122,6 @@ class AppContainer(application: Application) {
 
     private companion object {
         const val BATTERY_POLL_MILLIS = 15_000L
+        const val BATTERY_RETRY_MILLIS = 2_000L
     }
 }

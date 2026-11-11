@@ -28,6 +28,8 @@ data class AutoRoamConfig(
     /** While charging, temi waits on the charger until it reaches this level. */
     val resumeBatteryPercent: Int = 40,
     val speed: DeliverySpeed = DeliverySpeed.VERY_SLOW,
+    /** A leg with neither COMPLETE nor ABORT after this long is treated as failed and stopped. */
+    val legTimeoutMillis: Long = 300_000L,
 )
 
 enum class RoamPhase {
@@ -89,6 +91,7 @@ class AutoRoamController(
     private var nextIndex = 0
     private var consecutiveAborts = 0
     private var offMap = false
+    private var legStartedAt: Long? = null
 
     fun start(scope: CoroutineScope) {
         scope.launch { robot.navigationEvents.collect(::onNavigationEvent) }
@@ -108,12 +111,13 @@ class AutoRoamController(
         tick()
     }
 
+    /**
+     * temi's own screens (navigation billboard, "can't reach" dialog) can cover the app while a
+     * patrol leg runs, so losing the screen only blocks the next leg. The current leg keeps its
+     * target and ends through temi's COMPLETE/ABORT event or the leg timeout.
+     */
     fun setForeground(value: Boolean) {
         foreground = value
-        // temi covers the app with its own "can't reach" dialog when a goTo is refused, so losing
-        // the screen mid-drive counts as a failed move; otherwise patrol would retry forever.
-        if (!value && (moving || goingHome)) recordFailedMove("temi가 이동하지 못해서 순찰을 멈췄어요")
-        if (!value) yieldControl(stopRobot = true)
         lastActivityAt = now()
         tick()
     }
@@ -170,6 +174,13 @@ class AutoRoamController(
     }
 
     fun tick() {
+        val started = legStartedAt
+        if ((moving || goingHome) && started != null && now() - started >= config.legTimeoutMillis) {
+            // No COMPLETE or ABORT from temi: stop rather than drive on unobserved.
+            yieldControl(stopRobot = true)
+            recordFailedMove("temi가 이동을 끝내지 못해서 순찰을 멈췄어요")
+            lastActivityAt = now()
+        }
         val ready = robot.isReady.value
         val blocked = !foreground || listening || adminOpen || missionBusy || !ready
         val dwell = dwellUntil
@@ -215,6 +226,7 @@ class AutoRoamController(
             NavigationStatus.COMPLETE -> {
                 consecutiveAborts = 0
                 moving = false
+                legStartedAt = null
                 if (goingHome) {
                     goingHome = false
                     target = null
@@ -231,15 +243,8 @@ class AutoRoamController(
                     target = null
                     lastActivityAt = now()
                 } else {
-                    consecutiveAborts += 1
-                    if (consecutiveAborts >= config.maxConsecutiveAborts) {
-                        halted = true
-                        haltMessage = "길이 막혀서 순찰을 멈췄어요"
-                        dwellUntil = null
-                        target = null
-                    } else {
-                        dwellUntil = now() + config.abortBackoffMillis
-                    }
+                    recordFailedMove("길이 막혀서 순찰을 멈췄어요")
+                    dwellUntil = if (halted) null else now() + config.abortBackoffMillis
                 }
             }
 
@@ -278,6 +283,7 @@ class AutoRoamController(
         }.onSuccess {
             moving = !home
             goingHome = home
+            legStartedAt = now()
         }.onFailure {
             moving = false
             goingHome = false
@@ -290,6 +296,7 @@ class AutoRoamController(
         moving = false
         goingHome = false
         dwellUntil = null
+        legStartedAt = null
         if (stopRobot && wasDriving) runCatching { robot.stopMovement() }
     }
 
