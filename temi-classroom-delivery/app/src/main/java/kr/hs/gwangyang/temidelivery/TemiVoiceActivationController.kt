@@ -36,7 +36,7 @@ class TemiVoiceActivationController(
         }
         if (changed) {
             onStatus(if (wakeWordEnabled) {
-                "'하이 테미' 호출 또는 화면 버튼을 기다리는 중입니다. 원음은 LLM이 먼저 판단합니다."
+                "'테미야' 호출 또는 화면 버튼을 기다리는 중입니다. 원음은 LLM이 먼저 판단합니다."
             } else {
                 "화면 버튼을 누르면 원음 LLM 라우터가 시작됩니다."
             })
@@ -82,7 +82,7 @@ class TemiVoiceActivationController(
             when {
                 privacy -> onStatus("temi 개인정보 보호 모드가 켜져 있어 호출어를 듣지 못합니다. 화면 버튼을 눌러 주세요.")
                 disabled && !canChange -> onStatus("temi 호출어가 꺼져 있습니다. temi 설정에서 켜거나 화면 버튼을 눌러 주세요.")
-                reEnabled -> onStatus("꺼져 있던 temi 호출어를 다시 켰습니다. '하이 테미'라고 불러 주세요.")
+                reEnabled -> onStatus("꺼져 있던 temi 호출어를 다시 켰습니다. '테미야'라고 불러 주세요.")
                 !kiosk -> onStatus("이 앱이 temi 키오스크 앱으로 선택되지 않아 호출어가 전달되지 않을 수 있습니다.")
             }
         }.onFailure { log("wake_check", mapOf("error" to (it.message ?: it.javaClass.simpleName))) }

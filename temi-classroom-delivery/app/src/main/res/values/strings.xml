@@ -29,7 +29,7 @@
     <string name="setting_voice_mode">음성 활성화 방식</string>
     <string name="voice_mode_tap">버튼을 눌러 원음 LLM 라우팅</string>
     <string name="voice_mode_hold">길게 눌러 원음 LLM 라우팅</string>
-    <string name="voice_mode_temi">‘하이 테미’ 또는 버튼으로 원음 LLM 라우팅</string>
+    <string name="voice_mode_temi">‘테미야’ 또는 버튼으로 원음 LLM 라우팅</string>
     <string name="setting_basket_integration">ESP32/Arduino 바구니 연동</string>
     <string name="basket_url_hint">Arduino 주소 (현재 http://192.168.105.177)</string>
     <string name="basket_device_id_hint">장치 ID (예: basket-01)</string>
@@ -65,7 +65,10 @@
     <string name="school_answer_error_format">담당자를 찾지 못했습니다: %1$s</string>
     <string name="basket_title">ESP32/Arduino 바구니 연결</string>
     <string name="refresh_basket">바구니 상태 확인</string>
-    <string name="basket_unlock">바구니 열기 · 재시도</string>
+    <string name="basket_unlock">비밀번호 입력 · 바구니 열기</string>
+    <string name="basket_password_title">바구니 비밀번호를 입력해 주세요</string>
+    <string name="basket_password_hint">비밀번호</string>
+    <string name="basket_password_open">열기</string>
     <string name="basket_safe_lock">안전 잠금</string>
     <string name="basket_loading">바구니 장치 상태를 확인하는 중입니다…</string>
     <string name="basket_error_format">바구니 연결 오류: %1$s</string>

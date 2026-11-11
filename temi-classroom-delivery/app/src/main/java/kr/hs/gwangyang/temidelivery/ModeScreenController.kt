@@ -205,7 +205,7 @@ class ModeScreenController(
             if (seconds != null) {
                 ModeContent(roam.message, "순찰 시작까지", "${seconds}초", percentOf(IDLE_SECONDS - seconds, IDLE_SECONDS))
             } else {
-                ModeContent(roam.message, "화면을 누르거나 “하이 테미”라고 불러 주세요", "", 0)
+                ModeContent(roam.message, "화면을 누르거나 “테미야”라고 불러 주세요", "", 0)
             }
         }
 

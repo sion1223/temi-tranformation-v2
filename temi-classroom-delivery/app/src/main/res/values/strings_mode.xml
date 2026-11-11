@@ -30,7 +30,7 @@
     <string name="mode_row_battery">배터리가 20%면</string>
     <string name="mode_row_battery_value">충전기로 돌아가요</string>
 
-    <string name="mode_voice_hint_title">“하이 테미”</string>
+    <string name="mode_voice_hint_title">“테미야”</string>
     <string name="mode_voice_hint_body">말을 걸거나 화면을 누르면 순찰을 멈춰요</string>
 
     <string name="mode_action_stop">멈춰</string>

@@ -83,6 +83,39 @@ interface SchoolAnswerGateway {
 
 interface VoiceRoutingGateway {
     suspend fun routeWav(wavBytes: ByteArray): Result<VoiceRoute>
+
+    /**
+     * For audio overheard without a button press: routes it only when it opens with the call word.
+     * Fails with [NotCalledException] for other speech and [CalledWithoutCommandException] when
+     * the call word is all that was said.
+     */
+    suspend fun routeWavIfCalled(wavBytes: ByteArray): Result<VoiceRoute> =
+        Result.failure(UnsupportedOperationException("이 연결은 호출어 감지를 지원하지 않습니다."))
+}
+
+/** Overheard speech that was not addressed to temi; [transcript] is kept for tuning the matcher. */
+class NotCalledException(val transcript: String) : Exception("호출어가 없는 발화입니다.")
+
+/** Someone said only the call word, so the app should start listening for the command. */
+class CalledWithoutCommandException(val transcript: String) : Exception("호출어만 들었습니다.")
+
+/**
+ * temi's own wake word engine never opens the microphone on this robot, so the call word is found
+ * in the transcript instead. Only the start of the utterance counts, so talking *about* temi does
+ * not trigger it; the vowel/ending variants cover how speech-to-text spells "테미야".
+ */
+object CallWord {
+    // "테미는…" (talking about temi) must not match, hence no Hangul right after the call word.
+    private val pattern = Regex(
+        "^[\\s\"“‘']*(?:(?:헤이|하이|hey|hi|야|저기)[\\s,]*)?(?:[테태][미민](?:이야|야|아|여)?|temi|테이미야?)(?![가-힣A-Za-z])",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /** The command after the call word, or null when the utterance does not start with it. */
+    fun commandAfter(transcript: String): String? {
+        val match = pattern.find(transcript) ?: return null
+        return transcript.substring(match.range.last + 1).trim(' ', ',', '.', '!', '?', '~', '"', '”', '’', '\'')
+    }
 }
 
 class SupplyGuideServiceException(

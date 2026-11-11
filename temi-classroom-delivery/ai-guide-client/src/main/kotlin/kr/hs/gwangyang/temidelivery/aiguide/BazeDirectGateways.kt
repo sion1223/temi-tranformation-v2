@@ -186,12 +186,20 @@ class BazeVoiceRoutingGateway(
     private val geminiModel: String = BazeDirectClient.GEMINI_MODEL,
     private val timeoutMillis: Long = 30_000,
 ) : VoiceRoutingGateway {
-    override suspend fun routeWav(wavBytes: ByteArray): Result<VoiceRoute> = withContext(Dispatchers.IO) {
+    override suspend fun routeWav(wavBytes: ByteArray): Result<VoiceRoute> = route(wavBytes, mustBeCalled = false)
+
+    override suspend fun routeWavIfCalled(wavBytes: ByteArray): Result<VoiceRoute> = route(wavBytes, mustBeCalled = true)
+
+    private suspend fun route(wavBytes: ByteArray, mustBeCalled: Boolean): Result<VoiceRoute> = withContext(Dispatchers.IO) {
         runCatching {
             require(wavBytes.size in 45..700 * 1024) { "음성 데이터 크기가 올바르지 않습니다." }
             val durationMs = ((wavBytes.size - 44) / 32).coerceIn(1, 20_000)
             val heardAt = System.nanoTime()
             val transcript = transcribe(wavBytes).take(300)
+            if (mustBeCalled) {
+                val command = CallWord.commandAfter(transcript) ?: throw NotCalledException(transcript)
+                if (command.isEmpty()) throw CalledWithoutCommandException(transcript)
+            }
             val routedAt = System.nanoTime()
             val raw = client.geminiText(
                 geminiModel,

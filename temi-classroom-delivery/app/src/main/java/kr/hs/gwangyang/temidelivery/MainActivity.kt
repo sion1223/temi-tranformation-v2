@@ -7,7 +7,9 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.text.InputType
 import android.widget.ArrayAdapter
+import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,9 +41,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var modeController: ModeScreenController
     private val autoRoam get() = (application as TemiDeliveryApplication).container.autoRoam
     private val recorder by lazy { Pcm16WavRecorder() }
+    /** Always-on listener for "테미야"; temi's own wake word engine never opens the microphone. */
+    private val ambientRecorder by lazy { Pcm16WavRecorder(maximumDurationMillis = AMBIENT_CLIP_MILLIS, ambient = true) }
+    private var voiceBusy = false
+    private var lastAmbientWanted: Boolean? = null
     private var currentSettings = FeatureSettings()
     private var voiceRoutingAvailable = false
     private var settingsFormInitialized = false
+    private var basketPasswordDialog: AlertDialog? = null
+    private var basketPasswordPromptedStopId: String? = null
     private var activityStarted = false
     private var startAfterPermission = false
     private var lastRenderedTranscript: String? = null
@@ -135,7 +143,7 @@ class MainActivity : AppCompatActivity() {
             viewModel.askSchoolQuestion(binding.etSchoolQuestion.text?.toString().orEmpty())
         }
         binding.btnRefreshBasket.setOnClickListener { viewModel.refreshBasket() }
-        binding.btnBasketUnlock.setOnClickListener { viewModel.requestBasketUnlock() }
+        binding.btnBasketUnlock.setOnClickListener { showBasketPasswordDialog() }
         binding.btnBasketSafeLock.setOnClickListener { viewModel.requestBasketSafeLock() }
         binding.btnVoiceQuestion.setOnClickListener {
             when (currentSettings.voiceActivationMode) {
@@ -201,10 +209,16 @@ class MainActivity : AppCompatActivity() {
                 launch { viewModel.uiState.collect(::render) }
                 launch { headController.state.collect(::renderHeadControl) }
                 launch { autoRoam.state.collect(modeController::onRoamState) }
-                launch { container.speechOutput.activity.collect(modeController::onSpeechActivity) }
+                launch {
+                    container.speechOutput.activity.collect {
+                        modeController.onSpeechActivity(it)
+                        updateAmbientListening()
+                    }
+                }
                 launch {
                     while (true) {
                         modeController.onClockTick()
+                        updateAmbientListening()
                         delay(MODE_CLOCK_TICK_MILLIS)
                     }
                 }
@@ -234,6 +248,7 @@ class MainActivity : AppCompatActivity() {
         personDetectionController.stopCamera()
         headController.setForeground(false)
         autoRoam.setForeground(false)
+        if (ambientRecorder.isRecording) ambientRecorder.cancel()
         val wasRecording = recorder.isRecording
         recorder.cancel()
         if (wasRecording) viewModel.updateVoiceStatus("녹음을 취소했습니다.")
@@ -377,7 +392,51 @@ class MainActivity : AppCompatActivity() {
         startMicrophoneRecording()
     }
 
+    /** Starts or stops overhearing so it only runs while temi is otherwise idle and silent. */
+    private fun updateAmbientListening() {
+        val speechOutput = (application as TemiDeliveryApplication).container.speechOutput
+        val wanted = activityStarted && currentSettings.voiceInputEnabled && voiceRoutingAvailable &&
+            currentSettings.voiceActivationMode == VoiceActivationMode.TEMI_WAKE_WORD &&
+            !recorder.isRecording && !voiceBusy && speechOutput.activity.value.stage == SpeechStage.SILENT &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        if (wanted != lastAmbientWanted) {
+            lastAmbientWanted = wanted
+            (application as TemiDeliveryApplication).container.voiceLog.record("ambient_state", mapOf(
+                "listening" to wanted, "started" to activityStarted, "voiceInput" to currentSettings.voiceInputEnabled,
+                "routing" to voiceRoutingAvailable, "mode" to currentSettings.voiceActivationMode.name,
+                "buttonRecording" to recorder.isRecording, "voiceBusy" to voiceBusy,
+                "speech" to speechOutput.activity.value.stage.name,
+            ))
+        }
+        if (!wanted) {
+            if (ambientRecorder.isRecording) ambientRecorder.cancel()
+            return
+        }
+        if (ambientRecorder.isRecording) return
+        ambientRecorder.start { result ->
+            result.onSuccess { wav ->
+                viewModel.checkAmbientVoice(wav) { calledWithoutCommand ->
+                    // Only the call word was said: give the speaker a normal listening turn.
+                    if (calledWithoutCommand && activityStarted) requestMicrophoneStart(resumeAfterPermission = false)
+                }
+            }
+            // A microphone error waits for the next clock tick instead of retrying in a tight loop.
+            if (result.isSuccess || result.exceptionOrNull() is NoSpeechException) {
+                updateAmbientListening()
+            } else {
+                (application as TemiDeliveryApplication).container.voiceLog.record("ambient_error", mapOf(
+                    "error" to (result.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName }),
+                ))
+            }
+        }.onFailure {
+            (application as TemiDeliveryApplication).container.voiceLog.record("ambient_error", mapOf(
+                "error" to "start: ${it.message ?: it.javaClass.simpleName}",
+            ))
+        }
+    }
+
     private fun startMicrophoneRecording() {
+        if (ambientRecorder.isRecording) ambientRecorder.cancel()
         viewModel.cancelPendingVoiceResponse()
         val speechOutput = (application as TemiDeliveryApplication).container.speechOutput
         speechOutput.setPaused(true)
@@ -408,6 +467,24 @@ class MainActivity : AppCompatActivity() {
 
         android.os.Process.killProcess(android.os.Process.myPid())
         exitProcess(0)
+    }
+
+    private fun showBasketPasswordDialog() {
+        if (basketPasswordDialog?.isShowing == true) return
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            hint = getString(R.string.basket_password_hint)
+            isSingleLine = true
+        }
+        basketPasswordDialog = AlertDialog.Builder(this)
+            .setTitle(R.string.basket_password_title)
+            .setView(input)
+            .setPositiveButton(R.string.basket_password_open) { _, _ ->
+                viewModel.requestBasketUnlock(input.text?.toString().orEmpty())
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setOnDismissListener { basketPasswordDialog = null }
+            .show()
     }
 
     private fun showKioskSetupFailure(error: Throwable) {
@@ -564,6 +641,17 @@ class MainActivity : AppCompatActivity() {
         btnBasketUnlock.isEnabled = !basketBusy &&
             ui.basket.missionStopId == currentStop?.id &&
             ui.basket.unlockedStopId != currentStop?.id
+        // The basket no longer opens by itself on arrival: ask for the password once per stop.
+        val passwordPromptStopId = currentStop?.id?.takeIf {
+            btnBasketUnlock.isVisible && btnBasketUnlock.isEnabled && !ui.mission.personCheckPending
+        }
+        if (phase != DeliveryPhase.WAITING_FOR_PICKUP) {
+            basketPasswordPromptedStopId = null
+            basketPasswordDialog?.dismiss()
+        } else if (passwordPromptStopId != null && passwordPromptStopId != basketPasswordPromptedStopId) {
+            basketPasswordPromptedStopId = passwordPromptStopId
+            showBasketPasswordDialog()
+        }
         val hasGuideItem = phase == DeliveryPhase.WAITING_FOR_PICKUP &&
             !currentStop?.guideItemId.isNullOrBlank()
         groupAiGuide.isVisible = hasGuideItem && ui.featureSettings.aiAssistantEnabled
@@ -645,6 +733,8 @@ class MainActivity : AppCompatActivity() {
             switchAutoRoam.isChecked = ui.featureSettings.autoRoamEnabled
         }
         modeController.onUiState(ui)
+        voiceBusy = ui.voiceInput.isRecording || ui.voiceInput.isTranscribing
+        updateAmbientListening()
     }
 
     private fun DeliveryPhase.toKoreanLabel() = when (this) {
@@ -671,5 +761,6 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val MODE_CLOCK_TICK_MILLIS = 5_000L
+        const val AMBIENT_CLIP_MILLIS = 12_000L
     }
 }

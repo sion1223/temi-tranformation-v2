@@ -51,6 +51,9 @@ internal class EndOfSpeechDetector(
     private var speechContinueThreshold = config.speechContinueRms
     private var calibratedNoiseRms = 0.0
 
+    /** True once sustained speech has started. */
+    val hasSpeech: Boolean get() = speechDetected
+
     fun acceptPcm16(buffer: ByteArray, byteCount: Int = buffer.size): Boolean {
         require(byteCount in 0..buffer.size)
         val sampleCount = byteCount / BYTES_PER_SAMPLE

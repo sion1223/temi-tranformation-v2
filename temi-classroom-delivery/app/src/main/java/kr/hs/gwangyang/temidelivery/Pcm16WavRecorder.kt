@@ -47,9 +47,18 @@ object Pcm16WavEncoder {
     }
 }
 
+/** An ambient recording ended without anyone speaking; the listener simply starts again. */
+class NoSpeechException : Exception("말소리가 없었습니다.")
+
+/**
+ * @param ambient keeps listening with no button press: silence before speech is dropped except a
+ * short pre-roll, the clip ends sooner after the speaker stops, and a quiet stretch ends the
+ * recording with [NoSpeechException] so the noise floor is re-measured on the next start.
+ */
 class Pcm16WavRecorder(
     private val maximumDurationMillis: Long = MAX_VOICE_RECORDING_MILLIS,
     private val mainHandler: Handler = Handler(Looper.getMainLooper()),
+    private val ambient: Boolean = false,
 ) {
     private val recording = AtomicBoolean(false)
     private val lock = Any()
@@ -135,11 +144,14 @@ class Pcm16WavRecorder(
         onAutomaticCompletion: (Result<ByteArray>) -> Unit,
     ) {
         val buffer = ByteArray(bufferSize)
-        val endOfSpeechDetector = EndOfSpeechDetector()
+        val endOfSpeechDetector = EndOfSpeechDetector(
+            if (ambient) EndOfSpeechConfig(trailingSilenceMillis = AMBIENT_TRAILING_SILENCE_MILLIS) else EndOfSpeechConfig(),
+        )
         val maximumBytes = (Pcm16WavEncoder.SAMPLE_RATE * 2L * maximumDurationMillis / 1_000L)
             .toInt()
         var reachedMaximum = false
         var reachedEndOfSpeech = false
+        var quietBytes = 0L
         try {
             while (recording.get()) {
                 val remaining = maximumBytes - output.size()
@@ -155,6 +167,17 @@ class Pcm16WavRecorder(
                         if (endOfSpeech) {
                             reachedEndOfSpeech = true
                             break
+                        }
+                        if (ambient && !endOfSpeechDetector.hasSpeech) {
+                            quietBytes += count
+                            if (quietBytes >= AMBIENT_QUIET_RESTART_BYTES) throw NoSpeechException()
+                            synchronized(lock) {
+                                if (output.size() > AMBIENT_PRE_ROLL_BYTES) {
+                                    val all = output.toByteArray()
+                                    output.reset()
+                                    output.write(all, all.size - AMBIENT_PRE_ROLL_BYTES, AMBIENT_PRE_ROLL_BYTES)
+                                }
+                            }
                         }
                     }
                     count == AudioRecord.ERROR_INVALID_OPERATION || count == AudioRecord.ERROR_BAD_VALUE -> {
@@ -184,6 +207,12 @@ class Pcm16WavRecorder(
             val failure = synchronized(lock) { workerFailure }
             if (failure != null) mainHandler.post { onAutomaticCompletion(Result.failure(failure)) }
         }
+    }
+
+    private companion object {
+        const val AMBIENT_TRAILING_SILENCE_MILLIS = 900L
+        const val AMBIENT_PRE_ROLL_BYTES = Pcm16WavEncoder.SAMPLE_RATE * 2 * 6 / 10 // 0.6 s
+        const val AMBIENT_QUIET_RESTART_BYTES = Pcm16WavEncoder.SAMPLE_RATE * 2L * 30 // 30 s
     }
 
 }

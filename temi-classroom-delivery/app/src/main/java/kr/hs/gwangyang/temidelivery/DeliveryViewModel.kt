@@ -71,6 +71,7 @@ class DeliveryViewModel(
     private var basketRefreshJob: Job? = null
     private var basketActionJob: Job? = null
     private var voiceRoutingJob: Job? = null
+    private val ambientVoiceJobs = mutableListOf<Job>()
     private var guideRequestGeneration = 0L
     private var schoolAnswerRequestGeneration = 0L
     private var voiceRoutingGeneration = 0L
@@ -199,14 +200,23 @@ class DeliveryViewModel(
                         }
                     }
                 }
-                // Unlock only once the robot has settled at its final spot for this stop.
+                // Ask for the basket password only once the robot has settled at its final spot;
+                // the screen opens the password prompt and the basket stays locked until then.
                 val waitingStopId = snapshot.currentStop?.id
                     ?.takeIf { snapshot.phase == DeliveryPhase.WAITING_FOR_PICKUP && !snapshot.personCheckPending }
                 if (waitingStopId == null) {
                     observedWaitingStopId = null
                 } else if (waitingStopId != observedWaitingStopId) {
                     observedWaitingStopId = waitingStopId
-                    requestBasketUnlock()
+                    if (
+                        basketClient.current().enabled &&
+                        activeBasketMissionController != null &&
+                        !basketAction.value.isLoading
+                    ) {
+                        basketAction.value = BasketActionState(
+                            message = "비밀번호를 입력하면 바구니가 열립니다.",
+                        )
+                    }
                 }
 
                 if (
@@ -479,9 +489,82 @@ class DeliveryViewModel(
         voiceRoutingGeneration++
         voiceRoutingJob?.cancel()
         voiceRoutingJob = null
+        ambientVoiceJobs.forEach { it.cancel() }
+        ambientVoiceJobs.clear()
+    }
+
+    /**
+     * Speech overheard without a button press. Only an utterance that opens with the call word is
+     * acted on (and saved); anything else is dropped, keeping just its text for tuning the matcher.
+     * [onDone] reports whether the speaker said the call word alone and now needs a listening turn.
+     */
+    fun checkAmbientVoice(wavBytes: ByteArray, onDone: (calledWithoutCommand: Boolean) -> Unit) {
+        // Listening continues while a clip is checked, so a second check may overlap; more than
+        // that means a noisy room, where dropping clips beats queueing stale ones.
+        ambientVoiceJobs.removeAll { !it.isActive }
+        if (ambientVoiceJobs.size >= MAX_AMBIENT_CHECKS) return
+        val generation = voiceRoutingGeneration
+        val audioMs = ((wavBytes.size - 44).coerceAtLeast(0) / 32).toLong()
+        val startedAt = System.nanoTime()
+        ambientVoiceJobs += viewModelScope.launch {
+            val result = supplyGuideClient.voiceRoutingGateway.routeWavIfCalled(wavBytes)
+            val totalMs = (System.nanoTime() - startedAt) / 1_000_000
+            if (generation != voiceRoutingGeneration) { onDone(false); return@launch }
+            val error = result.exceptionOrNull()
+            when {
+                error is kr.hs.gwangyang.temidelivery.aiguide.NotCalledException ->
+                    // Bystanders' conversations are not kept: the opening few characters are enough
+                    // to see how a missed "테미야" was spelled.
+                    voiceLog?.record("ambient_ignored", mapOf("audioMs" to audioMs,
+                        "opening" to error.transcript.take(IGNORED_OPENING_CHARS), "totalMs" to totalMs))
+                error is kr.hs.gwangyang.temidelivery.aiguide.CalledWithoutCommandException -> {
+                    val id = voiceLog?.saveRecording(wavBytes)
+                    voiceLog?.record("call", mapOf("id" to id, "wav" to id?.let { "$it.wav" }, "audioMs" to audioMs,
+                        "transcript" to error.transcript, "totalMs" to totalMs))
+                }
+                error != null -> voiceLog?.record("ambient_error", mapOf("audioMs" to audioMs,
+                    "error" to (error.message ?: error.javaClass.simpleName), "totalMs" to totalMs))
+                else -> {
+                    val route = result.getOrThrow()
+                    voiceRoutingGeneration++ // other overheard clips still being checked are now stale
+                    val id = voiceLog?.saveRecording(wavBytes)
+                    handleVoiceRoute(route)
+                    logVoice(id, audioMs, totalMs, result, superseded = false, calledBy = "call_word")
+                }
+            }
+            onDone(error is kr.hs.gwangyang.temidelivery.aiguide.CalledWithoutCommandException)
+        }
+    }
+
+    private fun logVoice(
+        recordingId: String?, audioMs: Long, totalMs: Long, result: Result<VoiceRoute>, superseded: Boolean, calledBy: String,
+    ) {
+        val route = result.getOrNull()
+        val shown = voiceInput.value
+        voiceLog?.record("voice", mapOf(
+            "id" to recordingId,
+            "wav" to recordingId?.let { "$it.wav" },
+            "calledBy" to calledBy,
+            "audioMs" to audioMs,
+            "transcript" to route?.transcript,
+            "model" to route?.model,
+            "transcribeMs" to route?.transcribeMs,
+            "routeMs" to route?.routeMs,
+            "totalMs" to totalMs,
+            "destination" to route?.destination?.name,
+            "answer" to route?.answer,
+            "deviceCommand" to route?.deviceCommand?.let { "${it.action} ${it.level ?: ""}".trim() },
+            "warning" to route?.warning,
+            "error" to result.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName },
+            "shownStatus" to if (superseded) null else shown.status,
+            "shownError" to if (superseded) null else shown.error,
+            "superseded" to superseded.takeIf { it },
+        ))
     }
 
     fun routeVoice(wavBytes: ByteArray) {
+        ambientVoiceJobs.forEach { it.cancel() }
+        ambientVoiceJobs.clear()
         voiceRoutingJob?.cancel()
         voiceRoutingJob = null
         val generation = ++voiceRoutingGeneration
@@ -514,26 +597,7 @@ class DeliveryViewModel(
                     )
                 },
             )
-            val route = result.getOrNull()
-            val shown = voiceInput.value
-            voiceLog?.record("voice", mapOf(
-                "id" to recordingId,
-                "wav" to recordingId?.let { "$it.wav" },
-                "audioMs" to audioMs,
-                "transcript" to route?.transcript,
-                "model" to route?.model,
-                "transcribeMs" to route?.transcribeMs,
-                "routeMs" to route?.routeMs,
-                "totalMs" to totalMs,
-                "destination" to route?.destination?.name,
-                "answer" to route?.answer,
-                "deviceCommand" to route?.deviceCommand?.let { "${it.action} ${it.level ?: ""}".trim() },
-                "warning" to route?.warning,
-                "error" to result.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName },
-                "shownStatus" to if (superseded) null else shown.status,
-                "shownError" to if (superseded) null else shown.error,
-                "superseded" to superseded.takeIf { it },
-            ))
+            logVoice(recordingId, audioMs, totalMs, result, superseded, calledBy = "button")
         }
     }
 
@@ -595,11 +659,16 @@ class DeliveryViewModel(
         return Result.success(Unit)
     }
 
-    fun requestBasketUnlock() {
+    /** The basket firmware verifies [password]; the app only forwards what was typed. */
+    fun requestBasketUnlock(password: String) {
         val snapshot = coordinator.state.value
         val stop = snapshot.currentStop
         if (snapshot.phase != DeliveryPhase.WAITING_FOR_PICKUP || snapshot.personCheckPending || stop == null) return
         if (!basketClient.current().enabled) return
+        if (password.isEmpty()) {
+            basketAction.value = BasketActionState(error = "바구니 비밀번호를 입력해 주세요.")
+            return
+        }
         val controller = activeBasketMissionController
         if (controller == null) {
             basketAction.value = BasketActionState(
@@ -608,7 +677,7 @@ class DeliveryViewModel(
             return
         }
         launchBasketAction("바구니 상태를 다시 확인하고 잠금을 해제하는 중입니다…") {
-            controller.unlock(stop.toBasketMissionStop()).getOrThrow()
+            controller.unlock(stop.toBasketMissionStop(), password).getOrThrow()
             syncBasketMissionState(controller)
             "${stop.destination.displayName} 바구니 잠금이 해제되었습니다."
         }
@@ -1144,6 +1213,8 @@ private fun DeliveryPhase.isBasketMissionControllable(): Boolean =
         this == DeliveryPhase.EMERGENCY_STOPPED
 
 /** Head tilt to 0°, three temi range samples and a 1 s stable track all fit in this window. */
+private const val MAX_AMBIENT_CHECKS = 2
+private const val IGNORED_OPENING_CHARS = 6
 private const val PERSON_CHECK_TIMEOUT_MILLIS = 6_000L
 private const val VISIBLE_PERSON_CHECK_TIMEOUT_MILLIS = 15_000L
 const val VISIBLE_PERSON_STOP_PREFIX = "visible-person-"
