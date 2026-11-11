@@ -55,6 +55,7 @@ class DeliveryViewModel(
     private val featureSettingsStore: FeatureSettingsStore,
     private val handleVoiceCommand: HandleVoiceCommandUseCase,
     private val deviceVolumeController: DeviceVolumeController,
+    private val voiceLog: VoiceLog? = null,
 ) : ViewModel() {
     private val routeLoad = MutableStateFlow(RouteLoadState(isLoading = true))
     private val currentPose = MutableStateFlow<RobotPose?>(null)
@@ -422,7 +423,16 @@ class DeliveryViewModel(
 
         schoolAnswerLoad.value = SchoolAnswerUiState(isLoading = true)
         schoolAnswerRequestJob = viewModelScope.launch {
-            supplyGuideClient.schoolAnswerGateway.answer(normalizedQuestion).fold(
+            val startedAt = System.nanoTime()
+            val result = supplyGuideClient.schoolAnswerGateway.answer(normalizedQuestion)
+            voiceLog?.record("school_answer", mapOf(
+                "question" to normalizedQuestion,
+                "answer" to result.getOrNull()?.answer,
+                "warning" to result.getOrNull()?.warning,
+                "error" to result.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName },
+                "ms" to (System.nanoTime() - startedAt) / 1_000_000,
+            ))
+            result.fold(
                 onSuccess = { answer ->
                     if (generation != schoolAnswerRequestGeneration) return@fold
                     val ttsError = speakIfEnabled(answer.answer)
@@ -489,19 +499,41 @@ class DeliveryViewModel(
             isTranscribing = true,
             status = "LLM이 원음을 듣고 처리 경로를 판단하는 중입니다…",
         )
+        val recordingId = voiceLog?.saveRecording(wavBytes)
+        val audioMs = ((wavBytes.size - 44).coerceAtLeast(0) / 32).toLong() // 16 kHz mono PCM16
+        val startedAt = System.nanoTime()
         voiceRoutingJob = viewModelScope.launch {
-            supplyGuideClient.voiceRoutingGateway.routeWav(wavBytes).fold(
-                onSuccess = { route ->
-                    if (generation != voiceRoutingGeneration) return@fold
-                    handleVoiceRoute(route)
-                },
+            val result = supplyGuideClient.voiceRoutingGateway.routeWav(wavBytes)
+            val totalMs = (System.nanoTime() - startedAt) / 1_000_000
+            val superseded = generation != voiceRoutingGeneration
+            result.fold(
+                onSuccess = { route -> if (!superseded) handleVoiceRoute(route) },
                 onFailure = { error ->
-                    if (generation != voiceRoutingGeneration) return@fold
-                    voiceInput.value = VoiceInputUiState(
+                    if (!superseded) voiceInput.value = VoiceInputUiState(
                         error = error.message ?: "LLM이 음성 처리 경로를 결정하지 못했습니다.",
                     )
                 },
             )
+            val route = result.getOrNull()
+            val shown = voiceInput.value
+            voiceLog?.record("voice", mapOf(
+                "id" to recordingId,
+                "wav" to recordingId?.let { "$it.wav" },
+                "audioMs" to audioMs,
+                "transcript" to route?.transcript,
+                "model" to route?.model,
+                "transcribeMs" to route?.transcribeMs,
+                "routeMs" to route?.routeMs,
+                "totalMs" to totalMs,
+                "destination" to route?.destination?.name,
+                "answer" to route?.answer,
+                "deviceCommand" to route?.deviceCommand?.let { "${it.action} ${it.level ?: ""}".trim() },
+                "warning" to route?.warning,
+                "error" to result.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName },
+                "shownStatus" to if (superseded) null else shown.status,
+                "shownError" to if (superseded) null else shown.error,
+                "superseded" to superseded.takeIf { it },
+            ))
         }
     }
 
@@ -1005,6 +1037,7 @@ class DeliveryViewModel(
                 featureSettingsStore = container.featureSettingsStore,
                 handleVoiceCommand = container.handleVoiceCommand,
                 deviceVolumeController = container.deviceVolumeController,
+                voiceLog = container.voiceLog,
             ) as T
         }
     }

@@ -50,6 +50,10 @@ data class VoiceRoute(
     val warning: String?,
     val answer: String? = null,
     val deviceCommand: DeviceCommand? = null,
+    /** Wall time of the speech-to-text call, for the on-robot voice log. */
+    val transcribeMs: Long? = null,
+    /** Wall time of the routing/answer call, for the on-robot voice log. */
+    val routeMs: Long? = null,
 )
 
 enum class DeviceCommandAction { VOLUME_UP, VOLUME_DOWN, VOLUME_SET }

@@ -40,10 +40,14 @@ class AppContainer(application: Application) {
 
     val featureSettingsStore = FeatureSettingsStore(application)
     val supplyGuideClient = SupplyGuideClientFactory.fromAsset(application, bazeApiKey = BuildConfig.BAZE_API_KEY)
+    val voiceLog = VoiceLog(VoiceLog.directoryFor(application))
     val speechOutput = SpeechOutputController(
         supplyGuideClient.speechSynthesisGateway, AndroidSpeechPlayer(), applicationScope,
         enabled = { featureSettingsStore.current().speechOutputEnabled },
         onError = { android.widget.Toast.makeText(application, it, android.widget.Toast.LENGTH_LONG).show() },
+        onSpoken = { text, synthMs, playMs, error ->
+            voiceLog.record("speech", mapOf("text" to text, "synthMs" to synthMs, "playMs" to playMs, "error" to error))
+        },
     )
     private val personReceiptStore = kr.hs.gwangyang.temidelivery.vision.PersonReceiptStore(application)
     val personReceipts = kr.hs.gwangyang.temidelivery.vision.PersonReceiptLedger(
