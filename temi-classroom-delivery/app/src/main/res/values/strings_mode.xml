@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_brand_subtitle">광양고 수업 도우미</string>
+    <string name="mode_now">지금 모드</string>
+    <string name="mode_all_modes">temi가 할 수 있는 모드</string>
+    <string name="mode_details_title">지금 하는 일</string>
+
+    <string name="mode_chip_idle">대기</string>
+    <string name="mode_chip_roaming">순찰</string>
+    <string name="mode_chip_delivering">배부</string>
+    <string name="mode_chip_listening">듣기</string>
+    <string name="mode_chip_charging">충전</string>
+    <string name="mode_chip_stopped">멈춤</string>
+
+    <string name="mode_title_idle">대기 중</string>
+    <string name="mode_title_roaming">자율 순찰 중</string>
+    <string name="mode_title_delivering">배부 중</string>
+    <string name="mode_title_listening">듣고 있어요</string>
+    <string name="mode_title_charging">충전 중</string>
+    <string name="mode_title_stopped">멈춤</string>
+
+    <string name="mode_row_next">다음 위치</string>
+    <string name="mode_row_speed">속도</string>
+    <string name="mode_row_speed_value">아주 느리게 · 0.2 m/s</string>
+    <string name="mode_row_person">사람을 만나면</string>
+    <string name="mode_row_person_value">멈추고 기다려요</string>
+    <string name="mode_row_battery">배터리가 20%면</string>
+    <string name="mode_row_battery_value">충전기로 돌아가요</string>
+
+    <string name="mode_voice_hint_title">“Hey temi”</string>
+    <string name="mode_voice_hint_body">말을 걸거나 화면을 누르면 순찰을 멈춰요</string>
+
+    <string name="mode_action_stop">멈춰</string>
+    <string name="mode_action_deliver">배부 시작</string>
+    <string name="mode_action_roam_off">순찰 끄기</string>
+    <string name="mode_action_roam_on">순찰 켜기</string>
+    <string name="mode_action_resume">다시 시작</string>
+    <string name="mode_action_admin">관리자 화면</string>
+    <string name="mode_action_show">모드 화면 보기</string>
+
+    <string name="setting_auto_roam">아무도 안 쓰면 자율 순찰 (0.2 m/s)</string>
+</resources>

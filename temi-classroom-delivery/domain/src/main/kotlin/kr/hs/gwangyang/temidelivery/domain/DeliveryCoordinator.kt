@@ -37,6 +37,14 @@ class DeliveryCoordinator(
 
     fun confirmPickup() = applyTransition { machine.confirmPickup() }
 
+    fun adjustToPerson(destination: Destination.Coordinate) = applyTransition { machine.adjustToPerson(destination) }
+
+    fun stepTowardPerson(destination: Destination.Coordinate) = applyTransition { machine.stepTowardPerson(destination) }
+
+    fun finishPersonCheck() = applyTransition { machine.finishPersonCheck() }
+
+    fun cancelPersonAdjustment(reason: String) = applyTransition { machine.cancelPersonAdjustment(reason) }
+
     fun retry() = applyTransition { machine.retry() }
 
     fun skipCurrentStop() = applyTransition { machine.skipCurrentStop() }

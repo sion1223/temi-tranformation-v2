@@ -2,71 +2,31 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadConfig } from "../src/config.js";
 
-test("config defaults to Luna primary, NVIDIA NIM secondary, and 20 second transcription", () => {
+test("config selects Gemini for voice understanding, guides and TTS", () => {
   const config = loadConfig({});
-
-  assert.equal(config.nvidiaBaseUrl, "https://integrate.api.nvidia.com/v1");
-  assert.equal(config.nvidiaModel, "deepseek-ai/deepseek-v4-flash-0731");
-  assert.equal(config.lunaModel, "gpt-5.6-luna");
-  assert.equal(config.transcriptionModel, "gpt-transcribe");
-  assert.equal(config.transcriptionFallbackModel, "whisper-1");
-  assert.equal(config.maxTranscriptionDurationMs, 20_000);
-  assert.equal(config.nvidiaApiKey, "");
-  assert.equal(config.lunaApiKey, "");
-  assert.match(config.staffDirectoryFile, /staff-directory\.json$/);
+  assert.equal(config.geminiModel, "gemini-3.8-flash");
+  assert.equal(config.voiceRouterModel, "gemini-3.8-flash");
+  assert.equal(config.geminiTtsModel, "gemini-3.8-flash-lite-tts");
+  assert.equal(config.geminiVoice, "Kore");
+  assert.equal(config.geminiApiKey, "");
+  assert.equal(config.maxTranscriptionDurationMs, 20000);
 });
-
-test("config reads provider keys and preserves old OpenAI aliases", () => {
-  const config = loadConfig({
-    NVIDIA_NIM_API_KEY: "nim-test-key",
-    NVIDIA_NIM_BASE_URL: "https://integrate.api.nvidia.com/v1/",
-    NVIDIA_NIM_MODEL: "custom-nim-model",
-    NVIDIA_NIM_TIMEOUT_MS: "7000",
-    OPENAI_API_KEY: "luna-test-key",
-    OPENAI_MODEL: "gpt-5.6-luna-test",
-    STAFF_DIRECTORY_FILE: "./data/custom-directory.json",
-    FALLBACK_ON_PROVIDER_ERROR: "false",
-    OPENAI_TRANSCRIPTION_MODEL: "gpt-4o-transcribe",
-    OPENAI_TRANSCRIPTION_FALLBACK_MODEL: "whisper-1",
-    TRANSCRIPTION_TIMEOUT_MS: "35000",
-    MAX_TRANSCRIPTION_DURATION_MS: "19000",
-  });
-
-  assert.equal(config.nvidiaApiKey, "nim-test-key");
-  assert.equal(config.nvidiaBaseUrl, "https://integrate.api.nvidia.com/v1");
-  assert.equal(config.nvidiaModel, "custom-nim-model");
-  assert.equal(config.nvidiaTimeoutMs, 7000);
-  assert.equal(config.lunaApiKey, "luna-test-key");
-  assert.equal(config.lunaModel, "gpt-5.6-luna-test");
-  assert.equal(config.openAiApiKey, "luna-test-key");
-  assert.equal(config.openAiModel, "gpt-5.6-luna-test");
-  assert.equal(config.fallbackOnOpenAiError, false);
-  assert.equal(config.transcriptionModel, "gpt-4o-transcribe");
-  assert.equal(config.transcriptionFallbackModel, "whisper-1");
-  assert.equal(config.transcriptionTimeoutMs, 35_000);
-  assert.equal(config.maxTranscriptionDurationMs, 19_000);
-  assert.match(config.staffDirectoryFile, /custom-directory\.json$/);
+test("only Gemini settings select the production provider; old credentials are ignored", () => {
+  const config = loadConfig({ OPENAI_API_KEY: "unused-test", LUNA_MODEL: "unused-model", NVIDIA_NIM_BASE_URL: "unused-url",
+    GEMINI_API_KEY: "gemini-test", GEMINI_MODEL: "gemini-test", GEMINI_TTS_VOICE: "Puck",
+    GEMINI_VOICE_ROUTER_MODEL: "gemini-voice-test", GEMINI_TTS_TIMEOUT_MS: "45000", FALLBACK_ON_PROVIDER_ERROR: "false" });
+  assert.equal(config.geminiApiKey, "gemini-test");
+  assert.equal(config.geminiModel, "gemini-test");
+  assert.equal(config.voiceRouterModel, "gemini-voice-test");
+  assert.equal(config.geminiVoice, "Puck");
+  assert.equal(config.geminiTtsTimeoutMs, 45000);
+  assert.equal(config.fallbackOnProviderError, false);
+  assert.equal(loadConfig({ OPENAI_API_KEY: "unused-test" }).geminiApiKey, "");
 });
-
-test("config rejects unsafe provider URLs and invalid timeouts", () => {
-  assert.throws(
-    () => loadConfig({ NVIDIA_NIM_BASE_URL: "file:///secret" }),
-    /NVIDIA_NIM_BASE_URL/,
-  );
-  assert.throws(
-    () => loadConfig({ NVIDIA_NIM_BASE_URL: "http://integrate.api.nvidia.com/v1" }),
-    /NVIDIA_NIM_BASE_URL/,
-  );
-  assert.throws(
-    () => loadConfig({ NVIDIA_NIM_BASE_URL: "https://attacker.example/v1" }),
-    /NVIDIA_NIM_BASE_URL/,
-  );
-  assert.throws(
-    () => loadConfig({ NVIDIA_NIM_TIMEOUT_MS: "999" }),
-    /timeout/i,
-  );
-  assert.throws(
-    () => loadConfig({ MAX_TRANSCRIPTION_DURATION_MS: "20001" }),
-    /MAX_TRANSCRIPTION_DURATION_MS/,
-  );
+test("invalid model duration timeout and port settings are rejected", () => {
+  for (const values of [{ GEMINI_MODEL: "gpt-audio" }, { GEMINI_TTS_MODEL: "other-tts" },
+    { GEMINI_TIMEOUT_MS: "999" }, { VOICE_ROUTER_TIMEOUT_MS: "60001" },
+    { GEMINI_TTS_TIMEOUT_MS: "NaN" }, { MAX_TRANSCRIPTION_DURATION_MS: "20001" }, { PORT: "0" }]) {
+    assert.throws(() => loadConfig(values));
+  }
 });

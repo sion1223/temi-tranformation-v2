@@ -78,7 +78,7 @@ export class SchoolAnswerService {
         answer: buildTeacherDirectoryFallback(teachers),
         source: "teacher_fallback",
         model: null,
-        warning: "Luna와 NVIDIA NIM에 연결하지 못해 등록된 교직원 정보만 안내합니다.",
+        warning: "Gemini에 연결하지 못해 등록된 교직원 정보만 안내합니다.",
         matches,
       };
     }

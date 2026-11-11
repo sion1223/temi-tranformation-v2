@@ -122,7 +122,8 @@ class HttpSchoolAnswerGateway(
     }
 
     private fun String.toSupplyGuideSource(): SupplyGuideSource = when (this) {
-        "nvidia_nim" -> SupplyGuideSource.NVIDIA_NIM
+        "gemini" -> SupplyGuideSource.GEMINI
+                "nvidia_nim" -> SupplyGuideSource.NVIDIA_NIM
         "luna", "openai" -> SupplyGuideSource.LUNA
         "teacher_fallback" -> SupplyGuideSource.TEACHER_FALLBACK
         else -> error("알 수 없는 학교 안내 출처입니다.")

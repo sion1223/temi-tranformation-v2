@@ -31,6 +31,22 @@ class VoiceCommandInterpreterTest {
     }
 
     @Test
+    fun `observed temi ASR home base variants are matched explicitly`() {
+        val phrases = listOf(
+            "홈베이스로.",
+            "본베이스로.",
+            "본베이스로 가",
+        )
+
+        phrases.forEach { phrase ->
+            assertEquals(
+                VoiceCommandInterpretation.Matched(VoiceRobotCommand.GoToHomeBase),
+                interpreter.interpret(phrase, emptyList()),
+            )
+        }
+    }
+
+    @Test
     fun `English home base command is matched ignoring punctuation and case`() {
         assertEquals(
             VoiceCommandInterpretation.Matched(VoiceRobotCommand.GoToHomeBase),
@@ -61,6 +77,10 @@ class VoiceCommandInterpreterTest {
         assertEquals(
             VoiceCommandInterpretation.NotACommand,
             interpreter.interpret("홈베이스가 어디에 있나요?", emptyList()),
+        )
+        assertEquals(
+            VoiceCommandInterpretation.NotACommand,
+            interpreter.interpret("본베이스가 무슨 뜻인가요?", emptyList()),
         )
     }
 
@@ -219,5 +239,7 @@ class HandleVoiceCommandUseCaseTest {
         }
 
         override fun speak(text: String) = Unit
+
+        override fun startDefaultNlu(text: String) = Unit
     }
 }

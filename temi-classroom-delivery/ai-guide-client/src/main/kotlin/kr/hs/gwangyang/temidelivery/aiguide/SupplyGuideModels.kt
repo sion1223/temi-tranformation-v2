@@ -10,9 +10,11 @@ data class SupplyGuide(
 )
 
 enum class SupplyGuideSource {
+    GEMINI,
     NVIDIA_NIM,
     LUNA,
     TEACHER_FALLBACK,
+    LOCAL_DEVICE,
 }
 
 data class TeacherMatch(
@@ -32,12 +34,34 @@ data class SchoolAnswer(
     val matches: List<TeacherMatch>,
 )
 
-data class SpeechTranscript(
-    val text: String,
+enum class VoiceRouteDestination {
+    ROBOT_COMMAND,
+    DEVICE_COMMAND,
+    SCHOOL_ASSISTANT,
+    TEMI_BUILTIN,
+    ASSISTANT,
+}
+
+data class VoiceRoute(
+    val transcript: String,
+    val destination: VoiceRouteDestination,
     val model: String,
     val durationMs: Int,
     val warning: String?,
+    val answer: String? = null,
+    val deviceCommand: DeviceCommand? = null,
 )
+
+enum class DeviceCommandAction { VOLUME_UP, VOLUME_DOWN, VOLUME_SET }
+
+/** Only these typed volume operations may reach the device adapter. */
+data class DeviceCommand(val action: DeviceCommandAction, val level: Int? = null) {
+    init {
+        require(if (action == DeviceCommandAction.VOLUME_SET) level != null && level in 0..10 else level == null) {
+            "음량 설정은 0~10 정수, 한 단계 조절은 수치 없이 요청해야 합니다."
+        }
+    }
+}
 
 data class SupplyGuideClientConfig(
     val enabled: Boolean,
@@ -53,8 +77,8 @@ interface SchoolAnswerGateway {
     suspend fun answer(question: String): Result<SchoolAnswer>
 }
 
-interface SpeechTranscriptionGateway {
-    suspend fun transcribeWav(wavBytes: ByteArray): Result<SpeechTranscript>
+interface VoiceRoutingGateway {
+    suspend fun routeWav(wavBytes: ByteArray): Result<VoiceRoute>
 }
 
 class SupplyGuideServiceException(
@@ -66,7 +90,10 @@ class SupplyGuideServiceException(
 data class SupplyGuideClientBundle(
     val gateway: SupplyGuideGateway,
     val schoolAnswerGateway: SchoolAnswerGateway,
-    val speechTranscriptionGateway: SpeechTranscriptionGateway,
+    val voiceRoutingGateway: VoiceRoutingGateway,
+    val voiceRoutingEnabled: Boolean,
+    val voiceRoutingStatusMessage: String,
     val enabled: Boolean,
     val statusMessage: String,
+    val speechSynthesisGateway: SpeechSynthesisGateway? = null,
 )

@@ -8,13 +8,23 @@ import {
   parseTeacherProfile,
 } from "./staff-directory.js";
 import type { TeacherDirectoryRepository } from "./staff-directory-repository.js";
-import { inspectPcmWav, type SpeechTranscriber } from "./speech-transcriber.js";
+import {
+  inspectPcmWav,
+  type PcmWavInfo,
+  type SpeechTranscriber,
+} from "./speech-transcriber.js";
 import { parseQuestion, parseSupplyItem } from "./supply-item.js";
 import type { SupplyItemRepository } from "./supply-item-repository.js";
+import type { VoiceRouter } from "./voice-router.js";
+
+import type { SpeechSynthesizer } from "./gemini.js";
 
 const MAX_BODY_BYTES = 32 * 1024;
 
 export interface HttpServerDependencies {
+  geminiConfigured?: boolean;
+  speechSynthesizer?: SpeechSynthesizer;
+  speechModel?: string;
   repository: SupplyItemRepository;
   guideService: GuideService;
   adminToken: string;
@@ -27,6 +37,8 @@ export interface HttpServerDependencies {
   lunaConfigured?: boolean;
   directoryRepository?: TeacherDirectoryRepository;
   schoolAnswerService?: SchoolAnswerService;
+  voiceRouter?: VoiceRouter;
+  voiceRouterModel?: string;
   speechTranscriber?: SpeechTranscriber;
   transcriptionModel?: string;
   transcriptionFallbackModel?: string;
@@ -77,12 +89,13 @@ async function routeRequest(
         status: "ok",
         model: dependencies.model,
         openAiConfigured: dependencies.openAiConfigured,
-        primary: {
+        primary: dependencies.geminiConfigured !== undefined ? { provider: "gemini", model: dependencies.model, configured: dependencies.geminiConfigured } : {
           provider: "luna",
           model: dependencies.lunaModel ?? "gpt-5.6-luna",
           configured: dependencies.lunaConfigured ?? dependencies.openAiConfigured,
         },
-        fallback: {
+        speech: { configured: dependencies.speechSynthesizer !== undefined, model: dependencies.speechModel },
+        fallback: dependencies.geminiConfigured !== undefined ? { provider: "teacher_fallback", configured: true } : {
           provider: "nvidia_nim",
           model: dependencies.nvidiaModel ?? dependencies.model,
           configured: dependencies.nvidiaConfigured ?? false,
@@ -91,6 +104,11 @@ async function routeRequest(
           configured: dependencies.speechTranscriber !== undefined,
           model: dependencies.transcriptionModel ?? "gpt-transcribe",
           fallbackModel: dependencies.transcriptionFallbackModel ?? "whisper-1",
+          maxDurationMs: dependencies.maxTranscriptionDurationMs ?? 20_000,
+        },
+        voiceRouting: {
+          configured: dependencies.voiceRouter !== undefined,
+          model: dependencies.voiceRouterModel ?? "gpt-audio-1.5",
           maxDurationMs: dependencies.maxTranscriptionDurationMs ?? 20_000,
         },
       },
@@ -150,24 +168,8 @@ async function routeRequest(
     if (dependencies.speechTranscriber === undefined) {
       throw new ApiError(503, "transcription_not_configured", "음성 인식 API가 설정되지 않았습니다.");
     }
-    const mediaType = (request.headers["content-type"] ?? "").split(";", 1)[0]?.trim().toLowerCase();
-    if (mediaType !== "audio/wav" && mediaType !== "audio/x-wav") {
-      throw new ApiError(415, "unsupported_audio_type", "16 kHz 모노 PCM WAV만 지원합니다.");
-    }
     const maxDurationMs = dependencies.maxTranscriptionDurationMs ?? 20_000;
-    const maximumBytes = 44 + Math.ceil(maxDurationMs * 32) + 4_096;
-    const audio = await readBody(request, maximumBytes, "음성 데이터가 너무 큽니다.");
-    let wavInfo;
-    try {
-      wavInfo = inspectPcmWav(audio, maxDurationMs);
-    } catch (error) {
-      throw new ApiError(
-        400,
-        "invalid_audio",
-        error instanceof Error ? error.message : "음성 데이터가 올바르지 않습니다.",
-        { cause: error },
-      );
-    }
+    const { audio, mediaType, wavInfo } = await readPcmWavRequest(request, maxDurationMs);
     try {
       const transcript = await dependencies.speechTranscriber.transcribe(audio, mediaType);
       writeJson(response, 200, {
@@ -177,6 +179,42 @@ async function routeRequest(
       });
     } catch (error) {
       throw new ApiError(502, "transcription_failed", "음성을 글자로 바꾸지 못했습니다.", {
+        cause: error,
+      });
+    }
+    return;
+  }
+
+  if (method === "POST" && path === "/api/v1/speech") {
+    requireBearer(request, dependencies.temiClientToken, "temi_client");
+    if (!dependencies.speechSynthesizer) throw new ApiError(503, "speech_not_configured", "Gemini 음성 출력이 설정되지 않았습니다.");
+    const body = await readJsonObject(request);
+    const text = typeof body.text === "string" ? body.text.trim() : "";
+    if (!text || text.length > 2400) throw new ApiError(400, "invalid_speech_text", "음성 출력 문장은 1~2400자여야 합니다.");
+    try {
+      const audio = await dependencies.speechSynthesizer.synthesize(text);
+      response.writeHead(200, { "Content-Type": "audio/wav", "Content-Length": audio.byteLength, "Cache-Control": "no-store" });
+      response.end(audio);
+    } catch (error) { throw new ApiError(502, "speech_failed", "Gemini 음성을 생성하지 못했습니다.", { cause: error }); }
+    return;
+  }
+
+  if (method === "POST" && path === "/api/v1/voice/route") {
+    requireBearer(request, dependencies.temiClientToken, "temi_client");
+    if (dependencies.voiceRouter === undefined) {
+      throw new ApiError(503, "voice_router_not_configured", "원음 LLM 라우터가 설정되지 않았습니다.");
+    }
+    const maxDurationMs = dependencies.maxTranscriptionDurationMs ?? 20_000;
+    const { audio, mediaType, wavInfo } = await readPcmWavRequest(request, maxDurationMs);
+    try {
+      const route = await dependencies.voiceRouter.route(audio, mediaType);
+      writeJson(response, 200, {
+        success: true,
+        data: { ...route, durationMs: wavInfo.durationMs },
+        requestId,
+      });
+    } catch (error) {
+      throw new ApiError(502, "voice_routing_failed", "원음의 처리 경로를 결정하지 못했습니다.", {
         cause: error,
       });
     }
@@ -279,6 +317,36 @@ async function readBody(
     chunks.push(buffer);
   }
   return Buffer.concat(chunks);
+}
+
+async function readPcmWavRequest(
+  request: IncomingMessage,
+  maxDurationMs: number,
+): Promise<{ audio: Buffer; mediaType: string; wavInfo: PcmWavInfo }> {
+  const mediaType = (request.headers["content-type"] ?? "")
+    .split(";", 1)[0]
+    ?.trim()
+    .toLowerCase() ?? "";
+  if (mediaType !== "audio/wav" && mediaType !== "audio/x-wav") {
+    throw new ApiError(415, "unsupported_audio_type", "16 kHz 모노 PCM WAV만 지원합니다.");
+  }
+
+  const maximumBytes = 44 + Math.ceil(maxDurationMs * 32) + 4_096;
+  const audio = await readBody(request, maximumBytes, "음성 데이터가 너무 큽니다.");
+  try {
+    return {
+      audio,
+      mediaType,
+      wavInfo: inspectPcmWav(audio, maxDurationMs),
+    };
+  } catch (error) {
+    throw new ApiError(
+      400,
+      "invalid_audio",
+      error instanceof Error ? error.message : "음성 데이터가 올바르지 않습니다.",
+      { cause: error },
+    );
+  }
 }
 
 function requireBearer(request: IncomingMessage, expected: string, kind: string): void {

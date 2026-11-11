@@ -6,21 +6,35 @@ import androidx.lifecycle.viewModelScope
 import kr.hs.gwangyang.temidelivery.aiguide.SchoolAnswer
 import kr.hs.gwangyang.temidelivery.aiguide.SupplyGuideClientBundle
 import kr.hs.gwangyang.temidelivery.aiguide.SupplyGuideSource
+import kr.hs.gwangyang.temidelivery.aiguide.VoiceRoute
+import kr.hs.gwangyang.temidelivery.aiguide.VoiceRouteDestination
 import kr.hs.gwangyang.temidelivery.basket.BasketConnectionState
+import kr.hs.gwangyang.temidelivery.basket.BasketMissionController
+import kr.hs.gwangyang.temidelivery.basket.BasketMissionStop
 import kr.hs.gwangyang.temidelivery.basket.BasketSnapshot
 import kr.hs.gwangyang.temidelivery.domain.DeliveryCoordinator
 import kr.hs.gwangyang.temidelivery.domain.DeliveryPhase
 import kr.hs.gwangyang.temidelivery.domain.DeliveryRoute
 import kr.hs.gwangyang.temidelivery.domain.DeliveryRouteRepository
 import kr.hs.gwangyang.temidelivery.domain.DeliverySnapshot
+import kr.hs.gwangyang.temidelivery.domain.DeliveryStop
+import kr.hs.gwangyang.temidelivery.domain.DeliverySpeed
+import kr.hs.gwangyang.temidelivery.vision.PersonDeliveryTarget
+import kr.hs.gwangyang.temidelivery.vision.VisiblePersonWaypoint
+import kr.hs.gwangyang.temidelivery.vision.stopId
+import kr.hs.gwangyang.temidelivery.domain.FailureTarget
 import kr.hs.gwangyang.temidelivery.domain.HandleVoiceCommandUseCase
 import kr.hs.gwangyang.temidelivery.domain.RobotGateway
 import kr.hs.gwangyang.temidelivery.domain.RobotPose
+import kr.hs.gwangyang.temidelivery.domain.VoiceCommandInterpretation
 import kr.hs.gwangyang.temidelivery.domain.VoiceCommandResult
+import kr.hs.gwangyang.temidelivery.domain.VoiceRobotCommand
 import kr.hs.gwangyang.temidelivery.data.KioskGateway
 import kr.hs.gwangyang.temidelivery.data.KioskState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -31,6 +45,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class DeliveryViewModel(
+    private val personReceiptLedger: kr.hs.gwangyang.temidelivery.vision.PersonReceiptLedger,
     private val coordinator: DeliveryCoordinator,
     private val routeRepository: DeliveryRouteRepository,
     private val robotGateway: RobotGateway,
@@ -39,6 +54,7 @@ class DeliveryViewModel(
     private val basketClient: RuntimeBasketClient,
     private val featureSettingsStore: FeatureSettingsStore,
     private val handleVoiceCommand: HandleVoiceCommandUseCase,
+    private val deviceVolumeController: DeviceVolumeController,
 ) : ViewModel() {
     private val routeLoad = MutableStateFlow(RouteLoadState(isLoading = true))
     private val currentPose = MutableStateFlow<RobotPose?>(null)
@@ -47,15 +63,23 @@ class DeliveryViewModel(
     private val schoolAnswerLoad = MutableStateFlow(SchoolAnswerUiState())
     private val basketRefresh = MutableStateFlow(BasketRefreshState())
     private val basketAction = MutableStateFlow(BasketActionState())
+    private val basketMission = MutableStateFlow(BasketMissionUiState())
     private val voiceInput = MutableStateFlow(VoiceInputUiState())
     private var guideRequestJob: Job? = null
     private var schoolAnswerRequestJob: Job? = null
     private var basketRefreshJob: Job? = null
     private var basketActionJob: Job? = null
-    private var voiceTranscriptionJob: Job? = null
+    private var voiceRoutingJob: Job? = null
     private var guideRequestGeneration = 0L
     private var schoolAnswerRequestGeneration = 0L
-    private var voiceTranscriptionGeneration = 0L
+    private var voiceRoutingGeneration = 0L
+    private var activeBasketMissionController: BasketMissionController? = null
+    private var basketSafetyStopRequested = false
+    private var pendingPersonTarget: PersonDeliveryTarget? = null
+    /** Range-confirmed person per visible-person stop, recorded once pickup is confirmed. */
+    private val personRouteTargets = mutableMapOf<String, PersonDeliveryTarget>()
+    private val personReceipts = mutableSetOf<String>()
+    val receivedPersonStopIds: Set<String> get() = personReceipts.toSet()
 
     private val coreUiState = combine(
         routeLoad,
@@ -74,6 +98,8 @@ class DeliveryViewModel(
             currentPose = pose,
             guideFeatureEnabled = supplyGuideClient.enabled,
             guideFeatureStatus = supplyGuideClient.statusMessage,
+            voiceRoutingEnabled = supplyGuideClient.voiceRoutingEnabled,
+            voiceRoutingStatus = supplyGuideClient.voiceRoutingStatusMessage,
         )
     }
 
@@ -101,7 +127,8 @@ class DeliveryViewModel(
             activeClient.gateway.status,
             basketRefresh,
             basketAction,
-        ) { connection, snapshot, refresh, action ->
+            basketMission,
+        ) { connection, snapshot, refresh, action, mission ->
             BasketUiState(
                 enabled = activeClient.enabled,
                 featureStatus = activeClient.statusMessage,
@@ -111,6 +138,8 @@ class DeliveryViewModel(
                 isActing = action.isLoading,
                 actionMessage = action.message,
                 error = action.error ?: refresh.error,
+                missionStopId = mission.activeStopId,
+                unlockedStopId = mission.unlockedStopId,
             )
         }
     }
@@ -135,6 +164,8 @@ class DeliveryViewModel(
             guideFeatureEnabled = supplyGuideClient.enabled &&
                 featureSettingsStore.current().aiAssistantEnabled,
             guideFeatureStatus = supplyGuideClient.statusMessage,
+            voiceRoutingEnabled = supplyGuideClient.voiceRoutingEnabled,
+            voiceRoutingStatus = supplyGuideClient.voiceRoutingStatusMessage,
             featureSettings = featureSettingsStore.current(),
         ),
     )
@@ -145,6 +176,44 @@ class DeliveryViewModel(
         viewModelScope.launch {
             robotGateway.isReady.collect {
                 kioskState.value = withContext(Dispatchers.IO) { kioskGateway.readState() }
+            }
+        }
+        viewModelScope.launch {
+            var observedWaitingStopId: String? = null
+            var observedPersonCheckStopId: String? = null
+            coordinator.state.collect { snapshot ->
+                // The camera gets a short window to find a person ahead; without one we deliver here.
+                val personCheckStopId = snapshot.currentStop?.id
+                    ?.takeIf { snapshot.phase == DeliveryPhase.WAITING_FOR_PICKUP && snapshot.personCheckPending }
+                if (personCheckStopId == null) {
+                    observedPersonCheckStopId = null
+                } else if (personCheckStopId != observedPersonCheckStopId) {
+                    observedPersonCheckStopId = personCheckStopId
+                    viewModelScope.launch {
+                        // Person-route stops may need to turn toward the person first.
+                        delay(if (personCheckStopId.isVisiblePersonStop()) VISIBLE_PERSON_CHECK_TIMEOUT_MILLIS else PERSON_CHECK_TIMEOUT_MILLIS)
+                        val current = coordinator.state.value
+                        if (current.personCheckPending && current.currentStop?.id == personCheckStopId) {
+                            coordinator.finishPersonCheck()
+                        }
+                    }
+                }
+                // Unlock only once the robot has settled at its final spot for this stop.
+                val waitingStopId = snapshot.currentStop?.id
+                    ?.takeIf { snapshot.phase == DeliveryPhase.WAITING_FOR_PICKUP && !snapshot.personCheckPending }
+                if (waitingStopId == null) {
+                    observedWaitingStopId = null
+                } else if (waitingStopId != observedWaitingStopId) {
+                    observedWaitingStopId = waitingStopId
+                    requestBasketUnlock()
+                }
+
+                if (
+                    snapshot.phase in setOf(DeliveryPhase.CANCELLED, DeliveryPhase.EMERGENCY_STOPPED) &&
+                    activeBasketMissionController != null
+                ) {
+                    secureActiveBasket("temi 배부 작업 중단")
+                }
             }
         }
     }
@@ -177,17 +246,116 @@ class DeliveryViewModel(
         return result
     }
 
-    fun startDelivery() {
-        if (!featureSettingsStore.current().deliveryControlsEnabled) return
-        clearGuide()
+    /** [adjustToPerson]: at each saved stop, look briefly for one person ahead and move up to them. */
+    fun startDelivery(adjustToPerson: Boolean = false) {
         val route = routeLoad.value.route ?: return
-        coordinator.start(route)
+        startDeliveryRoute(route.copy(adjustToPerson = adjustToPerson))
+    }
+
+    fun adjustToPerson(destination: kr.hs.gwangyang.temidelivery.domain.Destination.Coordinate) =
+        coordinator.adjustToPerson(destination)
+
+    fun cancelPersonAdjustment(reason: String) = coordinator.cancelPersonAdjustment(reason)
+
+    fun stepTowardPerson(destination: kr.hs.gwangyang.temidelivery.domain.Destination.Coordinate) =
+        coordinator.stepTowardPerson(destination)
+
+    fun finishPersonCheck() = coordinator.finishPersonCheck()
+
+    /** The person a visible-person stop actually delivered to, for the duplicate-receipt ledger. */
+    fun rememberPersonForStop(stopId: String, target: PersonDeliveryTarget) {
+        if (stopId.isVisiblePersonStop()) personRouteTargets[stopId] = target
+    }
+
+    /** Delivery button with people on camera: each visible person becomes one stop, nearest first. */
+    fun startVisiblePeopleDelivery(waypoints: List<VisiblePersonWaypoint>): Result<Unit> = runCatching {
+        check(featureSettingsStore.current().deliveryControlsEnabled) { "배부 기능이 꺼져 있습니다." }
+        check(waypoints.isNotEmpty()) { "배부할 사람이 없습니다." }
+        val configured = checkNotNull(routeLoad.value.route) { "배부할 물품과 복귀 지점을 먼저 확인해 주세요." }
+        val item = checkNotNull(configured.stops.firstOrNull()) { "배부할 물품이 설정되지 않았습니다." }
+        val route = configured.copy(
+            name = "보이는 사람 순서 배부",
+            stops = waypoints.map { waypoint ->
+                item.copy(
+                    id = "$VISIBLE_PERSON_STOP_PREFIX${waypoint.receiptCandidate.observedAtMillis}-${waypoint.trackId}",
+                    destination = waypoint.destination,
+                    recipient = "사람 #${waypoint.trackId}",
+                )
+            },
+            speed = DeliverySpeed.VERY_SLOW,
+            adjustToPerson = true,
+        )
+        pendingPersonTarget = null
+        personRouteTargets.clear()
+        startDeliveryRoute(route)
+    }
+
+    fun startDetectedDelivery(target: PersonDeliveryTarget, stillVisible: () -> Boolean): Result<Unit> = runCatching {
+        check(featureSettingsStore.current().deliveryControlsEnabled) { "배부 기능이 꺼져 있습니다." }
+        check(stillVisible()) { "사람의 위치가 바뀌었습니다. 다시 감지해 주세요." }
+        val configured = checkNotNull(routeLoad.value.route) { "배부할 물품과 복귀 지점을 먼저 확인해 주세요." }
+        val item = checkNotNull(configured.stops.firstOrNull()) { "배부할 물품이 설정되지 않았습니다." }
+        val route = configured.copy(
+            name = "사람 찾아 수업용품 배부",
+            stops = listOf(item.copy(id = target.stopId, destination = target.destination, recipient = "사람 #${target.trackId}")),
+            speed = DeliverySpeed.VERY_SLOW,
+        )
+        check(!personReceiptLedger.blocks(target)) { "수령 기록이 있는 대상입니다. 새 배부 회차인지 확인해 주세요." }
+        pendingPersonTarget = target
+        startDeliveryRoute(route, stillVisible)
+    }
+
+    private fun startDeliveryRoute(route: DeliveryRoute, startGuard: () -> Boolean = { true }) {
+        if (!featureSettingsStore.current().deliveryControlsEnabled) return
+        if (basketAction.value.isLoading || coordinator.state.value.phase !in setOf(
+                DeliveryPhase.IDLE, DeliveryPhase.COMPLETED, DeliveryPhase.CANCELLED, DeliveryPhase.CONFIGURATION_ERROR)) return
+        clearGuide()
+        val activeClient = basketClient.current()
+        if (!activeClient.enabled) {
+            if (!startGuard()) return
+            activeBasketMissionController = null
+            basketMission.value = BasketMissionUiState()
+            coordinator.start(route)
+            return
+        }
+        val firstStop = route.stops.firstOrNull() ?: return
+        val controller = BasketMissionController(activeClient.gateway)
+        basketSafetyStopRequested = false
+        launchBasketAction("바구니 상태 확인 후 첫 배부 지점을 준비하는 중입니다…") {
+            controller.prepare(firstStop.toBasketMissionStop()).getOrThrow()
+            if (basketSafetyStopRequested) {
+                controller.safeState("바구니 준비 중 요청된 긴급 정지").getOrThrow()
+                activeBasketMissionController = null
+                basketSafetyStopRequested = false
+                syncBasketMissionState(null)
+                return@launchBasketAction "긴급 정지 요청에 따라 배부를 시작하지 않고 바구니를 잠갔습니다."
+            }
+            if (!startGuard()) {
+                controller.safeState("배부 대상의 위치 확인 만료").getOrThrow()
+                activeBasketMissionController = null
+                syncBasketMissionState(null)
+                return@launchBasketAction "사람의 위치가 바뀌어 출발하지 않았습니다. 다시 감지해 주세요."
+            }
+            activeBasketMissionController = controller
+            syncBasketMissionState(controller)
+
+            coordinator.start(route)
+            if (coordinator.state.value.phase == DeliveryPhase.CONFIGURATION_ERROR) {
+                controller.safeState("temi 배부 시작 설정 오류").getOrThrow()
+                activeBasketMissionController = null
+                basketSafetyStopRequested = false
+                syncBasketMissionState(null)
+                "바구니를 다시 안전 잠금 상태로 전환했습니다."
+            } else {
+                "첫 배부 지점 바구니 준비를 확인했습니다."
+            }
+        }
     }
 
     fun requestSupplyGuide() {
         val snapshot = coordinator.state.value
         val stop = snapshot.currentStop
-        if (snapshot.phase != DeliveryPhase.WAITING_FOR_PICKUP || stop == null) return
+        if (snapshot.phase != DeliveryPhase.WAITING_FOR_PICKUP || snapshot.personCheckPending || stop == null) return
         val itemId = stop.guideItemId
         if (itemId.isNullOrBlank()) {
             guideLoad.value = SupplyGuideUiState(
@@ -279,7 +447,7 @@ class DeliveryViewModel(
 
     fun refreshBasket() {
         val activeClient = basketClient.current()
-        if (!activeClient.enabled) {
+        if (!activeClient.enabled || basketAction.value.isLoading) {
             basketRefresh.value = BasketRefreshState()
             return
         }
@@ -297,51 +465,44 @@ class DeliveryViewModel(
         }
     }
 
-    fun transcribeVoice(wavBytes: ByteArray) {
-        voiceTranscriptionJob?.cancel()
-        voiceTranscriptionJob = null
-        val generation = ++voiceTranscriptionGeneration
+    fun cancelPendingVoiceResponse() {
+        voiceRoutingGeneration++
+        voiceRoutingJob?.cancel()
+        voiceRoutingJob = null
+    }
+
+    fun routeVoice(wavBytes: ByteArray) {
+        voiceRoutingJob?.cancel()
+        voiceRoutingJob = null
+        val generation = ++voiceRoutingGeneration
         val settings = featureSettingsStore.current()
         if (!settings.voiceInputEnabled) {
             voiceInput.value = VoiceInputUiState(error = "음성 입력이 기능 설정에서 꺼져 있습니다.")
             return
         }
-        if (!isAiAssistantAvailable()) {
-            voiceInput.value = VoiceInputUiState(error = supplyGuideClient.statusMessage)
+        if (!supplyGuideClient.voiceRoutingEnabled) {
+            voiceInput.value = VoiceInputUiState(error = supplyGuideClient.voiceRoutingStatusMessage)
             return
         }
-        voiceInput.value = VoiceInputUiState(isTranscribing = true, status = "음성을 글자로 바꾸는 중입니다…")
-        voiceTranscriptionJob = viewModelScope.launch {
-            supplyGuideClient.speechTranscriptionGateway.transcribeWav(wavBytes).fold(
-                onSuccess = { transcript ->
-                    if (generation != voiceTranscriptionGeneration) return@fold
-                    handleRecognizedVoice(
-                        transcript = transcript.text,
-                        model = transcript.model,
-                        recognitionStatus = "음성 인식 완료 · ${transcript.durationMs}ms",
-                        recognitionWarning = transcript.warning,
-                    )
+
+        voiceInput.value = VoiceInputUiState(
+            isTranscribing = true,
+            status = "LLM이 원음을 듣고 처리 경로를 판단하는 중입니다…",
+        )
+        voiceRoutingJob = viewModelScope.launch {
+            supplyGuideClient.voiceRoutingGateway.routeWav(wavBytes).fold(
+                onSuccess = { route ->
+                    if (generation != voiceRoutingGeneration) return@fold
+                    handleVoiceRoute(route)
                 },
                 onFailure = { error ->
-                    if (generation != voiceTranscriptionGeneration) return@fold
+                    if (generation != voiceRoutingGeneration) return@fold
                     voiceInput.value = VoiceInputUiState(
-                        error = error.message ?: "음성을 글자로 바꾸지 못했습니다.",
+                        error = error.message ?: "LLM이 음성 처리 경로를 결정하지 못했습니다.",
                     )
                 },
             )
         }
-    }
-
-    fun acceptTemiVoiceTranscript(transcript: String) {
-        val settings = featureSettingsStore.current()
-        if (!settings.voiceInputEnabled) return
-        val normalized = transcript.trim()
-        if (normalized.isEmpty()) return
-        handleRecognizedVoice(
-            transcript = normalized,
-            model = "temi 내장 ASR",
-            recognitionStatus = "temi 내장 음성 인식 완료",
-        )
     }
 
     fun updateVoiceStatus(status: String, recording: Boolean = false) {
@@ -362,64 +523,146 @@ class DeliveryViewModel(
     fun saveFeatureSettings(settings: FeatureSettings): Result<Unit> {
         val validation = basketClient.validate(settings)
         if (validation.isFailure) return validation
-        basketRefreshJob?.cancel()
-        basketActionJob?.cancel()
-        basketRefresh.value = BasketRefreshState()
-        basketAction.value = BasketActionState()
+        val currentSettings = featureSettingsStore.current()
+        val basketSettingsChanged = !currentSettings.hasSameBasketSettings(settings)
+        if (basketSettingsChanged && basketAction.value.isLoading) {
+            return Result.failure(IllegalStateException("바구니 명령 처리 중에는 연결 설정을 바꿀 수 없습니다."))
+        }
+        if (basketSettingsChanged && activeBasketMissionController != null) {
+            return Result.failure(IllegalStateException("진행 중인 배부를 안전하게 종료한 뒤 바구니 설정을 바꿔 주세요."))
+        }
+        if (basketSettingsChanged) {
+            basketRefreshJob?.cancel()
+            basketRefresh.value = BasketRefreshState()
+            basketAction.value = BasketActionState()
+        }
         featureSettingsStore.save(settings)
-        basketClient.apply(settings)
+        if (basketSettingsChanged) basketClient.apply(settings)
         if (!settings.aiAssistantEnabled) {
             guideRequestJob?.cancel()
             schoolAnswerRequestJob?.cancel()
-            voiceTranscriptionJob?.cancel()
-            voiceTranscriptionGeneration += 1
             clearGuide()
             schoolAnswerLoad.value = SchoolAnswerUiState()
             voiceInput.value = VoiceInputUiState(
-                status = if (
-                    settings.voiceInputEnabled &&
-                    settings.voiceActivationMode == VoiceActivationMode.TEMI_WAKE_WORD
-                ) {
-                    "AI 질문은 꺼져 있지만 'Hey temi' 음성 로봇 명령은 사용할 수 있습니다."
+                status = if (settings.voiceInputEnabled) {
+                    "학교 AI 안내는 꺼져 있습니다. 원음 라우터의 안전 명령과 temi 기본 기능은 사용할 수 있습니다."
                 } else {
-                    "AI 질문이 꺼져 있어 외부 음성 변환을 사용할 수 없습니다."
+                    "AI 안내와 음성 입력이 꺼져 있습니다."
                 },
             )
         }
         if (!settings.voiceInputEnabled) {
-            voiceTranscriptionJob?.cancel()
-            voiceTranscriptionGeneration += 1
+            voiceRoutingJob?.cancel()
+            voiceRoutingJob = null
+            voiceRoutingGeneration += 1
             voiceInput.value = VoiceInputUiState(status = "음성 입력이 꺼져 있습니다.")
         }
-        if (settings.basketIntegrationEnabled) {
+        if (basketSettingsChanged && settings.basketIntegrationEnabled) {
             refreshBasket()
         }
         return Result.success(Unit)
     }
 
+    fun requestBasketUnlock() {
+        val snapshot = coordinator.state.value
+        val stop = snapshot.currentStop
+        if (snapshot.phase != DeliveryPhase.WAITING_FOR_PICKUP || snapshot.personCheckPending || stop == null) return
+        if (!basketClient.current().enabled) return
+        val controller = activeBasketMissionController
+        if (controller == null) {
+            basketAction.value = BasketActionState(
+                error = "이 배부 지점에 대해 준비된 바구니 작업이 없습니다.",
+            )
+            return
+        }
+        launchBasketAction("바구니 상태를 다시 확인하고 잠금을 해제하는 중입니다…") {
+            controller.unlock(stop.toBasketMissionStop()).getOrThrow()
+            syncBasketMissionState(controller)
+            "${stop.destination.displayName} 바구니 잠금이 해제되었습니다."
+        }
+    }
+
     fun requestBasketSafeLock() {
         val activeClient = basketClient.current()
         if (!activeClient.enabled || basketAction.value.isLoading) return
-        basketActionJob?.cancel()
-        basketAction.value = BasketActionState(isLoading = true)
-        basketActionJob = viewModelScope.launch {
-            activeClient.gateway.safeState("temi 앱에서 요청한 수동 안전 잠금").fold(
-                onSuccess = {
-                    basketAction.value = BasketActionState(message = "Arduino 바구니를 안전 잠금 상태로 전환했습니다.")
-                },
-                onFailure = { error ->
-                    basketAction.value = BasketActionState(
-                        error = error.message ?: "Arduino 바구니 안전 잠금에 실패했습니다.",
-                    )
-                },
-            )
+        val controller = activeBasketMissionController
+        if (controller != null && coordinator.state.value.phase.isBasketMissionControllable()) {
+            clearGuide()
+            coordinator.cancel()
+        }
+        basketSafetyStopRequested = true
+        launchBasketAction(
+            progressMessage = "Arduino 바구니를 안전 잠금 상태로 전환하는 중입니다…",
+            ensureTerminalSafety = false,
+        ) {
+            if (controller == null) {
+                activeClient.gateway.safeState("temi 앱에서 요청한 수동 안전 잠금").getOrThrow()
+            } else {
+                controller.safeState("temi 앱에서 요청한 수동 안전 잠금").getOrThrow()
+                activeBasketMissionController = null
+                syncBasketMissionState(null)
+            }
+            basketSafetyStopRequested = false
+            "Arduino 바구니를 안전 잠금 상태로 전환했습니다."
         }
     }
 
     fun confirmPickup() {
         clearGuide()
-        coordinator.confirmPickup()
+        val snapshot = coordinator.state.value
+        val stop = snapshot.currentStop
+        if (snapshot.phase != DeliveryPhase.WAITING_FOR_PICKUP || snapshot.personCheckPending || stop == null) return
+        if (!basketClient.current().enabled) {
+            confirmPickupAndRememberPerson()
+            return
+        }
+        val controller = activeBasketMissionController
+        if (controller == null) {
+            basketAction.value = BasketActionState(error = "준비된 바구니 작업이 없어 다음 지점으로 이동하지 않습니다.")
+            return
+        }
+        val nextStop = snapshot.route?.stops?.getOrNull(snapshot.stopIndex + 1)
+        launchBasketAction("문 닫힘과 잠금을 확인한 뒤 다음 지점을 준비하는 중입니다…") {
+            personTargetFor(stop.id)?.let { personReceiptLedger.record(it) }
+            controller.completePickup(
+                currentStop = stop.toBasketMissionStop(),
+                nextStop = nextStop?.toBasketMissionStop(),
+            ).getOrThrow()
+            syncBasketMissionState(controller.takeIf(BasketMissionController::hasActiveMission))
+            if (!controller.hasActiveMission) {
+                activeBasketMissionController = null
+            }
+            if (basketSafetyStopRequested) {
+                return@launchBasketAction "긴급 정지 요청에 따라 다음 지점으로 이동하지 않습니다."
+            }
+            confirmPickupAndRememberPerson()
+            if (nextStop == null) {
+                "마지막 지점의 바구니 잠금을 확인했습니다."
+            } else {
+                "바구니 잠금과 다음 배부 지점 준비를 확인했습니다."
+            }
+        }
     }
+
+    private fun confirmPickupAndRememberPerson() {
+        val before = coordinator.state.value
+        val stopId = before.currentStop?.id ?: return
+        if (before.phase == DeliveryPhase.WAITING_FOR_PICKUP) {
+            val saved = runCatching {
+                personTargetFor(stopId)?.let { personReceiptLedger.record(it) }
+            }
+            if (saved.isFailure) {
+                voiceInput.value = VoiceInputUiState(error = "수령 기록을 저장하지 못했습니다. 수령 확인을 다시 눌러 주세요.")
+                return
+            }
+        }
+        coordinator.confirmPickup()
+        if (before.phase == DeliveryPhase.WAITING_FOR_PICKUP && stopId.startsWith("detected-person-") &&
+            coordinator.state.value.phase != DeliveryPhase.WAITING_FOR_PICKUP) personReceipts.add(stopId)
+    }
+
+    private fun personTargetFor(stopId: String): PersonDeliveryTarget? =
+        pendingPersonTarget?.takeIf { it.stopId == stopId } ?: personRouteTargets[stopId]
 
     fun retry() {
         clearGuide()
@@ -428,17 +671,64 @@ class DeliveryViewModel(
 
     fun skipCurrentStop() {
         clearGuide()
-        coordinator.skipCurrentStop()
+        val snapshot = coordinator.state.value
+        val canSkip = snapshot.phase == DeliveryPhase.WAITING_FOR_PICKUP ||
+            (snapshot.phase == DeliveryPhase.FAILED && snapshot.failure?.target == FailureTarget.CURRENT_STOP)
+        if (!canSkip) return
+        val stop = snapshot.currentStop ?: return
+        if (!basketClient.current().enabled) {
+            coordinator.skipCurrentStop()
+            return
+        }
+        val controller = activeBasketMissionController
+        if (controller == null) {
+            basketAction.value = BasketActionState(error = "준비된 바구니 작업이 없어 현재 지점을 건너뛰지 않습니다.")
+            return
+        }
+        val nextStop = snapshot.route?.stops?.getOrNull(snapshot.stopIndex + 1)
+        launchBasketAction("바구니를 잠그고 현재 지점을 건너뛸 준비를 하는 중입니다…") {
+            controller.skipStop(
+                currentStop = stop.toBasketMissionStop(),
+                nextStop = nextStop?.toBasketMissionStop(),
+            ).getOrThrow()
+            syncBasketMissionState(controller.takeIf(BasketMissionController::hasActiveMission))
+            if (!controller.hasActiveMission) {
+                activeBasketMissionController = null
+            }
+            if (basketSafetyStopRequested) {
+                return@launchBasketAction "긴급 정지 요청에 따라 다음 지점으로 이동하지 않습니다."
+            }
+            coordinator.skipCurrentStop()
+            "바구니 안전 상태를 확인하고 현재 지점을 건너뛰었습니다."
+        }
     }
 
     fun returnNow() {
         clearGuide()
-        coordinator.returnNow()
+        val controller = activeBasketMissionController
+        if (controller == null) {
+            coordinator.returnNow()
+            return
+        }
+        basketSafetyStopRequested = false
+        launchBasketAction("복귀 전에 바구니를 안전 잠금 상태로 전환하는 중입니다…") {
+            controller.safeState("temi 즉시 복귀").getOrThrow()
+            activeBasketMissionController = null
+            syncBasketMissionState(null)
+            if (basketSafetyStopRequested) {
+                return@launchBasketAction "긴급 정지 요청에 따라 복귀 이동을 시작하지 않습니다."
+            }
+            coordinator.returnNow()
+            basketSafetyStopRequested = false
+            "바구니 안전 잠금을 확인하고 복귀를 시작했습니다."
+        }
     }
 
     fun cancel() {
         clearGuide()
+        basketSafetyStopRequested = true
         coordinator.cancel()
+        secureActiveBasket("temi 배부 작업 취소")
     }
 
     fun prepareForAppKill() {
@@ -446,9 +736,9 @@ class DeliveryViewModel(
         schoolAnswerRequestJob?.cancel()
         schoolAnswerRequestJob = null
         schoolAnswerRequestGeneration += 1
-        voiceTranscriptionJob?.cancel()
-        voiceTranscriptionJob = null
-        voiceTranscriptionGeneration += 1
+        voiceRoutingJob?.cancel()
+        voiceRoutingJob = null
+        voiceRoutingGeneration += 1
         AppKillCoordinator(
             stopRobot = coordinator::stopForAppKill,
             kioskGateway = kioskGateway,
@@ -457,7 +747,9 @@ class DeliveryViewModel(
 
     fun emergencyStop() {
         clearGuide()
+        basketSafetyStopRequested = true
         coordinator.emergencyStop()
+        secureActiveBasket("temi 긴급 정지")
     }
 
     fun reset() {
@@ -470,8 +762,72 @@ class DeliveryViewModel(
         schoolAnswerRequestJob?.cancel()
         basketRefreshJob?.cancel()
         basketActionJob?.cancel()
-        voiceTranscriptionJob?.cancel()
+        voiceRoutingJob?.cancel()
         super.onCleared()
+    }
+
+    private fun launchBasketAction(
+        progressMessage: String,
+        ensureTerminalSafety: Boolean = true,
+        action: suspend () -> String,
+    ) {
+        if (basketAction.value.isLoading) return
+        basketRefreshJob?.cancel()
+        basketRefresh.value = BasketRefreshState()
+        basketAction.value = BasketActionState(
+            isLoading = true,
+            message = progressMessage,
+        )
+        basketActionJob = viewModelScope.launch {
+            try {
+                basketAction.value = BasketActionState(message = action())
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (cause: Throwable) {
+                basketAction.value = BasketActionState(
+                    error = cause.message ?: "Arduino 바구니 명령을 처리하지 못했습니다.",
+                )
+            }
+            if (
+                ensureTerminalSafety &&
+                coordinator.state.value.phase in setOf(
+                    DeliveryPhase.CANCELLED,
+                    DeliveryPhase.EMERGENCY_STOPPED,
+                ) &&
+                activeBasketMissionController != null
+            ) {
+                secureActiveBasket("temi 배부 작업 중단")
+            }
+        }
+    }
+
+    private fun secureActiveBasket(reason: String) {
+        val controller = activeBasketMissionController ?: return
+        launchBasketAction(
+            progressMessage = "중단된 작업의 바구니를 안전 잠금 상태로 전환하는 중입니다…",
+            ensureTerminalSafety = false,
+        ) {
+            controller.safeState(reason).getOrThrow()
+            if (activeBasketMissionController === controller) {
+                activeBasketMissionController = null
+                basketSafetyStopRequested = false
+                syncBasketMissionState(null)
+            }
+            "중단된 작업의 바구니를 안전 잠금 상태로 전환했습니다."
+        }
+    }
+
+    private fun syncBasketMissionState(controller: BasketMissionController?) {
+        basketMission.value = if (controller == null || !controller.hasActiveMission) {
+            BasketMissionUiState()
+        } else {
+            BasketMissionUiState(
+                activeStopId = controller.activeStopId,
+                unlockedStopId = controller.activeStopId.takeIf {
+                    controller.isCurrentStopUnlocked
+                },
+            )
+        }
     }
 
     private fun isStillWaitingAt(stopId: String): Boolean {
@@ -489,65 +845,140 @@ class DeliveryViewModel(
     private fun isAiAssistantAvailable(): Boolean =
         featureSettingsStore.current().aiAssistantEnabled && supplyGuideClient.enabled
 
-    private fun handleRecognizedVoice(
-        transcript: String,
-        model: String,
-        recognitionStatus: String,
-        recognitionWarning: String? = null,
-    ) {
-        val normalized = transcript.trim()
+    private fun handleVoiceRoute(route: VoiceRoute) {
+        val normalized = route.transcript.trim()
         if (normalized.isEmpty()) return
         val recognizedState = VoiceInputUiState(
             transcript = normalized,
-            model = model,
-            warning = recognitionWarning,
-            status = recognitionStatus,
+            model = route.model,
+            warning = route.warning,
+            status = "원음 LLM 라우팅 완료 · ${route.durationMs}ms",
         )
 
-        when (
-            val result = handleVoiceCommand(
-                transcript = normalized,
-                movementControlsEnabled = featureSettingsStore.current().deliveryControlsEnabled,
-            )
+        // The LLM chooses a route, but every exact app command is checked again locally.
+        // This deterministic guard keeps a model misroute from bypassing movement policy.
+        val interpretation = handleVoiceCommand.interpret(normalized)
+        val isExplicitStop = interpretation is VoiceCommandInterpretation.Matched &&
+            interpretation.command == VoiceRobotCommand.StopMovement
+        val isMovementLike = interpretation !is VoiceCommandInterpretation.NotACommand
+        if (
+            activeBasketMissionController != null &&
+            coordinator.state.value.phase == DeliveryPhase.WAITING_FOR_PICKUP &&
+            isMovementLike &&
+            !isExplicitStop
         ) {
-            VoiceCommandResult.NotACommand -> {
-                if (isAiAssistantAvailable()) {
-                    voiceInput.value = recognizedState
-                    askSchoolQuestion(normalized)
-                } else {
-                    voiceInput.value = recognizedState.copy(
-                        status = "음성 명령으로 인식되지 않았습니다. AI 질문 기능도 현재 사용할 수 없습니다.",
-                        warning = combineWarnings(recognitionWarning, supplyGuideClient.statusMessage),
-                    )
+            val message = "바구니 수령 절차가 끝나지 않아 이동 명령을 실행하지 않았습니다. 문을 닫고 수령 확인 또는 안전 잠금을 눌러 주세요."
+            val speechError = speakIfEnabled(message)
+            voiceInput.value = recognizedState.copy(
+                handledAsCommand = true,
+                status = message,
+                warning = combineWarnings(
+                    route.warning,
+                    speechError?.let { "거절 안내를 음성으로 출력하지 못했습니다." },
+                ),
+            )
+            return
+        }
+        val commandResult = handleVoiceCommand(
+            transcript = normalized,
+            movementControlsEnabled = featureSettingsStore.current().deliveryControlsEnabled,
+        )
+        if (commandResult !is VoiceCommandResult.NotACommand) {
+            renderVoiceCommandResult(commandResult, recognizedState)
+            return
+        }
+
+        when (route.destination) {
+            VoiceRouteDestination.DEVICE_COMMAND -> {
+                val command = route.deviceCommand
+                if (command == null) {
+                    voiceInput.value = recognizedState.copy(error = "음량 명령이 비어 있어 실행하지 않았습니다.")
+                    return
                 }
+                deviceVolumeController.execute(command)
+                    .onSuccess { level ->
+                        val message = "음량을 $level/10 단계로 변경 요청했습니다."
+                        // A mute request remains visible on screen without generating inaudible TTS.
+                        val speechError = if (level > 0) speakIfEnabled(message) else null
+                        voiceInput.value = recognizedState.copy(
+                            handledAsCommand = true, status = message,
+                            warning = combineWarnings(route.warning, speechError?.message),
+                        )
+                    }
+                    .onFailure { cause ->
+                        voiceInput.value = recognizedState.copy(
+                            handledAsCommand = true, error = cause.message ?: "음량 변경을 요청하지 못했습니다.",
+                        )
+                    }
             }
 
-            is VoiceCommandResult.Executed -> {
+            VoiceRouteDestination.ROBOT_COMMAND -> {
+                val message = "LLM은 로봇 명령으로 판단했지만 허용된 안전 명령 형식과 일치하지 않아 실행하지 않았습니다."
+                val speechError = speakIfEnabled(message)
                 voiceInput.value = recognizedState.copy(
                     handledAsCommand = true,
-                    status = result.message,
-                    warning = combineWarnings(recognitionWarning, result.warning),
-                )
-            }
-
-            is VoiceCommandResult.Rejected -> {
-                val speechError = speakIfEnabled(result.message)
-                voiceInput.value = recognizedState.copy(
-                    handledAsCommand = true,
-                    status = result.message,
+                    status = message,
                     warning = combineWarnings(
-                        recognitionWarning,
+                        route.warning,
                         speechError?.let { "거절 안내를 음성으로 출력하지 못했습니다." },
                     ),
                 )
             }
 
-            is VoiceCommandResult.Failed -> {
-                voiceInput.value = recognizedState.copy(
+            VoiceRouteDestination.SCHOOL_ASSISTANT -> {
+                if (isAiAssistantAvailable()) {
+                    voiceInput.value = recognizedState.copy(status = "학교 안내 기능으로 전달했습니다.")
+                    askSchoolQuestion(normalized)
+                } else {
+                    voiceInput.value = recognizedState.copy(
+                        status = "학교 안내로 분류했지만 AI 담당자·물품 안내가 꺼져 있습니다.",
+                        warning = combineWarnings(route.warning, supplyGuideClient.statusMessage),
+                    )
+                }
+            }
+
+            VoiceRouteDestination.ASSISTANT -> {
+                val answer = route.answer?.trim().orEmpty()
+                if (answer.isEmpty()) {
+                    voiceInput.value = recognizedState.copy(error = "Gemini 답변이 비어 있습니다.")
+                } else {
+                    val speechError = speakIfEnabled(answer)
+                    voiceInput.value = recognizedState.copy(status = answer,
+                        warning = combineWarnings(route.warning, speechError?.message))
+                }
+            }
+            VoiceRouteDestination.TEMI_BUILTIN -> {
+                voiceInput.value = recognizedState.copy(error = "이전 음성 서버 응답입니다. Gemini 서버로 업데이트해 주세요.")
+            }
+        }
+    }
+
+    private fun renderVoiceCommandResult(
+        result: VoiceCommandResult,
+        recognizedState: VoiceInputUiState,
+    ) {
+        voiceInput.value = when (result) {
+            VoiceCommandResult.NotACommand -> recognizedState
+            is VoiceCommandResult.Executed -> recognizedState.copy(
+                handledAsCommand = true,
+                status = result.message,
+                warning = combineWarnings(recognizedState.warning, result.warning),
+            )
+            is VoiceCommandResult.Rejected -> {
+                val speechError = speakIfEnabled(result.message)
+                recognizedState.copy(
                     handledAsCommand = true,
-                    error = result.message,
+                    status = result.message,
+                    warning = combineWarnings(
+                        recognizedState.warning,
+                        speechError?.let { "거절 안내를 음성으로 출력하지 못했습니다." },
+                    ),
                 )
             }
+            is VoiceCommandResult.Failed -> recognizedState.copy(
+                handledAsCommand = true,
+                error = result.message,
+            )
         }
     }
 
@@ -564,6 +995,7 @@ class DeliveryViewModel(
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             require(modelClass.isAssignableFrom(DeliveryViewModel::class.java))
             return DeliveryViewModel(
+                personReceiptLedger = container.personReceipts,
                 coordinator = container.deliveryCoordinator,
                 routeRepository = container.routeRepository,
                 robotGateway = container.robotGateway,
@@ -572,6 +1004,7 @@ class DeliveryViewModel(
                 basketClient = container.basketClient,
                 featureSettingsStore = container.featureSettingsStore,
                 handleVoiceCommand = container.handleVoiceCommand,
+                deviceVolumeController = container.deviceVolumeController,
             ) as T
         }
     }
@@ -610,6 +1043,11 @@ private data class BasketActionState(
     val error: String? = null,
 )
 
+private data class BasketMissionUiState(
+    val activeStopId: String? = null,
+    val unlockedStopId: String? = null,
+)
+
 data class VoiceInputUiState(
     val isRecording: Boolean = false,
     val isTranscribing: Boolean = false,
@@ -617,7 +1055,7 @@ data class VoiceInputUiState(
     val model: String? = null,
     val warning: String? = null,
     val handledAsCommand: Boolean = false,
-    val status: String = "음성 명령 예: '홈베이스로 가', '멈춰', '나를 따라와', '<저장 위치>로 가'",
+    val status: String = "원음을 먼저 LLM이 듣고 앱 명령·학교 안내·temi 기본 기능 중 하나를 선택합니다.",
     val error: String? = null,
 )
 
@@ -630,6 +1068,8 @@ data class BasketUiState(
     val isActing: Boolean = false,
     val actionMessage: String? = null,
     val error: String? = null,
+    val missionStopId: String? = null,
+    val unlockedStopId: String? = null,
 )
 
 data class DeliveryUiState(
@@ -643,9 +1083,36 @@ data class DeliveryUiState(
     val kiosk: KioskState = KioskState(),
     val guideFeatureEnabled: Boolean = false,
     val guideFeatureStatus: String = "AI 안내 설정을 확인해 주세요.",
+    val voiceRoutingEnabled: Boolean = false,
+    val voiceRoutingStatus: String = "원음 LLM 라우터 설정을 확인해 주세요.",
     val guide: SupplyGuideUiState = SupplyGuideUiState(),
     val schoolAnswer: SchoolAnswerUiState = SchoolAnswerUiState(),
     val basket: BasketUiState = BasketUiState(),
     val voiceInput: VoiceInputUiState = VoiceInputUiState(),
     val featureSettings: FeatureSettings = FeatureSettings(),
 )
+
+private fun DeliveryStop.toBasketMissionStop() = BasketMissionStop(
+    stopId = id,
+    expectedQuantity = quantity,
+)
+
+private fun FeatureSettings.hasSameBasketSettings(other: FeatureSettings): Boolean =
+    basketIntegrationEnabled == other.basketIntegrationEnabled &&
+        basketBaseUrl.trim().trimEnd('/') == other.basketBaseUrl.trim().trimEnd('/') &&
+        basketDeviceId.trim() == other.basketDeviceId.trim() &&
+        basketDeviceToken.trim() == other.basketDeviceToken.trim()
+
+private fun DeliveryPhase.isBasketMissionControllable(): Boolean =
+    this == DeliveryPhase.NAVIGATING ||
+        this == DeliveryPhase.WAITING_FOR_PICKUP ||
+        this == DeliveryPhase.RETURNING ||
+        this == DeliveryPhase.FAILED ||
+        this == DeliveryPhase.EMERGENCY_STOPPED
+
+/** Head tilt to 0°, three temi range samples and a 1 s stable track all fit in this window. */
+private const val PERSON_CHECK_TIMEOUT_MILLIS = 6_000L
+private const val VISIBLE_PERSON_CHECK_TIMEOUT_MILLIS = 15_000L
+const val VISIBLE_PERSON_STOP_PREFIX = "visible-person-"
+
+fun String.isVisiblePersonStop() = startsWith(VISIBLE_PERSON_STOP_PREFIX)

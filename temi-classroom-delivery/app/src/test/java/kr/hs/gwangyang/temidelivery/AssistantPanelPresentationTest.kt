@@ -52,4 +52,19 @@ class AssistantPanelPresentationTest {
         assertTrue(rendered.contains("선생님께 확인해 주세요."))
         assertFalse(rendered.contains("확인된 담당자"))
     }
+
+    @Test
+    fun `bundled directory answer is labelled as robot local data`() {
+        val rendered = formatSchoolAnswer(
+            SchoolAnswer(
+                answer = "로봇에 저장된 정보만 안내합니다.",
+                source = SupplyGuideSource.LOCAL_DEVICE,
+                model = null,
+                warning = null,
+                matches = emptyList(),
+            ),
+        )
+
+        assertTrue(rendered.contains("로봇 내장 교직원 명단 안내"))
+    }
 }

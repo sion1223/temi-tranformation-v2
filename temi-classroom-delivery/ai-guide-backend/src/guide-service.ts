@@ -59,7 +59,7 @@ export class GuideService {
         explanation: buildTeacherFallback(item),
         source: "teacher_fallback",
         model: null,
-        warning: "Luna와 NVIDIA NIM에 연결하지 못해 선생님이 입력한 내용만 그대로 안내합니다.",
+        warning: "Gemini에 연결하지 못해 선생님이 입력한 내용만 그대로 안내합니다.",
       };
     }
   }

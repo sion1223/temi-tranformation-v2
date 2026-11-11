@@ -9,11 +9,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 
 /**
  * HTTP/JSON adapter for an ESP32 Arduino basket controller.
@@ -25,8 +28,17 @@ class HttpBasketGateway(
     private val config: BasketClientConfig,
     private val nowMillis: () -> Long = System::currentTimeMillis,
 ) : BasketGateway {
-    private val statusEndpoint = URL("${config.baseUrl.trimEnd('/')}/api/v1/basket/status")
-    private val commandEndpoint = URL("${config.baseUrl.trimEnd('/')}/api/v1/basket/commands")
+    private val statusEndpoint = "${config.baseUrl.trimEnd('/')}/api/v1/basket/status"
+    private val commandEndpoint = "${config.baseUrl.trimEnd('/')}/api/v1/basket/commands"
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(config.connectTimeoutMillis.toLong(), TimeUnit.MILLISECONDS)
+        .readTimeout(config.readTimeoutMillis.toLong(), TimeUnit.MILLISECONDS)
+        .writeTimeout(config.readTimeoutMillis.toLong(), TimeUnit.MILLISECONDS)
+        .followRedirects(false)
+        .followSslRedirects(false)
+        // A servo command may already have run when a connection fails; never replay it.
+        .retryOnConnectionFailure(false)
+        .build()
 
     private val _connectionState = MutableStateFlow(BasketConnectionState.DISCONNECTED)
     override val connectionState: StateFlow<BasketConnectionState> = _connectionState.asStateFlow()
@@ -235,37 +247,29 @@ class HttpBasketGateway(
 
     private fun request(
         method: String,
-        endpoint: URL,
+        endpoint: String,
         requestBody: ByteArray? = null,
     ): JSONObject {
-        val connection = (endpoint.openConnection() as HttpURLConnection).apply {
-            requestMethod = method
-            connectTimeout = config.connectTimeoutMillis
-            readTimeout = config.readTimeoutMillis
-            useCaches = false
-            instanceFollowRedirects = false
-            setRequestProperty("Accept", "application/json")
-            setRequestProperty("Authorization", "Bearer ${config.deviceToken}")
-            if (requestBody != null) {
-                doOutput = true
-                setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                setFixedLengthStreamingMode(requestBody.size)
-            }
+        val builder = Request.Builder()
+            .url(endpoint)
+            .header("Accept", "application/json")
+            .header("Authorization", "Bearer ${config.deviceToken}")
+        when (method) {
+            "GET" -> builder.get()
+            "POST" -> builder.post(
+                checkNotNull(requestBody) { "POST 요청 본문이 필요합니다." }
+                    .toRequestBody(JSON_MEDIA_TYPE),
+            )
+            else -> error("지원하지 않는 바구니 HTTP 메서드입니다: $method")
         }
-        try {
-            if (requestBody != null) {
-                connection.outputStream.use { it.write(requestBody) }
-            }
-            val responseCode = connection.responseCode
-            val stream = if (responseCode in 200..299) connection.inputStream else connection.errorStream
-            val responseBody = stream?.use { readLimitedUtf8(it) }.orEmpty()
+
+        client.newCall(builder.build()).execute().use { response ->
+            val responseBody = response.body?.byteStream()?.use(::readLimitedUtf8).orEmpty()
             val root = runCatching { JSONObject(responseBody) }.getOrElse { cause ->
                 throw BasketProtocolException("바구니 응답이 올바른 JSON이 아닙니다.", cause)
             }
-            if (responseCode !in 200..299) throw parseHttpError(responseCode, root)
+            if (!response.isSuccessful) throw parseHttpError(response.code, root)
             return root
-        } finally {
-            connection.disconnect()
         }
     }
 
@@ -359,5 +363,6 @@ class HttpBasketGateway(
 
     private companion object {
         const val MAX_REASON_LENGTH = 200
+        val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
     }
 }

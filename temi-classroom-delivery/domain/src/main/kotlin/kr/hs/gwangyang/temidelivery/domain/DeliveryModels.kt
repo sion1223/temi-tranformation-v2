@@ -19,6 +19,8 @@ sealed interface Destination {
         val y: Float,
         val yaw: Float,
         override val displayName: String,
+        /** Transient person destinations require live visual confirmation at every goTo. */
+        val requiresVisualConfirmation: Boolean = false,
     ) : Destination
 }
 
@@ -45,6 +47,8 @@ data class DeliveryRoute(
     val returnDestination: Destination,
     val speed: DeliverySpeed = DeliverySpeed.VERY_SLOW,
     val highAccuracyArrival: Boolean = true,
+    /** After reaching a saved stop, briefly look for one person ahead and move up to them. */
+    val adjustToPerson: Boolean = false,
 )
 
 enum class DeliveryPhase {
@@ -77,6 +81,16 @@ data class DeliverySnapshot(
     val stopIndex: Int = -1,
     val message: String = "배부 경로를 확인한 뒤 시작해 주세요.",
     val failure: DeliveryFailure? = null,
+    /** Arrived at a saved stop and briefly waiting for the camera's person check; pickup is not yet offered. */
+    val personCheckPending: Boolean = false,
+    /** Short visual-confirmation move from the saved stop toward the person in front. */
+    val personAdjustment: Destination.Coordinate? = null,
+    /** Each stop gets at most one person check/adjustment. */
+    val personCheckedStopId: String? = null,
+    /** Short camera-estimated move toward a person who is still too far for temi's range check. */
+    val personStep: Destination.Coordinate? = null,
+    /** Steps already taken toward a person at the current stop. */
+    val personStepCount: Int = 0,
 ) {
     val currentStop: DeliveryStop?
         get() = route?.stops?.getOrNull(stopIndex)

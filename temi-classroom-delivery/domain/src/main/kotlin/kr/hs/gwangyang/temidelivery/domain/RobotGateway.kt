@@ -24,6 +24,9 @@ interface RobotGateway {
     fun followMe(speed: DeliverySpeed)
 
     fun speak(text: String)
+
+    /** Hands already-transcribed, non-app speech to temi Launcher's default NLU. */
+    fun startDefaultNlu(text: String)
 }
 
 interface DeliveryRouteRepository {

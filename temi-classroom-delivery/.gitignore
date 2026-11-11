@@ -18,3 +18,5 @@ app/src/debug/assets/ai_guide_config.local.json
 artifacts/
 __pycache__/
 *.py[cod]
+app/src/debug/assets/remote_control.local.json
+remote-control/*.local.txt

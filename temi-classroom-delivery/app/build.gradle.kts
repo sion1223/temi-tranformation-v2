@@ -2,23 +2,38 @@ plugins {
     id("com.android.application")
 }
 
+// Robot-direct BAZE key for debug APKs only, read from the Git-ignored backend .env.
+// The value is never committed; release builds get an empty key.
+val debugBazeApiKey: String = rootProject.file("ai-guide-backend/.env")
+    .takeIf { it.isFile }
+    ?.readLines()
+    ?.firstNotNullOfOrNull { line ->
+        line.trim().takeIf { it.startsWith("BAZE_API_KEY=") }?.substringAfter('=')?.trim()?.trim('"', '\'')
+    }
+    .orEmpty()
+
 android {
     namespace = "kr.hs.gwangyang.temidelivery"
     compileSdk = 37
 
     defaultConfig {
         applicationId = "kr.hs.gwangyang.temidelivery"
-        minSdk = 23
+        minSdk = 24
         // The target robot runs Android 11 (API 30). Keeping targetSdk at 30 avoids
         // introducing newer platform behavior changes on this sideloaded robot app.
         targetSdk = 30
-        versionCode = 8
-        versionName = "0.4.3"
+        versionCode = 13
+        versionName = "0.6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "BAZE_API_KEY", "\"\"")
     }
 
     buildTypes {
+        debug {
+            val escaped = debugBazeApiKey.replace("\\", "\\\\").replace("\"", "\\\"")
+            buildConfigField("String", "BAZE_API_KEY", "\"$escaped\"")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -35,6 +50,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     testOptions {
@@ -61,6 +77,7 @@ dependencies {
     implementation(project(":ai-guide-client"))
     implementation(project(":basket-client"))
     implementation("com.robotemi:sdk:1.138.0")
+    implementation("com.google.mediapipe:tasks-vision:0.10.32")
 
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
@@ -70,4 +87,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
     testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test:runner:1.5.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
 }

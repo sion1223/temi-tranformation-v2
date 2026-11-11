@@ -125,6 +125,9 @@ class VoiceCommandInterpreter {
         )
 
         val DIRECT_HOME_COMMANDS = setOf(
+            "홈베이스로",
+            // Observed on the target temi V3 when "홈베이스로" was spoken.
+            "본베이스로",
             "충전해",
             "충전해줘",
             "충전해주세요",
@@ -143,6 +146,8 @@ class VoiceCommandInterpreter {
 
         val HOME_BASE_ALIASES = setOf(
             "홈베이스",
+            // Keep ASR recovery explicit: broad fuzzy matching is unsafe for movement commands.
+            "본베이스",
             "충전기",
             "충전소",
             "충전도크",
@@ -221,6 +226,9 @@ class HandleVoiceCommandUseCase(
     private val deliveryCoordinator: DeliveryCoordinator,
     private val robotGateway: RobotGateway,
 ) {
+    fun interpret(transcript: String): VoiceCommandInterpretation =
+        interpreter.interpret(transcript, robotGateway.savedLocations.value)
+
     operator fun invoke(
         transcript: String,
         movementControlsEnabled: Boolean,

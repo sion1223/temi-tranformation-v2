@@ -8,31 +8,91 @@ object SupplyGuideClientFactory {
         context: Context,
         assetName: String = "ai_guide_config.json",
         localAssetName: String = "ai_guide_config.local.json",
+        bundledSupplyAssetName: String = "offline_supply_items.json",
+        bundledStaffAssetName: String = "offline_staff_directory.json",
+        bazeApiKey: String = "",
     ): SupplyGuideClientBundle {
-        val config = runCatching {
-            val selectedAsset = context.assets.list("")
-                ?.firstOrNull { it == localAssetName }
-                ?: assetName
-            val json = context.assets.open(selectedAsset).bufferedReader(Charsets.UTF_8).use { it.readText() }
-            parseConfig(JSONObject(json))
-        }.getOrElse { error ->
-            val message = error.message ?: "AI 안내 설정을 읽지 못했습니다."
-            return disabledBundle(message)
-        }
-
-        if (!config.enabled) {
-            return disabledBundle("AI 안내 서버가 꺼져 있습니다. ai_guide_config.json을 설정해 주세요.")
-        }
-        return runCatching {
-            SupplyGuideClientBundle(
-                gateway = HttpSupplyGuideGateway(config),
-                schoolAnswerGateway = HttpSchoolAnswerGateway(config),
-                speechTranscriptionGateway = HttpSpeechTranscriptionGateway(config),
-                enabled = true,
-                statusMessage = "AI 안내 서버 사용 가능",
+        val bundledData = runCatching {
+            BundledGuideDataParser.parse(
+                supplyCatalogJson = context.readUtf8Asset(bundledSupplyAssetName),
+                staffDirectoryJson = context.readUtf8Asset(bundledStaffAssetName),
             )
         }.getOrElse { error ->
-            disabledBundle(error.message ?: "AI 안내 서버 주소가 올바르지 않습니다.")
+            return disabledBundle(
+                error.message ?: "로봇 내장 안내 데이터를 읽지 못했습니다.",
+            )
+        }
+
+        val localSupplyGateway = BundledSupplyGuideGateway(bundledData.items)
+        val localSchoolGateway = BundledSchoolAnswerGateway(bundledData.teachers)
+
+        // Robot-direct BAZE takes priority: no PC server has to be running.
+        if (bazeApiKey.isNotBlank()) {
+            val baze = BazeDirectClient(bazeApiKey)
+            return SupplyGuideClientBundle(
+                gateway = ResilientSupplyGuideGateway(
+                    remote = BazeSupplyGuideGateway(baze, bundledData.items),
+                    local = localSupplyGateway,
+                    availability = RemoteAvailabilityGate(),
+                ),
+                schoolAnswerGateway = localSchoolGateway,
+                voiceRoutingGateway = BazeVoiceRoutingGateway(baze),
+                speechSynthesisGateway = BazeSpeechSynthesisGateway(baze),
+                voiceRoutingEnabled = true,
+                voiceRoutingStatusMessage = "Soniox 음성 인식 · Gemini 답변·음성 사용 가능 (PC 불필요)",
+                enabled = true,
+                statusMessage = "로봇 직접 연결 · Soniox + Gemini (PC 서버 불필요)",
+            )
+        }
+
+        val config = readOptionalRemoteConfig(context, assetName, localAssetName).getOrNull()
+
+        if (config?.enabled != true) {
+            return localBundle(
+                supplyGateway = localSupplyGateway,
+                schoolGateway = localSchoolGateway,
+                statusMessage = "로봇 내장 안내 사용 가능 · PC 서버 없이 작동",
+            )
+        }
+
+        return runCatching {
+            val availability = RemoteAvailabilityGate()
+            SupplyGuideClientBundle(
+                gateway = ResilientSupplyGuideGateway(
+                    remote = HttpSupplyGuideGateway(
+                        config = config,
+                        connectTimeoutMillis = REMOTE_CONNECT_TIMEOUT_MILLIS,
+                        readTimeoutMillis = REMOTE_READ_TIMEOUT_MILLIS,
+                    ),
+                    local = localSupplyGateway,
+                    availability = availability,
+                ),
+                schoolAnswerGateway = ResilientSchoolAnswerGateway(
+                    remote = HttpSchoolAnswerGateway(
+                        config = config,
+                        connectTimeoutMillis = REMOTE_CONNECT_TIMEOUT_MILLIS,
+                        readTimeoutMillis = REMOTE_READ_TIMEOUT_MILLIS,
+                    ),
+                    local = localSchoolGateway,
+                    availability = availability,
+                ),
+                voiceRoutingGateway = HttpVoiceRoutingGateway(
+                    config = config,
+                    connectTimeoutMillis = VOICE_ROUTER_CONNECT_TIMEOUT_MILLIS,
+                    readTimeoutMillis = VOICE_ROUTER_READ_TIMEOUT_MILLIS,
+                ),
+                speechSynthesisGateway = HttpSpeechSynthesisGateway(config),
+                voiceRoutingEnabled = true,
+                voiceRoutingStatusMessage = "Gemini 음성 이해·출력 사용 가능",
+                enabled = true,
+                statusMessage = "로봇 내장 안내 사용 가능 · PC 서버는 선택적 AI 보강",
+            )
+        }.getOrElse {
+            localBundle(
+                supplyGateway = localSupplyGateway,
+                schoolGateway = localSchoolGateway,
+                statusMessage = "로봇 내장 안내 사용 가능 · PC 서버 설정은 무시됨",
+            )
         }
     }
 
@@ -49,13 +109,50 @@ object SupplyGuideClientFactory {
         )
     }
 
+    private fun readOptionalRemoteConfig(
+        context: Context,
+        assetName: String,
+        localAssetName: String,
+    ): Result<SupplyGuideClientConfig> = runCatching {
+        val selectedAsset = context.assets.list("")
+            ?.firstOrNull { it == localAssetName }
+            ?: assetName
+        parseConfig(JSONObject(context.readUtf8Asset(selectedAsset)))
+    }
+
+    private fun Context.readUtf8Asset(name: String): String =
+        assets.open(name).bufferedReader(Charsets.UTF_8).use { it.readText() }
+
+    private fun localBundle(
+        supplyGateway: SupplyGuideGateway,
+        schoolGateway: SchoolAnswerGateway,
+        statusMessage: String,
+    ) = SupplyGuideClientBundle(
+        gateway = supplyGateway,
+        schoolAnswerGateway = schoolGateway,
+        voiceRoutingGateway = DisabledVoiceRoutingGateway(VOICE_ROUTER_DISABLED_MESSAGE),
+        voiceRoutingEnabled = false,
+        voiceRoutingStatusMessage = VOICE_ROUTER_DISABLED_MESSAGE,
+        enabled = true,
+        statusMessage = statusMessage,
+    )
+
     private fun disabledBundle(message: String) = SupplyGuideClientBundle(
         gateway = DisabledSupplyGuideGateway(message),
         schoolAnswerGateway = DisabledSchoolAnswerGateway(message),
-        speechTranscriptionGateway = DisabledSpeechTranscriptionGateway(message),
+        voiceRoutingGateway = DisabledVoiceRoutingGateway(message),
+        voiceRoutingEnabled = false,
+        voiceRoutingStatusMessage = message,
         enabled = false,
         statusMessage = message,
     )
+
+    private const val REMOTE_CONNECT_TIMEOUT_MILLIS = 1_000
+    private const val REMOTE_READ_TIMEOUT_MILLIS = 12_000
+    private const val VOICE_ROUTER_CONNECT_TIMEOUT_MILLIS = 3_000
+    private const val VOICE_ROUTER_READ_TIMEOUT_MILLIS = 45_000
+    private const val VOICE_ROUTER_DISABLED_MESSAGE =
+        "Gemini 음성 이해·출력를 사용하려면 ai_guide_config에서 PC 서버 연결을 켜야 합니다."
 }
 
 private class DisabledSupplyGuideGateway(
@@ -72,9 +169,9 @@ private class DisabledSchoolAnswerGateway(
         Result.failure(IllegalStateException(message))
 }
 
-private class DisabledSpeechTranscriptionGateway(
+private class DisabledVoiceRoutingGateway(
     private val message: String,
-) : SpeechTranscriptionGateway {
-    override suspend fun transcribeWav(wavBytes: ByteArray): Result<SpeechTranscript> =
+) : VoiceRoutingGateway {
+    override suspend fun routeWav(wavBytes: ByteArray): Result<VoiceRoute> =
         Result.failure(IllegalStateException(message))
 }

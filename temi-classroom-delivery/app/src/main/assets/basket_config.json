@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "enabled": false,
-  "baseUrl": "http://192.168.104.252",
+  "baseUrl": "http://192.168.105.177",
   "deviceId": "basket-01",
   "deviceToken": "",
   "connectTimeoutMillis": 1500,

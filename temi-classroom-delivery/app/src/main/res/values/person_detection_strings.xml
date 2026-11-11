@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="person_detection_title">사람 찾아 배부</string>
+    <string name="person_camera_on">사람 찾기 켜기</string>
+    <string name="person_camera_off">사람 찾기 끄기</string>
+    <string name="person_auto_start">감지 후 자동 배부</string>
+    <string name="person_auto_cancel">자동 배부 대기 취소</string>
+    <string name="person_detection_description">화면의 사람을 찾아 표시합니다. 자동 배부는 정면 1.3~2m 한 명의 거리를 확인한 뒤 1.1m 앞에서 멈춥니다. 먼 사람의 지도 위치는 아직 확인할 수 없습니다.</string>
+    <string name="person_camera_permission_denied">사람 찾기를 사용하려면 카메라 권한을 허용해 주세요.</string>
+    <string name="person_new_round">새 배부 회차 · 수령 기록 초기화</string>
+</resources>

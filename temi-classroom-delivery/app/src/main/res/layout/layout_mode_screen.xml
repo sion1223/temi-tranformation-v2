@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen mode status (Figma: "temi 모드 화면"). Sizes are the 1920x1080 design / 1.125 (temi density 180). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/modeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ios_background_grouped"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingStart="50dp"
+    android:paddingTop="30dp"
+    android:paddingEnd="50dp"
+    android:paddingBottom="38dp">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="temi"
+            android:textColor="@color/ios_label"
+            android:textSize="38sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="@string/mode_brand_subtitle"
+            android:textColor="@color/ios_label_secondary"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/tvModeClock"
+            style="@style/ModePill"
+            tools:text="19:04" />
+
+        <TextView
+            android:id="@+id/tvModeBattery"
+            style="@style/ModePill"
+            android:layout_marginStart="10dp"
+            tools:text="배터리 72%" />
+    </LinearLayout>
+
+    <!-- Body -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="26dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.9"
+            android:orientation="vertical">
+
+            <!-- Mode hero -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_mode_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="56dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/modeSymbol"
+                        android:layout_width="164dp"
+                        android:layout_height="164dp"
+                        android:background="@drawable/bg_circle"
+                        android:backgroundTint="@color/ios_green">
+
+                        <ImageView
+                            android:id="@+id/ivModeIcon"
+                            android:layout_width="88dp"
+                            android:layout_height="88dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_mode_roaming" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="40dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvModeEyebrow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mode_now"
+                            android:textColor="@color/ios_green"
+                            android:textSize="23sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvModeTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-black"
+                            android:letterSpacing="-0.02"
+                            android:textColor="@color/ios_label"
+                            android:textSize="88sp"
+                            tools:text="자율 순찰 중" />
+
+                        <TextView
+                            android:id="@+id/tvModeDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/ios_label_secondary"
+                            android:textSize="28sp"
+                            tools:text="교실을 천천히 돌아다니고 있어요" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvModeProgressLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/ios_label"
+                        android:textSize="27sp"
+                        tools:text="순찰 지점 3 / 5" />
+
+                    <TextView
+                        android:id="@+id/tvModeProgressDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ios_label_secondary"
+                        android:textSize="23sp"
+                        tools:text="다음: 배부2" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/pbMode"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="14dp"
+                    android:layout_marginTop="14dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/progress_mode"
+                    android:progressTint="@color/ios_green"
+                    tools:progress="60" />
+            </LinearLayout>
+
+            <!-- All modes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_mode_card"
+                android:orientation="vertical"
+                android:paddingStart="36dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="36dp"
+                android:paddingBottom="28dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mode_all_modes"
+                    android:textColor="@color/ios_label_secondary"
+                    android:textSize="21sp" />
+
+                <LinearLayout
+                    android:id="@+id/modeChips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/chipIdle" style="@style/ModeChip" android:text="@string/mode_chip_idle" android:drawableStart="@drawable/ic_mode_idle" />
+                    <TextView android:id="@+id/chipRoaming" style="@style/ModeChip" android:text="@string/mode_chip_roaming" android:drawableStart="@drawable/ic_mode_roaming" />
+                    <TextView android:id="@+id/chipDelivering" style="@style/ModeChip" android:text="@string/mode_chip_delivering" android:drawableStart="@drawable/ic_mode_delivering" />
+                    <TextView android:id="@+id/chipListening" style="@style/ModeChip" android:text="@string/mode_chip_listening" android:drawableStart="@drawable/ic_mode_listening" />
+                    <TextView android:id="@+id/chipCharging" style="@style/ModeChip" android:text="@string/mode_chip_charging" android:drawableStart="@drawable/ic_mode_charging" />
+                    <TextView android:id="@+id/chipStopped" style="@style/ModeChip" android:text="@string/mode_chip_stopped" android:drawableStart="@drawable/ic_mode_stopped" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Details -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="36dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_details_title"
+                android:textColor="@color/ios_label"
+                android:textSize="50sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_mode_card"
+                android:orientation="vertical"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp">
+
+                <LinearLayout style="@style/ModeRow">
+                    <TextView style="@style/ModeRowLabel" android:text="@string/mode_row_next" />
+                    <TextView android:id="@+id/tvRowNext" style="@style/ModeRowValue" tools:text="배부2" />
+                </LinearLayout>
+                <View style="@style/ModeSeparator" />
+                <LinearLayout style="@style/ModeRow">
+                    <TextView style="@style/ModeRowLabel" android:text="@string/mode_row_speed" />
+                    <TextView style="@style/ModeRowValue" android:text="@string/mode_row_speed_value" />
+                </LinearLayout>
+                <View style="@style/ModeSeparator" />
+                <LinearLayout style="@style/ModeRow">
+                    <TextView style="@style/ModeRowLabel" android:text="@string/mode_row_person" />
+                    <TextView style="@style/ModeRowValue" android:text="@string/mode_row_person_value" />
+                </LinearLayout>
+                <View style="@style/ModeSeparator" />
+                <LinearLayout style="@style/ModeRow">
+                    <TextView style="@style/ModeRowLabel" android:text="@string/mode_row_battery" />
+                    <TextView style="@style/ModeRowValue" android:text="@string/mode_row_battery_value" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/btnModeVoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_mode_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="28dp">
+
+                <FrameLayout
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/ios_purple">
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_mode_listening" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mode_voice_hint_title"
+                        android:textColor="@color/ios_label"
+                        android:textSize="27sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mode_voice_hint_body"
+                        android:textColor="@color/ios_label_secondary"
+                        android:textSize="21sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Actions -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnModeStop"
+            style="@style/ModeActionButton"
+            android:backgroundTint="@color/ios_red"
+            android:drawableStart="@drawable/ic_mode_stopped"
+            android:text="@string/mode_action_stop" />
+
+        <TextView
+            android:id="@+id/btnModeDeliver"
+            style="@style/ModeActionButton"
+            android:layout_marginStart="18dp"
+            android:backgroundTint="@color/ios_blue"
+            android:drawableStart="@drawable/ic_mode_delivering"
+            android:text="@string/mode_action_deliver" />
+
+        <TextView
+            android:id="@+id/btnModeRoamToggle"
+            style="@style/ModeActionButton"
+            android:layout_marginStart="18dp"
+            android:backgroundTint="@color/ios_fill_tertiary"
+            android:drawableStart="@drawable/ic_mode_idle"
+            android:drawableTint="@color/ios_label"
+            android:text="@string/mode_action_roam_off"
+            android:textColor="@color/ios_label" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnModeAdmin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:padding="16dp"
+            android:text="@string/mode_action_admin"
+            android:textColor="@color/ios_label_secondary"
+            android:textSize="23sp" />
+    </LinearLayout>
+</LinearLayout>

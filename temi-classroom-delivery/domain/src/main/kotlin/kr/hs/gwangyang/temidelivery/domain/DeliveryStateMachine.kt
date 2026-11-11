@@ -54,7 +54,7 @@ class DeliveryStateMachine {
     fun onNavigationEvent(event: NavigationEvent): DeliveryTransition {
         val route = state.route ?: return transition()
         val expectedDestination = when (state.phase) {
-            DeliveryPhase.NAVIGATING -> state.currentStop?.destination
+            DeliveryPhase.NAVIGATING -> state.personAdjustment ?: state.personStep ?: state.currentStop?.destination
             DeliveryPhase.RETURNING -> route.returnDestination
             else -> null
         } ?: return transition()
@@ -78,7 +78,7 @@ class DeliveryStateMachine {
 
     @Synchronized
     fun confirmPickup(): DeliveryTransition {
-        if (state.phase != DeliveryPhase.WAITING_FOR_PICKUP) return transition()
+        if (state.phase != DeliveryPhase.WAITING_FOR_PICKUP || state.personCheckPending) return transition()
         return moveToNextStopOrReturn("수령을 확인했습니다.")
     }
 
@@ -101,6 +101,10 @@ class DeliveryStateMachine {
                     phase = DeliveryPhase.NAVIGATING,
                     message = "${stop.destination.displayName}(으)로 다시 이동합니다.",
                     failure = null,
+                    personCheckPending = false,
+                    personAdjustment = null,
+                    personStep = null,
+                    personStepCount = 0,
                 )
                 transition(
                     RobotCommand.Speak("이동을 다시 시도합니다."),
@@ -124,6 +128,82 @@ class DeliveryStateMachine {
         }
     }
 
+    /** Camera found one person ahead of the saved stop: move up to them once. */
+    @Synchronized
+    fun adjustToPerson(destination: Destination.Coordinate): DeliveryTransition {
+        val route = state.route ?: return transition()
+        val stop = state.currentStop ?: return transition()
+        if (state.phase != DeliveryPhase.WAITING_FOR_PICKUP || !state.personCheckPending ||
+            !destination.requiresVisualConfirmation || destination.coordinateValidationError() != null
+        ) {
+            return transition()
+        }
+        state = state.copy(
+            phase = DeliveryPhase.NAVIGATING,
+            message = "${stop.recipient}: 앞에 있는 사람에게 조금 더 다가갑니다.",
+            personCheckPending = false,
+            personAdjustment = destination,
+            personCheckedStopId = stop.id,
+        )
+        return transition(
+            RobotCommand.Speak("앞에 계신 분께 조금 더 다가갈게요."),
+            RobotCommand.NavigateTo(destination, DeliverySpeed.VERY_SLOW, route.highAccuracyArrival),
+        )
+    }
+
+    /**
+     * The person ahead is visible but still beyond temi's range check: take one short,
+     * camera-estimated step and look again on arrival. Bounded per stop.
+     */
+    @Synchronized
+    fun stepTowardPerson(destination: Destination.Coordinate): DeliveryTransition {
+        val route = state.route ?: return transition()
+        val stop = state.currentStop ?: return transition()
+        if (state.phase != DeliveryPhase.WAITING_FOR_PICKUP || !state.personCheckPending ||
+            destination.requiresVisualConfirmation || destination.coordinateValidationError() != null ||
+            state.personStepCount >= MAX_PERSON_STEPS
+        ) {
+            return transition()
+        }
+        state = state.copy(
+            phase = DeliveryPhase.NAVIGATING,
+            message = "${stop.recipient}: 사람이 아직 멀어 조금 더 다가간 뒤 다시 확인합니다.",
+            personCheckPending = false,
+            personStep = destination,
+            personStepCount = state.personStepCount + 1,
+        )
+        return transition(
+            RobotCommand.NavigateTo(destination, DeliverySpeed.VERY_SLOW, route.highAccuracyArrival),
+        )
+    }
+
+    /** No eligible person (or camera unavailable): deliver at the saved stop as before. */
+    @Synchronized
+    fun finishPersonCheck(): DeliveryTransition {
+        val stop = state.currentStop ?: return transition()
+        if (state.phase != DeliveryPhase.WAITING_FOR_PICKUP || !state.personCheckPending) return transition()
+        state = state.copy(
+            message = "${stop.recipient}의 수령 확인을 기다리는 중입니다.",
+            personCheckPending = false,
+            personCheckedStopId = stop.id,
+        )
+        return transition(arrivalSpeech(stop))
+    }
+
+    /** Lost the person or left the safe envelope: stop and deliver where the robot now is. */
+    @Synchronized
+    fun cancelPersonAdjustment(reason: String): DeliveryTransition {
+        val stop = state.currentStop ?: return transition()
+        if (state.phase != DeliveryPhase.NAVIGATING || state.personAdjustment == null) return transition()
+        state = state.copy(
+            phase = DeliveryPhase.WAITING_FOR_PICKUP,
+            message = "$reason 현재 위치에서 ${stop.recipient}의 수령을 기다립니다.",
+            personAdjustment = null,
+            failure = null,
+        )
+        return transition(RobotCommand.StopMovement, arrivalSpeech(stop))
+    }
+
     @Synchronized
     fun returnNow(): DeliveryTransition {
         val route = state.route ?: return transition()
@@ -135,6 +215,9 @@ class DeliveryStateMachine {
             stopIndex = route.stops.size,
             message = "배부를 중단하고 ${route.returnDestination.displayName}(으)로 복귀 중입니다.",
             failure = null,
+            personCheckPending = false,
+            personAdjustment = null,
+            personStep = null,
         )
         return transition(
             RobotCommand.StopMovement,
@@ -150,6 +233,9 @@ class DeliveryStateMachine {
             phase = DeliveryPhase.CANCELLED,
             message = "배부 작업이 취소되었습니다.",
             failure = null,
+            personCheckPending = false,
+            personAdjustment = null,
+            personStep = null,
         )
         return transition(
             RobotCommand.StopMovement,
@@ -164,6 +250,9 @@ class DeliveryStateMachine {
             phase = DeliveryPhase.EMERGENCY_STOPPED,
             message = "긴급 정지했습니다. 주변 안전을 확인해 주세요.",
             failure = null,
+            personCheckPending = false,
+            personAdjustment = null,
+            personStep = null,
         )
         return transition(RobotCommand.StopMovement)
     }
@@ -189,6 +278,26 @@ class DeliveryStateMachine {
             return transition()
         }
         if (command !is RobotCommand.NavigateTo) return transition()
+        if (state.phase == DeliveryPhase.NAVIGATING && state.personStep != null && command.destination == state.personStep) {
+            val stop = state.currentStop ?: return transition()
+            state = state.copy(
+                phase = DeliveryPhase.WAITING_FOR_PICKUP,
+                message = "사람 쪽 이동을 시작하지 못해 현재 위치에서 ${stop.recipient}의 수령을 기다립니다.",
+                personStep = null,
+                personCheckPending = false,
+                personCheckedStopId = stop.id,
+            )
+            return transition()
+        }
+        if (state.phase == DeliveryPhase.NAVIGATING && command.destination == state.personAdjustment) {
+            val stop = state.currentStop ?: return transition()
+            state = state.copy(
+                phase = DeliveryPhase.WAITING_FOR_PICKUP,
+                message = "사람 앞 이동을 시작하지 못해 현재 위치에서 ${stop.recipient}의 수령을 기다립니다.",
+                personAdjustment = null,
+            )
+            return transition()
+        }
         val target = when (state.phase) {
             DeliveryPhase.NAVIGATING -> FailureTarget.CURRENT_STOP
             DeliveryPhase.RETURNING -> FailureTarget.RETURN_DESTINATION
@@ -231,21 +340,63 @@ class DeliveryStateMachine {
             transition(RobotCommand.Speak("복귀했습니다. 수업용품 배부를 마쳤습니다."))
         } else {
             val stop = state.currentStop ?: return transition()
+            if (state.personStep != null) {
+                state = state.copy(
+                    phase = DeliveryPhase.WAITING_FOR_PICKUP,
+                    message = "${stop.recipient} 쪽으로 이동했습니다 · 앞에 있는 사람을 다시 확인하는 중입니다.",
+                    failure = null,
+                    personCheckPending = true,
+                    personStep = null,
+                )
+                return transition()
+            }
+            // Saved stops and camera-planned person stops look for the person ahead; transient
+            // visual-confirmation targets are already the person's front spot.
+            val destination = stop.destination
+            val checkPerson = state.personAdjustment == null && route.adjustToPerson &&
+                !(destination is Destination.Coordinate && destination.requiresVisualConfirmation) &&
+                state.personCheckedStopId != stop.id
+            if (checkPerson) {
+                state = state.copy(
+                    phase = DeliveryPhase.WAITING_FOR_PICKUP,
+                    message = "${stop.recipient} 지점 도착 · 앞에 있는 사람을 확인하는 중입니다.",
+                    failure = null,
+                    personCheckPending = true,
+                )
+                return transition()
+            }
             state = state.copy(
                 phase = DeliveryPhase.WAITING_FOR_PICKUP,
                 message = "${stop.recipient}의 수령 확인을 기다리는 중입니다.",
                 failure = null,
+                personCheckPending = false,
+                personAdjustment = null,
             )
-            transition(
-                RobotCommand.Speak(
-                    "${stop.recipient}, 도착했습니다. 바구니에서 ${stop.supply} ${stop.quantity}개를 꺼내 주세요. " +
-                        "꺼낸 뒤 화면의 수령 확인 버튼을 눌러 주세요.",
-                ),
-            )
+            transition(arrivalSpeech(stop))
         }
     }
 
+    private fun arrivalSpeech(stop: DeliveryStop) = RobotCommand.Speak(
+        "${stop.recipient}, 도착했습니다. 바구니에서 ${stop.supply} ${stop.quantity}개를 꺼내 주세요. " +
+            "꺼낸 뒤 화면의 수령 확인 버튼을 눌러 주세요.",
+    )
+
     private fun navigationAborted(event: NavigationEvent): DeliveryTransition {
+        if (state.phase == DeliveryPhase.NAVIGATING && state.personAdjustment != null) {
+            return cancelPersonAdjustment("사람 앞 이동이 중단되었습니다.")
+        }
+        if (state.phase == DeliveryPhase.NAVIGATING && state.personStep != null) {
+            val stop = state.currentStop ?: return transition()
+            state = state.copy(
+                phase = DeliveryPhase.WAITING_FOR_PICKUP,
+                message = "사람 쪽 이동이 중단되어 현재 위치에서 ${stop.recipient}의 수령을 기다립니다.",
+                failure = null,
+                personStep = null,
+                personCheckPending = false,
+                personCheckedStopId = stop.id,
+            )
+            return transition(RobotCommand.StopMovement, arrivalSpeech(stop))
+        }
         val target = if (state.phase == DeliveryPhase.RETURNING) {
             FailureTarget.RETURN_DESTINATION
         } else {
@@ -278,6 +429,10 @@ class DeliveryStateMachine {
                 stopIndex = nextIndex,
                 message = "$prefix ${nextStop.destination.displayName}(으)로 이동합니다.",
                 failure = null,
+                personCheckPending = false,
+                personAdjustment = null,
+                personStep = null,
+                personStepCount = 0,
             )
             transition(
                 RobotCommand.Speak("$prefix 다음 배부 지점으로 이동합니다."),
@@ -289,6 +444,10 @@ class DeliveryStateMachine {
                 stopIndex = route.stops.size,
                 message = "$prefix 모든 지점을 마쳐 ${route.returnDestination.displayName}(으)로 복귀합니다.",
                 failure = null,
+                personCheckPending = false,
+                personAdjustment = null,
+                personStep = null,
+                personStepCount = 0,
             )
             transition(
                 RobotCommand.Speak("$prefix 모든 배부 지점을 마쳤습니다. 복귀합니다."),
@@ -402,6 +561,11 @@ class DeliveryStateMachine {
 
     private fun DeliveryPhase.isControllable() = isActiveMission() || this == DeliveryPhase.FAILED ||
         this == DeliveryPhase.EMERGENCY_STOPPED
+
+    companion object {
+        /** Camera-estimated steps toward a far person at one stop before delivering where the robot is. */
+        const val MAX_PERSON_STEPS = 3
+    }
 
     private sealed interface RouteValidation {
         data class Valid(val route: DeliveryRoute) : RouteValidation

@@ -23,11 +23,14 @@ class FakeBasketGateway(
 
     private var preparedMission: BasketMission? = null
     private var nextFailure: Throwable? = null
+    var refreshCalls: Int = 0
+        private set
     private val _commands = mutableListOf<FakeBasketCommand>()
     val commands: List<FakeBasketCommand>
         @Synchronized get() = _commands.toList()
 
     override suspend fun refresh(): Result<BasketSnapshot> {
+        refreshCalls += 1
         if (_connectionState.value != BasketConnectionState.READY) {
             return Result.failure(BasketException("가짜 바구니 연결이 준비되지 않았습니다."))
         }
@@ -93,6 +96,7 @@ class FakeBasketGateway(
                     sequence = _status.value.sequence + 1,
                     lock = BasketLockState.LOCKED,
                 )
+                preparedMission = null
                 acknowledge(BasketCommandType.LOCK)
                 Result.success(Unit)
             },

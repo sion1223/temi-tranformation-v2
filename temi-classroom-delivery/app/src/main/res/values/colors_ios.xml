@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Apple iOS 27 system colours (light), shared with the Figma mode-screen design. -->
+<resources>
+    <color name="ios_blue">#FF0088FF</color>
+    <color name="ios_green">#FF34C759</color>
+    <color name="ios_orange">#FFFF8D28</color>
+    <color name="ios_red">#FFFF383C</color>
+    <color name="ios_purple">#FFCB30E0</color>
+    <color name="ios_gray">#FF8E8E93</color>
+    <color name="ios_label">#FF000000</color>
+    <color name="ios_label_secondary">#993C3C43</color>
+    <color name="ios_background_grouped">#FFF2F2F7</color>
+    <color name="ios_background_secondary">#FFFFFFFF</color>
+    <color name="ios_fill_secondary">#29787880</color>
+    <color name="ios_fill_tertiary">#1F767680</color>
+    <color name="ios_separator">#1F000000</color>
+</resources>

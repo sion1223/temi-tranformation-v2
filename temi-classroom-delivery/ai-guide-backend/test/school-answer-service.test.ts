@@ -106,7 +106,7 @@ test("school answer never asks an LLM to guess when directory search has no matc
   assert.match(result.answer, /찾지 못했습니다/);
 });
 
-test("school answer uses deterministic staff facts if NIM and Luna both fail", async () => {
+test("school answer uses deterministic staff facts if Gemini fails", async () => {
   const generator: ExplanationGenerator = {
     async generate(): Promise<GeneratedExplanation> {
       throw new Error("both providers unavailable");
@@ -124,5 +124,5 @@ test("school answer uses deterministic staff facts if NIM and Luna both fail", a
   assert.equal(result.model, null);
   assert.match(result.answer, /김민지/);
   assert.match(result.answer, /과학실 안전 관리/);
-  assert.match(result.warning ?? "", /Luna와 NVIDIA NIM/);
+  assert.match(result.warning ?? "", /Gemini/);
 });

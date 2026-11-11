@@ -10,7 +10,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node --env-file=.env --env-file-if-exists=.env.local dist/src/index.js",
-    "test": "npm run build && node --test dist/test/config.test.js dist/test/directory-http.test.js dist/test/guide-service.test.js dist/test/http-server.test.js dist/test/nvidia-generator.test.js dist/test/openai-generator.test.js dist/test/provider-fallback.test.js dist/test/school-answer-service.test.js dist/test/staff-directory.test.js dist/test/transcription-http.test.js dist/test/transcription.test.js",
+    "test": "npm run build && node --test dist/test/config.test.js dist/test/directory-http.test.js dist/test/guide-service.test.js dist/test/http-server.test.js dist/test/nvidia-generator.test.js dist/test/openai-generator.test.js dist/test/provider-fallback.test.js dist/test/school-answer-service.test.js dist/test/staff-directory.test.js dist/test/transcription-http.test.js dist/test/transcription.test.js dist/test/voice-router.test.js dist/test/voice-routing-http.test.js dist/test/gemini.test.js dist/test/baze.test.js",
     "check": "npm run test"
   },
   "dependencies": {

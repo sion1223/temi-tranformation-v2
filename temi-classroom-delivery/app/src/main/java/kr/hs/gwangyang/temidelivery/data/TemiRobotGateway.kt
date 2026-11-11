@@ -1,7 +1,6 @@
 package kr.hs.gwangyang.temidelivery.data
 
 import com.robotemi.sdk.Robot
-import com.robotemi.sdk.TtsRequest
 import com.robotemi.sdk.listeners.OnGoToLocationStatusChangedListener
 import com.robotemi.sdk.listeners.OnLocationsUpdatedListener
 import com.robotemi.sdk.listeners.OnRobotReadyListener
@@ -25,7 +24,11 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Production adapter for the robotemi Android SDK. Register it once from Application.onCreate(). */
 class TemiRobotGateway(
     private val robot: Robot,
+    private val beforeStopMovement: () -> Unit = {},
+    private val beforeFollow: () -> Unit = {},
+    private val speakText: (String) -> Unit,
     private val speechEnabled: () -> Boolean = { true },
+    private val coordinateNavigationAllowed: (Destination.Coordinate) -> Boolean = { !it.requiresVisualConfirmation },
 ) : RobotGateway,
     OnRobotReadyListener,
     OnGoToLocationStatusChangedListener,
@@ -121,6 +124,9 @@ class TemiRobotGateway(
         speed: DeliverySpeed,
         highAccuracyArrival: Boolean,
     ) {
+        if (destination is Destination.Coordinate) {
+            check(coordinateNavigationAllowed(destination)) { "사람의 위치 확인이 만료되었습니다. 새 작업에서 다시 감지해 주세요." }
+        }
         val sdkSpeed = speed.toSdkNavigationSpeed()
         when (destination) {
             is Destination.SavedLocation -> robot.goTo(
@@ -143,23 +149,21 @@ class TemiRobotGateway(
     }
 
     override fun stopMovement() {
+        beforeStopMovement()
         robot.stopMovement()
     }
 
     override fun followMe(speed: DeliverySpeed) {
+        beforeFollow()
         robot.beWithMe(speed.toSdkFollowSpeed())
     }
 
     override fun speak(text: String) {
-        if (!speechEnabled()) return
-        robot.speak(
-            TtsRequest.create(
-                speech = text,
-                isShowOnConversationLayer = false,
-                language = TtsRequest.Language.KO_KR,
-                cached = true,
-            ),
-        )
+        if (speechEnabled()) speakText(text)
+    }
+
+    override fun startDefaultNlu(text: String) {
+        error("음성 처리는 Gemini에서 수행합니다. 앱과 서버 버전을 확인해 주세요.")
     }
 
     /**

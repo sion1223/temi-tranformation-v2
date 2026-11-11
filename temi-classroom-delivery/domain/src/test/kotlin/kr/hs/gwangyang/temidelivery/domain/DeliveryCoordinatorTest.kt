@@ -142,5 +142,7 @@ class DeliveryCoordinatorTest {
         override fun followMe(speed: DeliverySpeed) = Unit
 
         override fun speak(text: String) = Unit
+
+        override fun startDefaultNlu(text: String) = Unit
     }
 }

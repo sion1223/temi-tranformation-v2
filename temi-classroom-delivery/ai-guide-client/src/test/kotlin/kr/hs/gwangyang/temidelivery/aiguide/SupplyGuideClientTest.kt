@@ -4,6 +4,7 @@ import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.net.InetSocketAddress
@@ -152,12 +153,12 @@ class SupplyGuideClientTest {
     }
 
     @Test
-    fun `speech transcription client sends WAV and parses transcript`() = runBlocking {
+    fun `voice routing client sends raw WAV and parses the LLM destination`() = runBlocking {
         var authorization: String? = null
         var contentType: String? = null
         var audioSize = 0
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
-            createContext("/api/v1/transcriptions") { exchange ->
+            createContext("/api/v1/voice/route") { exchange ->
                 authorization = exchange.requestHeaders.getFirst("Authorization")
                 contentType = exchange.requestHeaders.getFirst("Content-Type")
                 audioSize = exchange.requestBody.use { it.readBytes().size }
@@ -165,8 +166,9 @@ class SupplyGuideClientTest {
                     {
                       "success": true,
                       "data": {
-                        "text": "진로 상담 선생님을 찾아 주세요.",
-                        "model": "gpt-transcribe",
+                        "transcript": "진로 상담 선생님을 찾아 주세요.",
+                        "destination": "school_assistant",
+                        "model": "gpt-audio-1.5",
                         "durationMs": 850,
                         "warning": null
                       }
@@ -180,7 +182,7 @@ class SupplyGuideClientTest {
         }
 
         try {
-            val gateway = HttpSpeechTranscriptionGateway(
+            val gateway = HttpVoiceRoutingGateway(
                 SupplyGuideClientConfig(
                     enabled = true,
                     baseUrl = "http://127.0.0.1:${server.address.port}",
@@ -189,18 +191,132 @@ class SupplyGuideClientTest {
             )
             val wav = ByteArray(144) { index -> index.toByte() }
 
-            val result = gateway.transcribeWav(wav).getOrThrow()
+            val result = gateway.routeWav(wav).getOrThrow()
 
             assertEquals("Bearer robot-token", authorization)
             assertEquals("audio/wav", contentType)
             assertEquals(wav.size, audioSize)
-            assertEquals("진로 상담 선생님을 찾아 주세요.", result.text)
-            assertEquals("gpt-transcribe", result.model)
+            assertEquals("진로 상담 선생님을 찾아 주세요.", result.transcript)
+            assertEquals(VoiceRouteDestination.SCHOOL_ASSISTANT, result.destination)
+            assertEquals("gpt-audio-1.5", result.model)
             assertEquals(850, result.durationMs)
         } finally {
             server.stop(0)
         }
     }
+
+    @Test
+    fun `bundled supply guide works without a remote server`() = runBlocking {
+        val data = bundledData()
+        val gateway = BundledSupplyGuideGateway(data.items)
+
+        val result = gateway.explain("science-kit").getOrThrow()
+
+        assertEquals(SupplyGuideSource.LOCAL_DEVICE, result.source)
+        assertTrue(result.explanation.contains("1단계"))
+        assertTrue(result.explanation.contains("맛보지 않습니다"))
+    }
+
+    @Test
+    fun `bundled directory searches only public staff`() = runBlocking {
+        val data = bundledData()
+        val gateway = BundledSchoolAnswerGateway(data.teachers)
+
+        val career = gateway.answer("진로 상담 선생님을 찾아 주세요").getOrThrow()
+        val privateRole = gateway.answer("비공개 업무 담당자를 찾아 주세요").getOrThrow()
+
+        assertEquals(SupplyGuideSource.LOCAL_DEVICE, career.source)
+        assertEquals("김진로", career.matches.single().name)
+        assertTrue(career.answer.contains("진로상담실"))
+        assertTrue(privateRole.matches.isEmpty())
+        assertFalse(privateRole.answer.contains("내부교사"))
+    }
+
+    @Test
+    fun `remote failure falls back to bundled data and opens circuit`() = runBlocking {
+        val data = bundledData()
+        var remoteCalls = 0
+        var remoteSchoolCalls = 0
+        val availability = RemoteAvailabilityGate(retryDelayMillis = 60_000) { 1_000 }
+        val remote = object : SupplyGuideGateway {
+            override suspend fun explain(itemId: String, question: String?): Result<SupplyGuide> {
+                remoteCalls += 1
+                return Result.failure(IllegalStateException("PC is off"))
+            }
+        }
+        val gateway = ResilientSupplyGuideGateway(
+            remote = remote,
+            local = BundledSupplyGuideGateway(data.items),
+            availability = availability,
+        )
+        val schoolGateway = ResilientSchoolAnswerGateway(
+            remote = object : SchoolAnswerGateway {
+                override suspend fun answer(question: String): Result<SchoolAnswer> {
+                    remoteSchoolCalls += 1
+                    return Result.failure(IllegalStateException("PC is off"))
+                }
+            },
+            local = BundledSchoolAnswerGateway(data.teachers),
+            availability = availability,
+        )
+
+        val first = gateway.explain("science-kit").getOrThrow()
+        val second = gateway.explain("science-kit").getOrThrow()
+        val school = schoolGateway.answer("진로 상담 담당자").getOrThrow()
+
+        assertEquals(1, remoteCalls)
+        assertEquals(0, remoteSchoolCalls)
+        assertEquals(SupplyGuideSource.LOCAL_DEVICE, first.source)
+        assertTrue(first.warning.orEmpty().contains("PC 안내 서버 연결 없이"))
+        assertEquals(SupplyGuideSource.LOCAL_DEVICE, second.source)
+        assertEquals("김진로", school.matches.single().name)
+    }
+
+    private fun bundledData(): BundledGuideData = BundledGuideDataParser.parse(
+        supplyCatalogJson = """
+            {
+              "schemaVersion": 1,
+              "items": [
+                {
+                  "id": "science-kit",
+                  "name": "과학 실험 키트",
+                  "shortDescription": "관찰 실험 준비물입니다.",
+                  "usageSteps": ["내용물을 확인합니다."],
+                  "safetyNotes": ["재료를 맛보지 않습니다."]
+                }
+              ]
+            }
+        """.trimIndent(),
+        staffDirectoryJson = """
+            {
+              "schemaVersion": 1,
+              "staff": [
+                {
+                  "id": "career-teacher",
+                  "name": "김진로",
+                  "title": "진로 교사",
+                  "subjects": ["진로"],
+                  "responsibilities": ["진로 상담", "진학 상담"],
+                  "department": "진로상담부",
+                  "location": "진로상담실",
+                  "aliases": ["진로쌤"],
+                  "visibility": "public"
+                },
+                {
+                  "id": "internal-teacher",
+                  "name": "내부교사",
+                  "title": "교사",
+                  "subjects": ["비공개"],
+                  "responsibilities": ["비공개 업무"],
+                  "department": "내부",
+                  "location": "비공개",
+                  "aliases": [],
+                  "visibility": "internal"
+                }
+              ]
+            }
+        """.trimIndent(),
+    )
 
     private fun guideResponse(source: String, model: String): String = """
         {

@@ -25,6 +25,8 @@ import kr.hs.gwangyang.temidelivery.basket.BasketConnectionState
 import kr.hs.gwangyang.temidelivery.databinding.ActivityMainBinding
 import kr.hs.gwangyang.temidelivery.domain.DeliveryPhase
 import kr.hs.gwangyang.temidelivery.domain.FailureTarget
+import kr.hs.gwangyang.temidelivery.vision.PersonDetectionController
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.system.exitProcess
@@ -33,12 +35,18 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var kioskBackCallback: OnBackPressedCallback
     private lateinit var temiVoiceController: TemiVoiceActivationController
+    private lateinit var personDetectionController: PersonDetectionController
+    private lateinit var modeController: ModeScreenController
+    private val autoRoam get() = (application as TemiDeliveryApplication).container.autoRoam
     private val recorder by lazy { Pcm16WavRecorder() }
     private var currentSettings = FeatureSettings()
+    private var voiceRoutingAvailable = false
     private var settingsFormInitialized = false
     private var activityStarted = false
     private var startAfterPermission = false
     private var lastRenderedTranscript: String? = null
+    private var lastAutoRoamSetting: Boolean? = null
+    private val headController get() = (application as TemiDeliveryApplication).container.headControl.controller
 
     private val microphonePermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -50,6 +58,13 @@ class MainActivity : AppCompatActivity() {
         startAfterPermission = false
     }
 
+    private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (::personDetectionController.isInitialized) {
+            if (granted && activityStarted) personDetectionController.startCamera()
+            else if (!granted) personDetectionController.showPermissionDenied()
+        }
+    }
+
     private val viewModel: DeliveryViewModel by viewModels {
         DeliveryViewModel.Factory((application as TemiDeliveryApplication).container)
     }
@@ -59,6 +74,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        personDetectionController = PersonDetectionController(this, binding.personDetection,
+            (application as TemiDeliveryApplication).container, viewModel,
+            requestCameraPermission = { cameraPermission.launch(Manifest.permission.CAMERA) })
 
         kioskBackCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -69,7 +87,7 @@ class MainActivity : AppCompatActivity() {
 
         temiVoiceController = TemiVoiceActivationController(
             robot = Robot.getInstance(),
-            onTranscript = viewModel::acceptTemiVoiceTranscript,
+            onActivated = { requestMicrophoneStart(resumeAfterPermission = true) },
             onStatus = viewModel::updateVoiceStatus,
         )
         binding.spinnerVoiceMode.adapter = ArrayAdapter(
@@ -83,6 +101,25 @@ class MainActivity : AppCompatActivity() {
         )
 
         binding.btnRefresh.setOnClickListener { viewModel.refreshRobotInfo() }
+        binding.etHeadAngle.setText((application as TemiDeliveryApplication).container
+            .featureSettingsStore.current().headAngleDegrees.toString())
+        binding.btnHoldHeadAngle.setOnClickListener {
+            val degrees = binding.etHeadAngle.text?.toString()?.trim()?.toIntOrNull()
+            if (degrees == null || degrees !in MIN_HEAD_ANGLE..MAX_HEAD_ANGLE) {
+                binding.etHeadAngle.error = getString(R.string.head_angle_invalid)
+            } else {
+                showHeadControlResult(headController.applyAngle(degrees))
+            }
+        }
+        binding.btnReleaseHeadAngle.setOnClickListener { headController.releaseAngle() }
+        binding.btnUseCurrentHeadAngle.setOnClickListener {
+            headController.state.value.currentAngle?.let { binding.etHeadAngle.setText(it.toString()) }
+        }
+        binding.btnTogglePersonTracking.setOnClickListener {
+            headController.state.value.tracking?.let {
+                showHeadControlResult(headController.setPersonTracking(!it))
+            }
+        }
         binding.btnFeatureSettings.setOnClickListener {
             binding.groupFeatureSettings.isVisible = !binding.groupFeatureSettings.isVisible
         }
@@ -97,15 +134,17 @@ class MainActivity : AppCompatActivity() {
             viewModel.askSchoolQuestion(binding.etSchoolQuestion.text?.toString().orEmpty())
         }
         binding.btnRefreshBasket.setOnClickListener { viewModel.refreshBasket() }
+        binding.btnBasketUnlock.setOnClickListener { viewModel.requestBasketUnlock() }
         binding.btnBasketSafeLock.setOnClickListener { viewModel.requestBasketSafeLock() }
         binding.btnVoiceQuestion.setOnClickListener {
             when (currentSettings.voiceActivationMode) {
-                VoiceActivationMode.TAP_TO_TALK -> {
-                    if (recorder.isRecording) stopMicrophoneRecording() else requestMicrophoneStart(true)
+                VoiceActivationMode.TAP_TO_TALK,
+                VoiceActivationMode.TEMI_WAKE_WORD -> {
+                    if (recorder.isRecording) stopMicrophoneRecording()
+                    else requestMicrophoneStart(resumeAfterPermission = true)
                 }
+
                 VoiceActivationMode.HOLD_TO_TALK -> Unit
-                VoiceActivationMode.TEMI_WAKE_WORD -> temiVoiceController.askNow()
-                    .onFailure(viewModel::reportVoiceError)
             }
         }
         binding.btnVoiceQuestion.setOnTouchListener { view, event ->
@@ -114,7 +153,7 @@ class MainActivity : AppCompatActivity() {
             }
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    requestMicrophoneStart(false)
+                    requestMicrophoneStart(resumeAfterPermission = false)
                     true
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
@@ -125,7 +164,15 @@ class MainActivity : AppCompatActivity() {
                 else -> true
             }
         }
-        binding.btnStart.setOnClickListener { viewModel.startDelivery() }
+        binding.btnStart.setOnClickListener {
+            // With camera permission the people visible right now become the route; with nobody
+            // visible the saved stops run, each briefly looking for one person ahead.
+            if (checkSelfPermission(Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                personDetectionController.startVisiblePeopleDelivery()
+            } else {
+                viewModel.startDelivery(adjustToPerson = false)
+            }
+        }
         binding.btnExplainSupply.setOnClickListener { viewModel.requestSupplyGuide() }
         binding.btnConfirmPickup.setOnClickListener { viewModel.confirmPickup() }
         binding.btnRetry.setOnClickListener { viewModel.retry() }
@@ -135,22 +182,56 @@ class MainActivity : AppCompatActivity() {
         binding.btnEmergencyStop.setOnClickListener { viewModel.emergencyStop() }
         binding.btnReset.setOnClickListener { viewModel.reset() }
 
+        val container = (application as TemiDeliveryApplication).container
+        modeController = ModeScreenController(
+            activity = this,
+            screen = binding.modeScreen,
+            autoRoam = container.autoRoam,
+            viewModel = viewModel,
+            featureSettingsStore = container.featureSettingsStore,
+            canStartDelivery = { binding.btnStart.isEnabled },
+            startDelivery = { binding.btnStart.performClick() },
+            startVoice = { requestMicrophoneStart(resumeAfterPermission = true) },
+        )
+        binding.btnShowModeScreen.setOnClickListener { modeController.showModeScreen() }
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState.collect(::render)
+                launch { viewModel.uiState.collect(::render) }
+                launch { headController.state.collect(::renderHeadControl) }
+                launch { autoRoam.state.collect(modeController::onRoamState) }
+                launch {
+                    while (true) {
+                        modeController.onClockTick()
+                        delay(MODE_CLOCK_TICK_MILLIS)
+                    }
+                }
             }
         }
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN && ::modeController.isInitialized) modeController.onTouchDown()
+        return super.dispatchTouchEvent(event)
     }
 
     override fun onStart() {
         super.onStart()
         activityStarted = true
+        (application as TemiDeliveryApplication).container.speechOutput.setPaused(false)
         applyFeatureSettings(currentSettings)
         viewModel.refreshRobotInfo()
+        headController.setForeground(true)
+        autoRoam.setForeground(true)
     }
 
     override fun onStop() {
         activityStarted = false
+        viewModel.cancelPendingVoiceResponse()
+        (application as TemiDeliveryApplication).container.speechOutput.setPaused(true)
+        personDetectionController.stopCamera()
+        headController.setForeground(false)
+        autoRoam.setForeground(false)
         val wasRecording = recorder.isRecording
         recorder.cancel()
         if (wasRecording) viewModel.updateVoiceStatus("녹음을 취소했습니다.")
@@ -183,21 +264,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyFeatureSettings(settings: FeatureSettings) {
+        if (!settings.speechOutputEnabled) (application as TemiDeliveryApplication).container.speechOutput.stop()
         if (
             recorder.isRecording &&
             (!settings.voiceInputEnabled || settings.voiceActivationMode != currentSettings.voiceActivationMode)
         ) {
             recorder.cancel()
+            (application as TemiDeliveryApplication).container.speechOutput.setPaused(false)
             viewModel.updateVoiceStatus("음성 입력 방식이 바뀌어 녹음을 취소했습니다.")
         }
         currentSettings = settings
         applyScreenPolicy(settings)
         kioskBackCallback.isEnabled = settings.blockBackEnabled
-        if (
-            activityStarted && settings.voiceInputEnabled &&
-            settings.voiceActivationMode == VoiceActivationMode.TEMI_WAKE_WORD
-        ) {
-            temiVoiceController.start()
+        if (activityStarted && settings.voiceInputEnabled && voiceRoutingAvailable) {
+            temiVoiceController.start(
+                wakeWordEnabled = settings.voiceActivationMode == VoiceActivationMode.TEMI_WAKE_WORD,
+            )
         } else {
             temiVoiceController.stop()
         }
@@ -211,6 +293,7 @@ class MainActivity : AppCompatActivity() {
         switchImmersive.isChecked = settings.immersiveModeEnabled
         switchBlockBack.isChecked = settings.blockBackEnabled
         switchDeliveryControls.isChecked = settings.deliveryControlsEnabled
+        switchAutoRoam.isChecked = settings.autoRoamEnabled
         switchBasketIntegration.isChecked = settings.basketIntegrationEnabled
         spinnerVoiceMode.setSelection(settings.voiceActivationMode.ordinal)
         etBasketUrl.setText(settings.basketBaseUrl)
@@ -221,9 +304,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun saveFeatureSettings() {
         val mode = VoiceActivationMode.entries.getOrElse(binding.spinnerVoiceMode.selectedItemPosition) {
-            VoiceActivationMode.TAP_TO_TALK
+            VoiceActivationMode.TEMI_WAKE_WORD
         }
-        val settings = FeatureSettings(
+        val settings = (application as TemiDeliveryApplication).container.featureSettingsStore.current().copy(
             aiAssistantEnabled = binding.switchAiAssistant.isChecked,
             speechOutputEnabled = binding.switchSpeechOutput.isChecked,
             voiceInputEnabled = binding.switchVoiceInput.isChecked,
@@ -232,6 +315,7 @@ class MainActivity : AppCompatActivity() {
             immersiveModeEnabled = binding.switchImmersive.isChecked,
             blockBackEnabled = binding.switchBlockBack.isChecked,
             deliveryControlsEnabled = binding.switchDeliveryControls.isChecked,
+            autoRoamEnabled = binding.switchAutoRoam.isChecked,
             basketIntegrationEnabled = binding.switchBasketIntegration.isChecked,
             basketBaseUrl = binding.etBasketUrl.text?.toString().orEmpty(),
             basketDeviceId = binding.etBasketDeviceId.text?.toString().orEmpty(),
@@ -251,8 +335,36 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
+    private fun showHeadControlResult(result: Result<Unit>) {
+        result.onFailure { error ->
+            AlertDialog.Builder(this)
+                .setTitle(R.string.head_control_title)
+                .setMessage(error.message)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+        }
+    }
+
+    private fun renderHeadControl(state: HeadControlState) = with(binding) {
+        tvHeadControlStatus.text = getString(
+            R.string.head_status_format,
+            state.currentAngle?.let { "$it°" } ?: "—",
+            if (state.holdEnabled) "${state.targetAngle}°" else getString(R.string.head_hold_off),
+            state.status,
+        )
+        btnHoldHeadAngle.isEnabled = state.canControl
+        btnReleaseHeadAngle.isEnabled = state.holdEnabled
+        btnUseCurrentHeadAngle.isEnabled = state.currentAngle != null
+        btnTogglePersonTracking.isEnabled = state.canControl && state.tracking != null
+        btnTogglePersonTracking.setText(when (state.tracking) {
+            true -> R.string.person_tracking_turn_off
+            false -> R.string.person_tracking_turn_on
+            null -> R.string.person_tracking_waiting
+        })
+    }
+
     private fun requestMicrophoneStart(resumeAfterPermission: Boolean) {
-        if (!currentSettings.voiceInputEnabled || !currentSettings.aiAssistantEnabled) return
+        if (!currentSettings.voiceInputEnabled || !voiceRoutingAvailable || recorder.isRecording) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !=
             PackageManager.PERMISSION_GRANTED
         ) {
@@ -264,17 +376,23 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startMicrophoneRecording() {
+        viewModel.cancelPendingVoiceResponse()
+        val speechOutput = (application as TemiDeliveryApplication).container.speechOutput
+        speechOutput.setPaused(true)
         recorder.start { result ->
-            result.onSuccess(viewModel::transcribeVoice)
+            if (!activityStarted) return@start
+            speechOutput.setPaused(false)
+            result.onSuccess(viewModel::routeVoice)
                 .onFailure(viewModel::reportVoiceError)
         }.onSuccess {
             viewModel.updateVoiceStatus(getString(R.string.voice_recording), recording = true)
-        }.onFailure(viewModel::reportVoiceError)
+        }.onFailure { speechOutput.setPaused(false); viewModel.reportVoiceError(it) }
     }
 
     private fun stopMicrophoneRecording() {
+        (application as TemiDeliveryApplication).container.speechOutput.setPaused(false)
         recorder.stop()
-            .onSuccess(viewModel::transcribeVoice)
+            .onSuccess(viewModel::routeVoice)
             .onFailure(viewModel::reportVoiceError)
     }
 
@@ -304,6 +422,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun render(ui: DeliveryUiState) = with(binding) {
+        voiceRoutingAvailable = ui.voiceRoutingEnabled
         applyFeatureSettings(ui.featureSettings)
         if (!settingsFormInitialized) populateSettingsForm(ui.featureSettings)
 
@@ -351,13 +470,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         groupVoiceInput.isVisible = ui.featureSettings.voiceInputEnabled
-        val usesTemiAsr = ui.featureSettings.voiceActivationMode == VoiceActivationMode.TEMI_WAKE_WORD
-        val selectedVoiceInputAvailable = if (usesTemiAsr) {
-            ui.robotReady
-        } else {
-            ui.guideFeatureEnabled && !ui.schoolAnswer.isLoading
-        }
-        btnVoiceQuestion.isEnabled = selectedVoiceInputAvailable && !ui.voiceInput.isTranscribing
+        btnVoiceQuestion.isEnabled = ui.voiceRoutingEnabled && !ui.voiceInput.isTranscribing
         btnVoiceQuestion.text = when {
             ui.voiceInput.isRecording -> getString(R.string.voice_question_stop)
             ui.featureSettings.voiceActivationMode == VoiceActivationMode.HOLD_TO_TALK ->
@@ -368,6 +481,7 @@ class MainActivity : AppCompatActivity() {
         }
         tvVoiceStatus.text = when {
             ui.voiceInput.error != null -> "음성 입력 오류: ${ui.voiceInput.error}"
+            !ui.voiceRoutingEnabled -> ui.voiceRoutingStatus
             ui.voiceInput.warning != null -> "${ui.voiceInput.status}\n주의: ${ui.voiceInput.warning}"
             else -> ui.voiceInput.status
         }
@@ -379,11 +493,13 @@ class MainActivity : AppCompatActivity() {
             etSchoolQuestion.setSelection(transcript.length)
         }
 
-        btnRefreshBasket.isEnabled = ui.basket.enabled && !ui.basket.isRefreshing && !ui.basket.isActing
-        btnBasketSafeLock.isEnabled = ui.basket.enabled && !ui.basket.isRefreshing && !ui.basket.isActing
+        val basketBusy = ui.basket.isRefreshing || ui.basket.isActing
+        btnRefreshBasket.isEnabled = ui.basket.enabled && !basketBusy
+        btnBasketSafeLock.isEnabled = ui.basket.enabled && !basketBusy
         tvBasketStatus.text = when {
             !ui.basket.enabled -> ui.basket.featureStatus
             ui.basket.isRefreshing -> getString(R.string.basket_loading)
+            ui.basket.isActing -> ui.basket.actionMessage ?: getString(R.string.basket_loading)
             ui.basket.error != null -> getString(R.string.basket_error_format, ui.basket.error)
             ui.basket.actionMessage != null -> ui.basket.actionMessage
             ui.basket.connection == BasketConnectionState.READY -> buildString {
@@ -404,7 +520,8 @@ class MainActivity : AppCompatActivity() {
             else -> getString(R.string.basket_connection_format, ui.basket.connection.name)
         }
 
-        val route = ui.route
+        val route = ui.mission.route?.takeIf { it.stops.firstOrNull()?.id?.startsWith("detected-person-") == true }
+            ?: ui.route
         tvRoute.text = when {
             ui.isLoadingRoute -> "배부 경로를 읽는 중입니다."
             route == null -> "배부 경로를 불러오지 못했습니다."
@@ -441,6 +558,10 @@ class MainActivity : AppCompatActivity() {
 
         val phase = ui.mission.phase
         val currentStop = ui.mission.currentStop
+        btnBasketUnlock.isVisible = ui.basket.enabled && phase == DeliveryPhase.WAITING_FOR_PICKUP
+        btnBasketUnlock.isEnabled = !basketBusy &&
+            ui.basket.missionStopId == currentStop?.id &&
+            ui.basket.unlockedStopId != currentStop?.id
         val hasGuideItem = phase == DeliveryPhase.WAITING_FOR_PICKUP &&
             !currentStop?.guideItemId.isNullOrBlank()
         groupAiGuide.isVisible = hasGuideItem && ui.featureSettings.aiAssistantEnabled
@@ -460,10 +581,12 @@ class MainActivity : AppCompatActivity() {
                 guide.error != null -> getString(R.string.ai_guide_error_format, guide.error)
                 guide.explanation != null -> buildString {
                     val sourceLabel = when (guide.source) {
+                        SupplyGuideSource.GEMINI -> guide.model ?: "Gemini"
                         SupplyGuideSource.NVIDIA_NIM ->
                             guide.model ?: "NVIDIA NIM · DeepSeek V4 Flash"
                         SupplyGuideSource.LUNA -> guide.model ?: "Luna"
                         SupplyGuideSource.TEACHER_FALLBACK -> "선생님 입력 대체 안내"
+                        SupplyGuideSource.LOCAL_DEVICE -> "로봇 내장 승인 자료 안내"
                         null -> "안내"
                     }
                     appendLine(sourceLabel)
@@ -478,23 +601,32 @@ class MainActivity : AppCompatActivity() {
         groupMissionOverview.isVisible = deliveryEnabled
         groupPrimaryActions.isVisible = deliveryEnabled
         groupSecondaryActions.isVisible = deliveryEnabled
-        val canStart = deliveryEnabled && ui.robotReady && route != null && phase.canStartMission()
+        val canStart = deliveryEnabled && ui.robotReady && route != null &&
+            phase.canStartMission() && !basketBusy
         btnStart.isEnabled = canStart
+        personDetectionController.onMissionChanged()
         btnConfirmPickup.isVisible = phase == DeliveryPhase.WAITING_FOR_PICKUP
+        btnConfirmPickup.isEnabled = !basketBusy && !ui.mission.personCheckPending &&
+            (!ui.basket.enabled || ui.basket.unlockedStopId == currentStop?.id)
         btnRetry.isVisible = phase == DeliveryPhase.FAILED &&
             ui.mission.failure?.target != FailureTarget.NONE
+        btnRetry.isEnabled = !basketBusy
         btnSkip.isVisible = phase == DeliveryPhase.WAITING_FOR_PICKUP ||
             (phase == DeliveryPhase.FAILED &&
                 ui.mission.failure?.target == FailureTarget.CURRENT_STOP)
+        btnSkip.isEnabled = !basketBusy
         btnReturn.isVisible = phase.isControllable() && ui.mission.route != null
+        btnReturn.isEnabled = !basketBusy
         btnCancel.isVisible = phase.isControllable()
-        btnEmergencyStop.isEnabled = phase.isControllable()
+        btnCancel.isEnabled = !basketBusy
+        btnEmergencyStop.isEnabled = phase.isControllable() || ui.basket.isActing
         btnReset.isVisible = phase in setOf(
             DeliveryPhase.COMPLETED,
             DeliveryPhase.CONFIGURATION_ERROR,
             DeliveryPhase.CANCELLED,
             DeliveryPhase.EMERGENCY_STOPPED,
         )
+        btnReset.isEnabled = !basketBusy
 
         groupFailure.isVisible = phase == DeliveryPhase.FAILED ||
             phase == DeliveryPhase.CONFIGURATION_ERROR
@@ -504,6 +636,13 @@ class MainActivity : AppCompatActivity() {
                 failure.descriptionId?.let { append(" (코드 $it)") }
             }
         }.orEmpty()
+
+        // The mode toggle on the overlay saves settings directly; keep the admin switch in step.
+        if (lastAutoRoamSetting != ui.featureSettings.autoRoamEnabled) {
+            lastAutoRoamSetting = ui.featureSettings.autoRoamEnabled
+            switchAutoRoam.isChecked = ui.featureSettings.autoRoamEnabled
+        }
+        modeController.onUiState(ui)
     }
 
     private fun DeliveryPhase.toKoreanLabel() = when (this) {
@@ -527,4 +666,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun DeliveryPhase.isControllable() = isActive() || this == DeliveryPhase.FAILED ||
         this == DeliveryPhase.EMERGENCY_STOPPED
+
+    private companion object {
+        const val MODE_CLOCK_TICK_MILLIS = 5_000L
+    }
 }

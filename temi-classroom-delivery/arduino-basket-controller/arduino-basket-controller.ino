@@ -173,10 +173,25 @@ void successfulCommandResponse(const String& requestId) {
 }
 
 void handleStatus() {
-  if (!authorized()) {
+  Serial.println();
+  Serial.println("========== HTTP STATUS ==========");
+  Serial.println("GET /api/v1/basket/status");
+
+  if (!server.hasHeader("Authorization")) {
+    Serial.println("AUTH: MISSING");
     sendError(401, "unauthorized", "바구니 장치 토큰이 올바르지 않습니다.");
     return;
   }
+
+  Serial.println("AUTH: HEADER RECEIVED");
+  if (!authorized()) {
+    Serial.println("AUTH: FAILED");
+    sendError(401, "unauthorized", "바구니 장치 토큰이 올바르지 않습니다.");
+    return;
+  }
+
+  Serial.println("AUTH: OK");
+  Serial.println("STATUS: 200 OK");
   sendJson(200, statusEnvelope());
 }
 

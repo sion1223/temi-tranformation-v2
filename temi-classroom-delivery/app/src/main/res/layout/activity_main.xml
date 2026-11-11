@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<ScrollView
+    android:id="@+id/adminScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -10,6 +15,13 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnShowModeScreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/mode_action_show" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -81,6 +93,106 @@
             android:text="@string/kiosk_setup_button"
             android:textSize="15sp"
             android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/groupHeadControl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/panel_background"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/head_control_title"
+                android:textColor="@color/brand_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/head_control_description"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/etHeadAngle"
+                    android:text="@string/head_angle_label"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/etHeadAngle"
+                    android:layout_width="90dp"
+                    android:layout_height="56dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:gravity="center"
+                    android:hint="@string/head_angle_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="numberSigned"
+                    android:maxLength="3"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnUseCurrentHeadAngle"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/head_use_current_angle" />
+
+                <Button
+                    android:id="@+id/btnHoldHeadAngle"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1.2"
+                    android:backgroundTint="@color/brand_blue"
+                    android:text="@string/head_apply_angle"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/btnReleaseHeadAngle"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/head_release_angle" />
+
+                <Button
+                    android:id="@+id/btnTogglePersonTracking"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1.2"
+                    android:text="@string/person_tracking_waiting" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHeadControlStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <include android:id="@+id/personDetection" layout="@layout/layout_person_detection" />
 
         <LinearLayout
             android:id="@+id/groupFeatureSettings"
@@ -168,6 +280,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/setting_delivery_controls" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchAutoRoam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/setting_auto_roam" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -506,6 +625,15 @@
                 android:textSize="15sp" />
 
             <Button
+                android:id="@+id/btnBasketUnlock"
+                android:layout_width="wrap_content"
+                android:layout_height="54dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/basket_unlock"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <Button
                 android:id="@+id/btnBasketSafeLock"
                 android:layout_width="wrap_content"
                 android:layout_height="54dp"
@@ -679,3 +807,10 @@
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
+
+    <include
+        android:id="@+id/modeScreen"
+        layout="@layout/layout_mode_screen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

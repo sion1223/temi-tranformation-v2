@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ModePill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_capsule</item>
+        <item name="android:backgroundTint">@color/ios_fill_tertiary</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textColor">@color/ios_label</item>
+        <item name="android:textSize">21sp</item>
+    </style>
+
+    <style name="ModeChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:background">@drawable/bg_capsule</item>
+        <item name="android:backgroundTint">@color/ios_fill_tertiary</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:drawableTint">@color/ios_label_secondary</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textColor">@color/ios_label_secondary</item>
+        <item name="android:textSize">23sp</item>
+    </style>
+
+    <style name="ModeRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">78dp</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="ModeRowLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/ios_label</item>
+        <item name="android:textSize">25sp</item>
+    </style>
+
+    <style name="ModeRowValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/ios_label_secondary</item>
+        <item name="android:textSize">25sp</item>
+    </style>
+
+    <style name="ModeSeparator">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/ios_separator</item>
+    </style>
+
+    <style name="ModeActionButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_capsule</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:drawableTint">@android:color/white</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">88dp</item>
+        <item name="android:paddingStart">40dp</item>
+        <item name="android:paddingEnd">44dp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

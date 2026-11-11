@@ -11,6 +11,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 const val MAX_VOICE_RECORDING_MILLIS = 20_000L
+const val DEFAULT_BASKET_BASE_URL = "http://192.168.105.177"
+private const val LEGACY_BASKET_BASE_URL = "http://192.168.104.252"
+
+internal fun migrateLegacyBasketBaseUrl(value: String): String =
+    if (value.trim().trimEnd('/') == LEGACY_BASKET_BASE_URL) {
+        DEFAULT_BASKET_BASE_URL
+    } else {
+        value
+    }
 
 enum class VoiceActivationMode {
     TAP_TO_TALK,
@@ -20,7 +29,7 @@ enum class VoiceActivationMode {
 
     companion object {
         fun fromStoredValue(value: String?): VoiceActivationMode =
-            entries.firstOrNull { it.name == value } ?: TAP_TO_TALK
+            entries.firstOrNull { it.name == value } ?: TEMI_WAKE_WORD
     }
 }
 
@@ -28,13 +37,19 @@ data class FeatureSettings(
     val aiAssistantEnabled: Boolean = true,
     val speechOutputEnabled: Boolean = true,
     val voiceInputEnabled: Boolean = true,
-    val voiceActivationMode: VoiceActivationMode = VoiceActivationMode.TAP_TO_TALK,
+    val voiceActivationMode: VoiceActivationMode = VoiceActivationMode.TEMI_WAKE_WORD,
     val keepScreenOnEnabled: Boolean = true,
     val immersiveModeEnabled: Boolean = true,
     val blockBackEnabled: Boolean = true,
     val deliveryControlsEnabled: Boolean = true,
+    /** Patrol saved locations at 0.2 m/s after a minute with nobody using temi. */
+    val autoRoamEnabled: Boolean = true,
+    val headAngleHoldEnabled: Boolean = false,
+    val headAngleDegrees: Int = 0,
+    // Null leaves the robot's existing tracking preference alone until the user chooses.
+    val personTrackingEnabled: Boolean? = null,
     val basketIntegrationEnabled: Boolean = false,
-    val basketBaseUrl: String = "http://192.168.104.252",
+    val basketBaseUrl: String = DEFAULT_BASKET_BASE_URL,
     val basketDeviceId: String = "basket-01",
     val basketDeviceToken: String = "",
 ) {
@@ -63,6 +78,11 @@ class FeatureSettingsStore(context: Context) {
             putBoolean(KEY_IMMERSIVE, settings.immersiveModeEnabled)
             putBoolean(KEY_BLOCK_BACK, settings.blockBackEnabled)
             putBoolean(KEY_DELIVERY_CONTROLS, settings.deliveryControlsEnabled)
+            putBoolean(KEY_AUTO_ROAM, settings.autoRoamEnabled)
+            putBoolean(KEY_HEAD_ANGLE_HOLD, settings.headAngleHoldEnabled)
+            putInt(KEY_HEAD_ANGLE_DEGREES, settings.headAngleDegrees)
+            settings.personTrackingEnabled?.let { putBoolean(KEY_PERSON_TRACKING, it) }
+                ?: remove(KEY_PERSON_TRACKING)
             putBoolean(KEY_BASKET_ENABLED, settings.basketIntegrationEnabled)
             putString(KEY_BASKET_BASE_URL, settings.basketBaseUrl.trim())
             putString(KEY_BASKET_DEVICE_ID, settings.basketDeviceId.trim())
@@ -75,25 +95,39 @@ class FeatureSettingsStore(context: Context) {
         )
     }
 
-    private fun read() = FeatureSettings(
-        aiAssistantEnabled = preferences.getBoolean(KEY_AI_ASSISTANT, true),
-        speechOutputEnabled = preferences.getBoolean(KEY_SPEECH_OUTPUT, true),
-        voiceInputEnabled = preferences.getBoolean(KEY_VOICE_INPUT, true),
-        voiceActivationMode = VoiceActivationMode.fromStoredValue(
-            preferences.getString(KEY_VOICE_MODE, null),
-        ),
-        keepScreenOnEnabled = preferences.getBoolean(KEY_KEEP_SCREEN_ON, true),
-        immersiveModeEnabled = preferences.getBoolean(KEY_IMMERSIVE, true),
-        blockBackEnabled = preferences.getBoolean(KEY_BLOCK_BACK, true),
-        deliveryControlsEnabled = preferences.getBoolean(KEY_DELIVERY_CONTROLS, true),
-        basketIntegrationEnabled = preferences.getBoolean(KEY_BASKET_ENABLED, false),
-        basketBaseUrl = preferences.getString(
+    private fun read(): FeatureSettings {
+        val storedBasketBaseUrl = preferences.getString(
             KEY_BASKET_BASE_URL,
-            "http://192.168.104.252",
-        ).orEmpty(),
-        basketDeviceId = preferences.getString(KEY_BASKET_DEVICE_ID, "basket-01").orEmpty(),
-        basketDeviceToken = preferences.getString(KEY_BASKET_TOKEN, "").orEmpty(),
-    )
+            DEFAULT_BASKET_BASE_URL,
+        ).orEmpty()
+        val basketBaseUrl = migrateLegacyBasketBaseUrl(storedBasketBaseUrl)
+        if (basketBaseUrl != storedBasketBaseUrl) {
+            preferences.edit { putString(KEY_BASKET_BASE_URL, basketBaseUrl) }
+        }
+
+        return FeatureSettings(
+            aiAssistantEnabled = preferences.getBoolean(KEY_AI_ASSISTANT, true),
+            speechOutputEnabled = preferences.getBoolean(KEY_SPEECH_OUTPUT, true),
+            voiceInputEnabled = preferences.getBoolean(KEY_VOICE_INPUT, true),
+            voiceActivationMode = VoiceActivationMode.fromStoredValue(
+                preferences.getString(KEY_VOICE_MODE, null),
+            ),
+            keepScreenOnEnabled = preferences.getBoolean(KEY_KEEP_SCREEN_ON, true),
+            immersiveModeEnabled = preferences.getBoolean(KEY_IMMERSIVE, true),
+            blockBackEnabled = preferences.getBoolean(KEY_BLOCK_BACK, true),
+            deliveryControlsEnabled = preferences.getBoolean(KEY_DELIVERY_CONTROLS, true),
+            autoRoamEnabled = preferences.getBoolean(KEY_AUTO_ROAM, true),
+            headAngleHoldEnabled = preferences.getBoolean(KEY_HEAD_ANGLE_HOLD, false),
+            headAngleDegrees = preferences.getInt(KEY_HEAD_ANGLE_DEGREES, 0),
+            personTrackingEnabled = if (preferences.contains(KEY_PERSON_TRACKING)) {
+                preferences.getBoolean(KEY_PERSON_TRACKING, false)
+            } else null,
+            basketIntegrationEnabled = preferences.getBoolean(KEY_BASKET_ENABLED, false),
+            basketBaseUrl = basketBaseUrl,
+            basketDeviceId = preferences.getString(KEY_BASKET_DEVICE_ID, "basket-01").orEmpty(),
+            basketDeviceToken = preferences.getString(KEY_BASKET_TOKEN, "").orEmpty(),
+        )
+    }
 
     private companion object {
         const val PREFERENCES_NAME = "temi_mvp_feature_settings"
@@ -105,6 +139,10 @@ class FeatureSettingsStore(context: Context) {
         const val KEY_IMMERSIVE = "immersive_mode_enabled"
         const val KEY_BLOCK_BACK = "block_back_enabled"
         const val KEY_DELIVERY_CONTROLS = "delivery_controls_enabled"
+        const val KEY_AUTO_ROAM = "auto_roam_enabled"
+        const val KEY_HEAD_ANGLE_HOLD ="head_angle_hold_enabled"
+        const val KEY_HEAD_ANGLE_DEGREES = "head_angle_degrees"
+        const val KEY_PERSON_TRACKING = "person_tracking_enabled"
         const val KEY_BASKET_ENABLED = "basket_integration_enabled"
         const val KEY_BASKET_BASE_URL = "basket_base_url"
         const val KEY_BASKET_DEVICE_ID = "basket_device_id"

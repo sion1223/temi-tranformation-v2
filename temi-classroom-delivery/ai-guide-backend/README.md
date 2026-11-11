@@ -1,8 +1,6 @@
 # temi AI 안내 백엔드
 
-교사가 등록한 물품·교직원 디렉터리만 근거로 temi에 한국어 안내를 제공하는 독립 Node.js 서버입니다. OpenAI `gpt-5.6-luna`를 기본 모델로 사용하고, 실패하면 NVIDIA NIM의 OpenAI 호환 Chat Completions, 두 모델이 모두 실패하면 결정론적인 교사 입력 fallback을 사용합니다.
-
-현재 기본 NIM 모델은 `deepseek-ai/deepseek-v4-flash-0731`입니다. 기존 `deepseek-ai/deepseek-v4-flash` 모델은 종료된 모델이므로 사용하지 않습니다.
+temi 앱의 음성 이해·전사·분류·학교 안내 생성은 `gemini-3.8-flash`, 음성 출력은 `gemini-3.8-flash-lite-tts`를 사용합니다. 실패 시 물품·교직원 안내는 등록 자료로 대체하며 다른 AI 제공자나 temi TTS로 전환하지 않습니다.
 
 ## 실행
 
@@ -16,31 +14,13 @@ npm test
 npm start
 ```
 
-API 키는 이 서버의 `.env` 또는 운영 secret manager에만 저장합니다. APK, `ai_guide_config.json`, JSON 응답, 로그, Git 파일에 NIM/OpenAI 키를 넣지 않습니다. 공유 문서에 노출된 키는 폐기하고 새 키를 발급해야 합니다.
+API 키는 이 서버의 `.env` 또는 운영 secret manager에만 저장합니다. APK, `ai_guide_config.json`, JSON 응답, 로그, Git 파일에 Gemini 키를 넣지 않습니다. 공유 문서에 노출된 키는 폐기하고 새 키를 발급해야 합니다.
 
 로컬 개발에서는 추적되지 않는 `.env.local`로 `.env` 값을 덮어쓸 수 있습니다. 이 프로젝트가 OneDrive 같은 동기화 폴더 안에 있다면 키 파일은 동기화되지 않는 서버 전용 경로 또는 secret manager로 옮기세요.
 
-주요 환경변수:
+주요 환경변수는 [.env.example](.env.example)을 참고하세요. 키 이름은 GEMINI_API_KEY이며 앱에는 넣지 않습니다. 기존 OpenAI/NIM 키는 실행 경로에서 사용하지 않습니다.
 
-```text
-NVIDIA_NIM_API_KEY=
-NVIDIA_NIM_BASE_URL=https://integrate.api.nvidia.com/v1
-NVIDIA_NIM_MODEL=deepseek-ai/deepseek-v4-flash-0731
-NVIDIA_NIM_TIMEOUT_MS=8000
-LUNA_API_KEY=
-LUNA_MODEL=gpt-5.6-luna
-LUNA_TIMEOUT_MS=10000
-OPENAI_TRANSCRIPTION_MODEL=gpt-transcribe
-OPENAI_TRANSCRIPTION_FALLBACK_MODEL=whisper-1
-TRANSCRIPTION_TIMEOUT_MS=30000
-MAX_TRANSCRIPTION_DURATION_MS=20000
-STAFF_DIRECTORY_FILE=./data/staff-directory.json
-ADMIN_TOKEN=
-TEMI_CLIENT_TOKEN=
-FALLBACK_ON_PROVIDER_ERROR=true
-```
-
-기존 배포 호환을 위해 `OPENAI_API_KEY`, `OPENAI_MODEL`, `FALLBACK_ON_OPENAI_ERROR`도 alias로 읽습니다. `GET /health`는 키 자체가 아닌 provider/model/configured 상태만 반환합니다.
+음성 모델: GEMINI_VOICE_ROUTER_MODEL, 안내 모델: GEMINI_MODEL, 출력 모델/목소리: GEMINI_TTS_MODEL / GEMINI_TTS_VOICE (기본 Kore).
 
 ## 물품 안내 API
 
@@ -100,8 +80,8 @@ temi 질의 API:
 ```json
 {
   "answer": "...",
-  "source": "nvidia_nim",
-  "model": "deepseek-ai/deepseek-v4-flash-0731",
+  "source": "gemini",
+  "model": "gemini-3.8-flash",
   "warning": null,
   "matches": [
     {
@@ -120,10 +100,42 @@ temi 질의 API:
 
 디렉터리 schema는 허용된 교직원 필드만 받으며, 알 수 없는 필드, API 키·비밀번호·토큰, 이메일·전화번호 형식의 값은 거부합니다. 학생 개인정보를 디렉터리에 입력하지 마세요.
 
-## 음성 인식 API
+## 원음 LLM 라우팅 API
 
-`POST /api/v1/transcriptions`는 temi client Bearer 인증이 필요하며 `Content-Type: audio/wav`의 16 kHz, 모노, 16-bit PCM만 받습니다. 최대 길이는 기본 20초이고, 요청 크기와 WAV 청크도 서버에서 다시 검사합니다. `gpt-transcribe` 실패 시 `whisper-1`을 한 번만 시도하며 음성 본문이나 인식 문장은 로그·파일에 저장하지 않습니다.
+`POST /api/v1/voice/route`는 temi client Bearer 인증이 필요하며 `Content-Type: audio/wav`의 16 kHz, 모노, 16-bit PCM만 받습니다. `gemini-3.8-flash`가 원음을 직접 듣고 다음 계약을 반환합니다.
+
+```json
+{
+  "success": true,
+  "data": {
+    "transcript": "오늘 날씨 알려 줘",
+    "destination": "assistant",
+    "answer": "현재 날씨를 직접 확인할 수 없습니다.",
+    "model": "gemini-3.8-flash",
+    "durationMs": 2100,
+    "warning": null
+  }
+}
+```
+
+`destination`은 `robot_command`, `device_command`, `school_assistant`, `assistant`입니다. 일반 대화는 `answer`를 함께 반환합니다. 물리 동작은 기존 로컬 명령 해석기를 거칩니다.
+
+음량 요청은 `device_command`와 `deviceCommand`를 반환합니다. 예: `{ "action": "volume_set", "level": 5 }`. 허용 명령은 `volume_up`, `volume_down`(level은 null), `volume_set`(level은 0~10 정수)입니다. 음소거는 0단계이며 백분율은 가장 가까운 0~10 단계로 변환합니다. 서버·앱이 명령 이름, 필드, 숫자 범위와 경로를 검증하고, 앱이 연결 상태와 SETTINGS 권한을 확인한 뒤 `Robot.getVolume()`/`setVolume(int, boolean)`을 직접 사용합니다. 상대 조절은 한 단계이며 0·10에서 멈춥니다. SDK가 성공 여부를 반환하지 않으므로 화면에는 변경 **요청**으로 표시합니다.
+
+음악 재생·일시정지·선곡은 아직 연결되지 않았습니다. 현재 SDK 1.138.0의 공개 `Robot` API에는 지원되는 곡 재생·선택 API가 없고, `setMediaButtonListener`/`updateMediaBar`/`pauseMediaBar`/`setMediaPlaying`은 지원 종료된 미디어바 API입니다. 기존 내장 NLU의 음악 기능을 유지하려면 사용할 음악 앱의 지원되는 재생 제어 인터페이스 또는 앱 자체의 허가된 음원 소스가 필요합니다. 내장 NLU로 우회하거나 로봇 이동도 포함할 수 있는 sequence/tour API를 음악용으로 사용하지 않습니다.
+
+## 레거시 음성 전사 API
+
+이전 클라이언트 호환용 `POST /api/v1/transcriptions`는 남아 있지만 0.5.0 Android 앱에서는 호출하지 않습니다. 최대 길이는 기본 20초이고, 요청 크기와 WAV 청크를 서버에서 검사합니다.
 
 ## 응답 출처
 
-`source` 값은 `nvidia_nim`, `luna`, `teacher_fallback` 중 하나입니다. 모델 호출은 실제 provider 대신 local mock server 테스트로 검증하며, 실운영 전에는 새로 발급한 키로 짧은 smoke test를 수행합니다.
+`source` 값은 `gemini`, `teacher_fallback` 중 하나입니다. 모델 호출은 실제 provider 대신 local mock server 테스트로 검증하며, 실운영 전에는 새로 발급한 키로 짧은 smoke test를 수행합니다.
+
+## Gemini 음성 출력
+
+`POST /api/v1/speech`는 기존 temi Bearer 인증과 JSON `{ "text": "읽을 문장" }`을 받습니다. 1~2400자를 허용하고 `audio/wav`(24 kHz, 모노, PCM16)를 반환합니다. 앱은 메모리에서 파싱·재생하며 새 발화, 녹음 시작, 정지, 화면 종료에서 취소합니다. 실패하면 화면 안내를 유지하고 오류를 알립니다.
+
+현재 방식은 최대 20초 발화 단위 요청/응답입니다. Live API 상시 양방향 스트리밍은 사용하지 않습니다. 레거시 전사 API도 같은 Gemini 원음 처리기를 사용합니다. 옛 제공자 어댑터는 기존 테스트 호환용으로만 남아 있습니다.
+
+공식 계약 확인일: 2026-10-03. [gemini-3.8-flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash)는 음성 입력·텍스트 출력·구조화 JSON을 지원하며 음성 생성과 Live API는 지원하지 않습니다. [gemini-3.8-flash-lite-tts](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash-lite-tts)는 한국어를 포함한 텍스트→음성 모델이고 Live API는 지원하지 않습니다. `POST https://generativelanguage.googleapis.com/v1beta/interactions`를 사용하며 [구조화 출력](https://ai.google.dev/gemini-api/docs/structured-output)의 `response_format`은 `{ "type": "text", "mime_type": "application/json", "schema": { ... } }` 형식입니다. [TTS](https://ai.google.dev/gemini-api/docs/speech-generation)는 `{ "type": "audio", "mime_type": "audio/wav", "sample_rate": 24000 }`을 요청합니다. [temi 음량 API](https://github.com/robotemi/sdk/wiki/Utils#setvolume)는 0~10 범위와 SETTINGS 권한을 명시합니다. 외부 AI 호출 없이 모의 REST 응답으로 테스트합니다. 실제 한국어 인식·목소리·지연은 기기 검증이 필요합니다.

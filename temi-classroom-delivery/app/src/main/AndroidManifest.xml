@@ -3,7 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Requested only when the administrator enables OpenAI microphone input. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Raw audio stays in memory and is sent only to the authenticated voice-router backend. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- robotemi SDK's broad sample-era storage permissions are not needed by this feature. -->
@@ -43,6 +45,12 @@
         <!-- temi Launcher can select this skill as the home/Kiosk application. -->
         <meta-data
             android:name="com.robotemi.sdk.metadata.KIOSK"
+            android:value="true" />
+
+        <!-- The selected Kiosk app receives the wake-up event and runs its own raw-audio
+             LLM router before optionally calling temi Launcher's default NLU. -->
+        <meta-data
+            android:name="com.robotemi.sdk.metadata.OVERRIDE_STT"
             android:value="true" />
 
         <!-- Required for the explicit administrator action that disables Kiosk. -->

@@ -17,7 +17,7 @@
       "guideItemId": "science-kit",
       "destination": {
         "type": "saved_location",
-        "name": "배부-1",
+        "name": "배부1",
         "label": "1모둠"
       }
     },
@@ -29,7 +29,7 @@
       "guideItemId": "science-kit",
       "destination": {
         "type": "saved_location",
-        "name": "배부-2",
+        "name": "배부2",
         "label": "2모둠"
       }
     },
@@ -41,7 +41,7 @@
       "guideItemId": "science-kit",
       "destination": {
         "type": "saved_location",
-        "name": "배부-3",
+        "name": "배부3",
         "label": "3모둠"
       }
     }

@@ -74,6 +74,7 @@ class HttpSupplyGuideGateway(
             itemName = data.getString("itemName"),
             explanation = explanation,
             source = when (data.getString("source")) {
+                "gemini" -> SupplyGuideSource.GEMINI
                 "nvidia_nim" -> SupplyGuideSource.NVIDIA_NIM
                 "luna", "openai" -> SupplyGuideSource.LUNA
                 "teacher_fallback" -> SupplyGuideSource.TEACHER_FALLBACK
