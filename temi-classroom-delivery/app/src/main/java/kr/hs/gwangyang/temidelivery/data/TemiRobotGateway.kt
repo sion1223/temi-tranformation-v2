@@ -1,5 +1,6 @@
 package kr.hs.gwangyang.temidelivery.data
 
+import android.util.Log
 import com.robotemi.sdk.Robot
 import com.robotemi.sdk.listeners.OnGoToLocationStatusChangedListener
 import com.robotemi.sdk.listeners.OnLocationsUpdatedListener
@@ -83,6 +84,7 @@ class TemiRobotGateway(
         descriptionId: Int,
         description: String,
     ) {
+        Log.d(TAG, "goTo '$location' $status id=$descriptionId $description")
         _navigationEvents.tryEmit(
             NavigationEvent(
                 location = location,
@@ -98,6 +100,7 @@ class TemiRobotGateway(
         if (ready) {
             applyStartupSafetyStop()
             applyDefaultMovementSpeeds()
+            hideNavigationBillboard()
         }
         _isReady.value = ready
         _savedLocations.value = if (ready) {
@@ -196,6 +199,17 @@ class TemiRobotGateway(
     }
 
     /**
+     * temi's full-screen "가는 중입니다 / 도착했습니다" billboard covers the app during every goTo and
+     * swallows touches, so the Stop button cannot be pressed while patrolling. The app shows its
+     * own status screen instead. Kiosk apps only; elsewhere the SDK just logs an error.
+     */
+    private fun hideNavigationBillboard() {
+        runCatching {
+            if (!robot.navigationBillboardDisabled) robot.toggleNavigationBillboard(true)
+        }
+    }
+
+    /**
      * Use an explicit max speed for every request. In particular, the app's VERY_SLOW
      * policy is 0.2 m/s, below temi's 0.3 m/s VERY_SLOW preset.
      */
@@ -221,6 +235,8 @@ class TemiRobotGateway(
         else -> NavigationStatus.UNKNOWN
     }
 }
+
+private const val TAG = "TemiGoTo"
 
 internal class StartupSafetyStop {
     private var completed = false

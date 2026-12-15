@@ -1,0 +1,2998 @@
+{
+  "revision": "R3-LONG-AXIS-FLOOR-RETURN-H121",
+  "source_sha256": "64c4689a288e5784c27f0e71198b5a67b05f5a5f06daa22c4e801a173175f1a4",
+  "previous_height_mm": 140,
+  "outside_mm": [
+    255,
+    324,
+    121.0
+  ],
+  "height_reduction_from_previous_mm": 19.0,
+  "payload_design_kg": 1.2,
+  "unit": "mm",
+  "parts": [
+    {
+      "id": "P01",
+      "file": "P01_long_return_case.stl",
+      "name_ko": "긴 방향 개폐·바닥 수납 케이스",
+      "quantity": 1,
+      "dimensions_mm": [
+        324.0,
+        255.0,
+        119.5
+      ],
+      "volume_mm3": 851727.409,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "afcf387684c2b5b603e8ea59df2a07b2f044f74d735dca8f86633173b97a6176",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          324.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          255.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -7.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "file": "P02_service_panel.stl",
+      "name_ko": "1층 정비 패널",
+      "quantity": 1,
+      "dimensions_mm": [
+        284.0,
+        49.0,
+        4.0
+      ],
+      "volume_mm3": 54684.109,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "5d7eeb49adf769fe71bb7dbff96fa289a5a42c1bd815718864c64ca5151c6c77",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          309.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          5.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          55.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "file": "P03_bottom_return_cover.stl",
+      "name_ko": "바닥 덮개 수납 통로·탈착 패널",
+      "quantity": 1,
+      "dimensions_mm": [
+        324.0,
+        255.0,
+        1.5
+      ],
+      "volume_mm3": 123860.494,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "f1c033b0c4720112860afae542cabf25b30d16bef7d6695fecf9e4879421a08c",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          324.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -7.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "file": "P04_front_return_track.stl",
+      "name_ko": "앞 상하 구동부·복귀 레일",
+      "quantity": 1,
+      "dimensions_mm": [
+        317.7,
+        119.3,
+        13.5
+      ],
+      "volume_mm3": 37426.277,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "10df89540d127607dfade2bf0e24b41255faa79ee04eca3d29da04aa12da1f99",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          321.8500061035156
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          6.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -7.300000190734863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "file": "P05_rear_return_track.stl",
+      "name_ko": "뒤 복귀 레일",
+      "quantity": 1,
+      "dimensions_mm": [
+        317.7,
+        119.3,
+        2.0
+      ],
+      "volume_mm3": 23065.529,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "8bc704b6704db74b3233feec7f4d1254e714821c3b847582f7edf022ec0e09bd",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          321.8500061035156
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          248.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -7.300000190734863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P06",
+      "file": "P06_hinged_slat.stl",
+      "name_ko": "분절 덮개 슬랫",
+      "quantity": 50,
+      "dimensions_mm": [
+        9.8,
+        235.0,
+        5.3
+      ],
+      "volume_mm3": 4335.122,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "0e212f5be8e8a538632cd52d4c357255b480fa7cf14dfa86c1ee604e0f24c03b",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          7.900000095367432
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          11.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          3.4000000953674316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P07",
+      "file": "P07_leading_slat.stl",
+      "name_ko": "긴 방향 닫힘 선단 슬랫",
+      "quantity": 1,
+      "dimensions_mm": [
+        10.0,
+        235.0,
+        5.3
+      ],
+      "volume_mm3": 5218.933,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "8e1c0244b89f8fed7abe92208468a450183f13720b055c242592e8049eaa562e",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          7.900000095367432
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          11.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          3.4000000953674316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P08",
+      "file": "P08_guide_roller.stl",
+      "name_ko": "힌지 끝 가이드 롤러",
+      "quantity": 104,
+      "dimensions_mm": [
+        3.4,
+        3.4,
+        2.5
+      ],
+      "volume_mm3": 18.228,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "f0b23e767082bc3fae1a82efbdabe74d68fa283bf0db7cc6e46a09376b7f47c0",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          1.7000000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          2.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.7000000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "file": "P09_drive_sprocket.stl",
+      "name_ko": "12톱니 모터 구동 휠",
+      "quantity": 2,
+      "dimensions_mm": [
+        24.689,
+        24.689,
+        3.5
+      ],
+      "volume_mm3": 1128.896,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "dd1f7cba752ed1b2c9a4033cdb18f4fbf095bcec8cc8d754ca56df5d3886ee2c",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          12.344491004943848
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          5.75
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          12.344491004943848
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P10",
+      "file": "P10_drive_wheel_cover.stl",
+      "name_ko": "구동 휠 보호·이탈 방지 덮개",
+      "quantity": 2,
+      "dimensions_mm": [
+        31.4,
+        31.4,
+        1.5
+      ],
+      "volume_mm3": 1111.219,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "291cf768fd498ed914bd9c949528129c93fc033abfb4bd88fc65990fd58da5a6",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          15.699999809265137
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          1.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          15.699999809265137
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P11",
+      "file": "P11_direct_motor_mount.stl",
+      "name_ko": "수직 직동 모터 고정대",
+      "quantity": 2,
+      "dimensions_mm": [
+        37.5,
+        33.2,
+        30.0
+      ],
+      "volume_mm3": 4824.432,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "876d2df7d93a01797fe6fd1a5a0970284968e230822d3ff856dad92bf96bf999",
+      "print_to_local_mm": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          -15.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          43.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          37.20000076293945
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P12",
+      "file": "P12_lower_guide_socket.stl",
+      "name_ko": "수직 가이드 하부 소켓",
+      "quantity": 4,
+      "dimensions_mm": [
+        17.0,
+        10.5,
+        4.0
+      ],
+      "volume_mm3": 550.816,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "98cbe2fc2545bc4ef7a6f73d3a6734cb14fc02b2fc08c196b25f0c0ed06594ed",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          8.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P13",
+      "file": "P13_upper_guide_clamp.stl",
+      "name_ko": "수직 가이드 상부 고정대",
+      "quantity": 2,
+      "dimensions_mm": [
+        17.0,
+        10.5,
+        6.0
+      ],
+      "volume_mm3": 790.745,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "580a54c272ee50e903b60f0bd58667aa23858c2303ea0df67839665ccc1c8ce9",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          8.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          9.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          102.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P14",
+      "file": "P14_rear_upper_guide_bridge.stl",
+      "name_ko": "뒤 수직 가이드 상부 고정대",
+      "quantity": 2,
+      "dimensions_mm": [
+        17.0,
+        19.5,
+        6.0
+      ],
+      "volume_mm3": 1618.412,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "3d64fc2d2567776deec062b9828ad438be45c7b43ce1a49f2cb66bdd7a7ca7cf",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          8.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          229.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          102.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "shutter_count": 1,
+  "slats_per_shutter": 51,
+  "bottom_duct_mm": 9,
+  "weighing_retained": false,
+  "pressure_sensing": false,
+  "actuator_count": 4,
+  "feed_axis_world": "Y / 324mm long side",
+  "position_switches_included": false,
+  "lock_mount_only": true,
+  "datum_z_bottom_mm": -9.0,
+  "slat_pitch_mm": 6.0,
+  "sprocket_teeth": 12,
+  "nominal_guide_feed_mm": 291.0,
+  "floor_count": 2,
+  "new_lift_motor_count": 2,
+  "lid_motor_count": 2,
+  "lift": {
+    "type": "two vertical integrated lead screw stepper motors",
+    "payload_design_kg": 1.2,
+    "outside_mm": [
+      255,
+      324,
+      121.0
+    ],
+    "tray_down_top_mm": 62.0,
+    "tray_up_top_mm": 112.0,
+    "lift_travel_mm": 50.0,
+    "cargo_rectangle_mm": [
+      282.5,
+      228
+    ],
+    "closed_cargo_height_mm": 41.099999999999994,
+    "lead_cut_length_mm": 67.3,
+    "lead_pitch_mm": 1.0,
+    "motor_body_mm": [
+      20,
+      20,
+      28.2
+    ],
+    "guide_rods_mm": [
+      6,
+      96.0
+    ],
+    "bearing_mm": [
+      6,
+      12,
+      35
+    ],
+    "electronics_reserved_bounds_mm": [
+      [
+        90,
+        70,
+        6
+      ],
+      [
+        240,
+        186,
+        26
+      ]
+    ],
+    "guide_count": 4,
+    "motor_axes_xy_mm": [
+      [
+        100,
+        16
+      ],
+      [
+        230,
+        237
+      ]
+    ],
+    "cargo_clear_rectangle_mm": [
+      282.5,
+      208.5
+    ],
+    "rear_corner_reliefs_mm": [
+      [
+        18,
+        19.5
+      ],
+      [
+        17.5,
+        19.5
+      ]
+    ],
+    "fabrication": [
+      {
+        "object": "F01_open_lift_frame",
+        "file": "F01_open_lift_frame.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          279.5,
+          234.39999675750732,
+          36.0
+        ],
+        "volume_mm3": 72773.64034657723,
+        "estimated_mass_g": 196.48882893575853,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          25.5,
+          9.300000190734863,
+          9.0
+        ],
+        "sha256": "f38a8eee655c95d2d50be6b14d01c39e177ddd761cfd2e74c778ba49170f92d7"
+      },
+      {
+        "object": "F02_TRAY_STANDOFF_66_52",
+        "file": "F02_TRAY_STANDOFF_66_52.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          28.0
+        ],
+        "volume_mm3": 711.9964017551392,
+        "estimated_mass_g": 1.922390284738876,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          63.0,
+          49.0,
+          31.0
+        ],
+        "sha256": "ae23987756e2bbef2af761016337130ad4aecdd0dfc9a9a5e43d129dec66239d"
+      },
+      {
+        "object": "F02_TRAY_STANDOFF_66_219",
+        "file": "F02_TRAY_STANDOFF_66_219.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          28.0
+        ],
+        "volume_mm3": 711.9966207547113,
+        "estimated_mass_g": 1.9223908760377206,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          63.0,
+          216.0,
+          31.0
+        ],
+        "sha256": "6cd7fe576fd9bfd377d33cbe6821aaed6ecac7ffcaabd5dcaf11bd901f5278d0"
+      },
+      {
+        "object": "F02_TRAY_STANDOFF_265_52",
+        "file": "F02_TRAY_STANDOFF_265_52.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          28.0
+        ],
+        "volume_mm3": 711.9955714559183,
+        "estimated_mass_g": 1.9223880429309794,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          262.0,
+          49.0,
+          31.0
+        ],
+        "sha256": "e9f1c52bcbf2b7083d01e3317b065792db58c67ddb3f8ccfd092600bf4f32217"
+      },
+      {
+        "object": "F02_TRAY_STANDOFF_265_219",
+        "file": "F02_TRAY_STANDOFF_265_219.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          28.0
+        ],
+        "volume_mm3": 711.9957904554904,
+        "estimated_mass_g": 1.922388634229824,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          262.0,
+          216.0,
+          31.0
+        ],
+        "sha256": "a543242b40f0061f6e7fbcac0501169390e451d9161f41d9a3608db590a449a1"
+      },
+      {
+        "object": "C_CARGO_TRAY",
+        "file": "C_CARGO_TRAY.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          282.5,
+          228.0,
+          3.0
+        ],
+        "volume_mm3": 190948.59020499364,
+        "estimated_mass_g": 515.5611935534829,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          24.0,
+          20.0,
+          59.0
+        ],
+        "sha256": "bb754249fa9b7c7fa12a1d7ad7431ce86c4b56324cc1932eb571b69e12288624"
+      },
+      {
+        "object": "F06_guide_shaft_75.0",
+        "file": "F06_guide_shaft_75.0.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          96.0
+        ],
+        "volume_mm3": 2709.978225291241,
+        "estimated_mass_g": 21.27332906853624,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          72.0,
+          13.0,
+          5.0
+        ],
+        "sha256": "e8a2bd3af6b2dd328497c4e4ca46f06d0ebb09f0a9fdd4fe95cee146a0f09392"
+      },
+      {
+        "object": "F06_guide_shaft_255.0",
+        "file": "F06_guide_shaft_255.0.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          96.0
+        ],
+        "volume_mm3": 2709.9766805281397,
+        "estimated_mass_g": 21.273316942145893,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          252.0,
+          13.0,
+          5.0
+        ],
+        "sha256": "89171d9fcbf3cd098075157badac2019829834499567e64adccdcfffaaab2ed5"
+      },
+      {
+        "object": "F06_guide_shaft_33.0",
+        "file": "F06_guide_shaft_33.0.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          96.0
+        ],
+        "volume_mm3": 2709.977711426094,
+        "estimated_mass_g": 21.27332503469484,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          30.0,
+          234.0,
+          5.0
+        ],
+        "sha256": "cef4dcbdcf4b31287376339e1f5e8721ea31c0f7302a85f6504cb94fa2462f9f"
+      },
+      {
+        "object": "F06_guide_shaft_297.5",
+        "file": "F06_guide_shaft_297.5.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          96.0
+        ],
+        "volume_mm3": 2709.9753197729588,
+        "estimated_mass_g": 21.273306260217723,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          294.5,
+          234.0,
+          5.0
+        ],
+        "sha256": "7db48e93c8949036c14ee5c6c4be877fcc9ab3a2edbf4555bf8732f3db29e841"
+      }
+    ],
+    "purchased": [
+      {
+        "object": "C_TRAY_LOWER_M3_66_52",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_TRAY_UPPER_M3_66_52",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_TRAY_LOWER_M3_66_219",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_TRAY_UPPER_M3_66_219",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_TRAY_LOWER_M3_265_52",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_TRAY_UPPER_M3_265_52",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_TRAY_LOWER_M3_265_219",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_TRAY_UPPER_M3_265_219",
+        "part": "M3x8 lower socket / upper countersunk, head flush with tray"
+      },
+      {
+        "object": "C_DIRECT_MOTOR_100.0",
+        "part": "StepperOnline 8E11S0504SC5-100RS; 20x20x28.2 mm, 0.5 A/phase"
+      },
+      {
+        "object": "C_LEAD_SCREW_100.0",
+        "part": "Integrated Tr3.5x1 lead screw; factory length 67.3mm from motor face, not stock100mm"
+      },
+      {
+        "object": "C_LEAD_NUT_100.0",
+        "part": "Supplied POM nut, length9.5 / flange3.2 / 3x diameter3.2 at PCD12.7"
+      },
+      {
+        "object": "C_DIRECT_MOTOR_230.0",
+        "part": "StepperOnline 8E11S0504SC5-100RS; 20x20x28.2 mm, 0.5 A/phase"
+      },
+      {
+        "object": "C_LEAD_SCREW_230.0",
+        "part": "Integrated Tr3.5x1 lead screw; factory length 67.3mm from motor face, not stock100mm"
+      },
+      {
+        "object": "C_LEAD_NUT_230.0",
+        "part": "Supplied POM nut, length9.5 / flange3.2 / 3x diameter3.2 at PCD12.7"
+      },
+      {
+        "object": "C_LM6LUU_75.0",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_LM6LUU_255.0",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_LM6LUU_33.0",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_LM6LUU_297.5",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_-7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_-7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_NUT_M3_100.0_90",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_100.0_210",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_100.0_330",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_100.0_-10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_100.0_10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_MOTOR_M2_230.0_-7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_230.0_-7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_230.0_7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_230.0_7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_NUT_M3_230.0_90",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_230.0_210",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_230.0_330",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_230.0_-10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_230.0_10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_75.0_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_75.0_-6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_75.0_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_75.0_6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_75.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_75.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_75.0",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_75.0",
+        "part": "M2.5 hex nut"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_255.0_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_255.0_-6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_255.0_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_255.0_6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_255.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_255.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_255.0",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_255.0",
+        "part": "M2.5 hex nut"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_33.0_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_33.0_-6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_33.0_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_33.0_6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_33.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_33.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_33.0",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_33.0",
+        "part": "M2.5 hex nut"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_297.5_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_297.5_-6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_297.5_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_297.5_6",
+        "part": "M2x5, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_297.5",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_297.5",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_297.5",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_297.5",
+        "part": "M2.5 hex nut"
+      }
+    ],
+    "moving_objects": [
+      "F01_open_lift_frame",
+      "F02_TRAY_STANDOFF_66_52",
+      "C_TRAY_LOWER_M3_66_52",
+      "C_TRAY_UPPER_M3_66_52",
+      "F02_TRAY_STANDOFF_66_219",
+      "C_TRAY_LOWER_M3_66_219",
+      "C_TRAY_UPPER_M3_66_219",
+      "F02_TRAY_STANDOFF_265_52",
+      "C_TRAY_LOWER_M3_265_52",
+      "C_TRAY_UPPER_M3_265_52",
+      "F02_TRAY_STANDOFF_265_219",
+      "C_TRAY_LOWER_M3_265_219",
+      "C_TRAY_UPPER_M3_265_219",
+      "C_CARGO_TRAY",
+      "C_LEAD_NUT_100.0",
+      "C_LEAD_NUT_230.0",
+      "C_LM6LUU_75.0",
+      "C_LM6LUU_255.0",
+      "C_LM6LUU_33.0",
+      "C_LM6LUU_297.5",
+      "C_NUT_M3_100.0_90",
+      "C_NUT_M3_100.0_210",
+      "C_NUT_M3_100.0_330",
+      "C_NUT_M3_230.0_90",
+      "C_NUT_M3_230.0_210",
+      "C_NUT_M3_230.0_330",
+      "C_BEARING_CLAMP_M25_75.0",
+      "C_BEARING_CLAMP_NUT_75.0",
+      "C_BEARING_CLAMP_M25_255.0",
+      "C_BEARING_CLAMP_NUT_255.0",
+      "C_BEARING_CLAMP_M25_33.0",
+      "C_BEARING_CLAMP_NUT_33.0",
+      "C_BEARING_CLAMP_M25_297.5",
+      "C_BEARING_CLAMP_NUT_297.5"
+    ],
+    "coordinate_system": "local: X long feed 324mm, Y shutter span 255mm; world X=255-localY, world Y=localX",
+    "weighing_retained": false,
+    "pressure_sensing": false,
+    "actuator_count": 4,
+    "removed": [
+      "S_GUARD_DECK",
+      "triangular ramps",
+      "horizontal slider",
+      "PQ12 horizontal actuator",
+      "large raised pedestal",
+      "load cell",
+      "weighing spacers",
+      "weighing fasteners",
+      "overload posts",
+      "cargo skirts",
+      "powered lock"
+    ],
+    "physical_tested": false
+  },
+  "motion_samples": [
+    {
+      "frame": 1,
+      "feed_mm": 0.0,
+      "hinge_centres_xz": [
+        [
+          308.0,
+          105.0
+        ],
+        [
+          301.9999999999997,
+          105.0
+        ],
+        [
+          295.99999999999943,
+          105.0
+        ],
+        [
+          289.9999999999992,
+          105.0
+        ],
+        [
+          283.9999999999989,
+          105.0
+        ],
+        [
+          277.99999999999864,
+          105.0
+        ],
+        [
+          271.99999999999835,
+          105.0
+        ],
+        [
+          265.9999999999981,
+          105.0
+        ],
+        [
+          259.99999999999784,
+          105.0
+        ],
+        [
+          253.99999999999756,
+          105.0
+        ],
+        [
+          247.9999999999973,
+          105.0
+        ],
+        [
+          241.99999999999702,
+          105.0
+        ],
+        [
+          235.99999999999673,
+          105.0
+        ],
+        [
+          229.99999999999645,
+          105.0
+        ],
+        [
+          223.99999999999616,
+          105.0
+        ],
+        [
+          217.99999999999588,
+          105.0
+        ],
+        [
+          211.9999999999956,
+          105.0
+        ],
+        [
+          205.9999999999953,
+          105.0
+        ],
+        [
+          199.99999999999503,
+          105.0
+        ],
+        [
+          193.99999999999474,
+          105.0
+        ],
+        [
+          187.99999999999446,
+          105.0
+        ],
+        [
+          181.99999999999417,
+          105.0
+        ],
+        [
+          175.99999999999392,
+          105.0
+        ],
+        [
+          169.99999999999366,
+          105.0
+        ],
+        [
+          163.9999999999934,
+          105.0
+        ],
+        [
+          157.99999999999315,
+          105.0
+        ],
+        [
+          151.9999999999929,
+          105.0
+        ],
+        [
+          145.99999999999264,
+          105.0
+        ],
+        [
+          139.99999999999238,
+          105.0
+        ],
+        [
+          133.99999999999213,
+          105.0
+        ],
+        [
+          127.99999999999187,
+          105.0
+        ],
+        [
+          121.99999999999162,
+          105.0
+        ],
+        [
+          115.99999999999136,
+          105.0
+        ],
+        [
+          109.9999999999911,
+          105.0
+        ],
+        [
+          103.99999999999085,
+          105.0
+        ],
+        [
+          97.99999999999059,
+          105.0
+        ],
+        [
+          91.99999999999034,
+          105.0
+        ],
+        [
+          85.99999999999008,
+          105.0
+        ],
+        [
+          79.99999999998983,
+          105.0
+        ],
+        [
+          73.99999999998957,
+          105.0
+        ],
+        [
+          67.99999999998931,
+          105.0
+        ],
+        [
+          61.99999999998906,
+          105.0
+        ],
+        [
+          55.9999999999888,
+          105.0
+        ],
+        [
+          49.99999999998852,
+          105.0
+        ],
+        [
+          43.99999999998829,
+          105.0
+        ],
+        [
+          37.99999999998806,
+          105.0
+        ],
+        [
+          31.999999999987836,
+          105.0
+        ],
+        [
+          25.999999999987608,
+          105.0
+        ],
+        [
+          20.04064465974039,
+          104.30280280503878
+        ],
+        [
+          15.124141332471824,
+          100.86361757697144
+        ],
+        [
+          12.585917167300183,
+          95.42694413751066
+        ],
+        [
+          12.40889008453118,
+          89.42955625510943
+        ]
+      ],
+      "upper_phase_rad": -1.9193997025934624,
+      "lower_phase_rad": 2.866751206208227
+    },
+    {
+      "frame": 44,
+      "feed_mm": 145.5,
+      "hinge_centres_xz": [
+        [
+          162.5,
+          105.0
+        ],
+        [
+          156.49999999999974,
+          105.0
+        ],
+        [
+          150.4999999999995,
+          105.0
+        ],
+        [
+          144.49999999999923,
+          105.0
+        ],
+        [
+          138.49999999999898,
+          105.0
+        ],
+        [
+          132.49999999999872,
+          105.0
+        ],
+        [
+          126.49999999999847,
+          105.0
+        ],
+        [
+          120.49999999999821,
+          105.0
+        ],
+        [
+          114.49999999999795,
+          105.0
+        ],
+        [
+          108.4999999999977,
+          105.0
+        ],
+        [
+          102.49999999999744,
+          105.0
+        ],
+        [
+          96.49999999999719,
+          105.0
+        ],
+        [
+          90.49999999999693,
+          105.0
+        ],
+        [
+          84.49999999999667,
+          105.0
+        ],
+        [
+          78.49999999999642,
+          105.0
+        ],
+        [
+          72.49999999999616,
+          105.0
+        ],
+        [
+          66.49999999999591,
+          105.0
+        ],
+        [
+          60.49999999999565,
+          105.0
+        ],
+        [
+          54.499999999995396,
+          105.0
+        ],
+        [
+          48.49999999999511,
+          105.0
+        ],
+        [
+          42.499999999994884,
+          105.0
+        ],
+        [
+          36.49999999999466,
+          105.0
+        ],
+        [
+          30.49999999999443,
+          105.0
+        ],
+        [
+          24.499999999994202,
+          105.0
+        ],
+        [
+          18.64500842888158,
+          103.6888654904225
+        ],
+        [
+          14.222453559414271,
+          99.63411415075313
+        ],
+        [
+          12.41978436265967,
+          93.91131904983683
+        ],
+        [
+          12.40889008453118,
+          87.9113289402868
+        ],
+        [
+          12.40889008453118,
+          81.91132894028657
+        ],
+        [
+          12.40889008453118,
+          75.91132894028634
+        ],
+        [
+          12.40889008453118,
+          69.91132894028611
+        ],
+        [
+          12.40889008453118,
+          63.911328940285884
+        ],
+        [
+          12.40889008453118,
+          57.91132894028566
+        ],
+        [
+          12.40889008453118,
+          51.91132894028543
+        ],
+        [
+          12.40889008453118,
+          45.9113289402852
+        ],
+        [
+          12.40889008453118,
+          39.911328940284974
+        ],
+        [
+          12.40889008453118,
+          33.91132894028475
+        ],
+        [
+          12.40889008453118,
+          27.91132894028452
+        ],
+        [
+          12.40889008453118,
+          21.911328940284292
+        ],
+        [
+          12.40889008453118,
+          15.911328940284065
+        ],
+        [
+          12.40889008453118,
+          9.911328940283838
+        ],
+        [
+          13.362277218841678,
+          3.9875587749138646
+        ],
+        [
+          17.089237403377886,
+          -0.7145437104517356
+        ],
+        [
+          22.66793084476217,
+          -2.9232038217082064
+        ],
+        [
+          28.667439353549128,
+          -3.0
+        ],
+        [
+          34.667439353549355,
+          -3.0
+        ],
+        [
+          40.66743935354958,
+          -3.0
+        ],
+        [
+          46.66743935354981,
+          -3.0
+        ],
+        [
+          52.66743935355004,
+          -3.0
+        ],
+        [
+          58.667439353550265,
+          -3.0
+        ],
+        [
+          64.66743935355049,
+          -3.0
+        ],
+        [
+          70.66743935355072,
+          -3.0
+        ]
+      ],
+      "upper_phase_rad": 0.04335964684916993,
+      "lower_phase_rad": 4.827565079198152
+    },
+    {
+      "frame": 72,
+      "feed_mm": 291.0,
+      "hinge_centres_xz": [
+        [
+          17.417801373953694,
+          102.94977528034785
+        ],
+        [
+          13.529206179180553,
+          98.38043972567617
+        ],
+        [
+          12.40889008453118,
+          92.48595994811511
+        ],
+        [
+          12.40889008453118,
+          86.48595994811488
+        ],
+        [
+          12.40889008453118,
+          80.48595994811465
+        ],
+        [
+          12.40889008453118,
+          74.48595994811443
+        ],
+        [
+          12.40889008453118,
+          68.4859599481142
+        ],
+        [
+          12.40889008453118,
+          62.48595994811397
+        ],
+        [
+          12.40889008453118,
+          56.485959948113745
+        ],
+        [
+          12.40889008453118,
+          50.48595994811352
+        ],
+        [
+          12.40889008453118,
+          44.48595994811329
+        ],
+        [
+          12.40889008453118,
+          38.48595994811306
+        ],
+        [
+          12.40889008453118,
+          32.485959948112836
+        ],
+        [
+          12.40889008453118,
+          26.48595994811261
+        ],
+        [
+          12.40889008453118,
+          20.48595994811238
+        ],
+        [
+          12.40889008453118,
+          14.485959948112153
+        ],
+        [
+          12.409367033641733,
+          8.485959967068725
+        ],
+        [
+          14.01479237939238,
+          2.7047309057686197
+        ],
+        [
+          18.295746043341897,
+          -1.4992476535388288
+        ],
+        [
+          24.105026755667097,
+          -3.0
+        ],
+        [
+          30.105026755667325,
+          -3.0
+        ],
+        [
+          36.10502675566755,
+          -3.0
+        ],
+        [
+          42.10502675566778,
+          -3.0
+        ],
+        [
+          48.10502675566801,
+          -3.0
+        ],
+        [
+          54.105026755668234,
+          -3.0
+        ],
+        [
+          60.10502675566846,
+          -3.0
+        ],
+        [
+          66.10502675566869,
+          -3.0
+        ],
+        [
+          72.10502675566892,
+          -3.0
+        ],
+        [
+          78.10502675566914,
+          -3.0
+        ],
+        [
+          84.10502675566937,
+          -3.0
+        ],
+        [
+          90.1050267556696,
+          -3.0
+        ],
+        [
+          96.10502675566983,
+          -3.0
+        ],
+        [
+          102.10502675567005,
+          -3.0
+        ],
+        [
+          108.10502675567028,
+          -3.0
+        ],
+        [
+          114.10502675567051,
+          -3.0
+        ],
+        [
+          120.10502675567074,
+          -3.0
+        ],
+        [
+          126.10502675567096,
+          -3.0
+        ],
+        [
+          132.1050267556713,
+          -3.0
+        ],
+        [
+          138.10502675567164,
+          -3.0
+        ],
+        [
+          144.105026755672,
+          -3.0
+        ],
+        [
+          150.10502675567233,
+          -3.0
+        ],
+        [
+          156.10502675567267,
+          -3.0
+        ],
+        [
+          162.105026755673,
+          -3.0
+        ],
+        [
+          168.10502675567335,
+          -3.0
+        ],
+        [
+          174.1050267556737,
+          -3.0
+        ],
+        [
+          180.10502675567403,
+          -3.0
+        ],
+        [
+          186.10502675567437,
+          -3.0
+        ],
+        [
+          192.10502675567471,
+          -3.0
+        ],
+        [
+          198.10502675567506,
+          -3.0
+        ],
+        [
+          204.1050267556754,
+          -3.0
+        ],
+        [
+          210.10502675567574,
+          -3.0
+        ],
+        [
+          216.10502675567608,
+          -3.0
+        ]
+      ],
+      "upper_phase_rad": 2.0140827727522788,
+      "lower_phase_rad": 6.797712355271056
+    },
+    {
+      "frame": 108,
+      "feed_mm": 291.0,
+      "hinge_centres_xz": [
+        [
+          17.417801373953694,
+          102.94977528034785
+        ],
+        [
+          13.529206179180553,
+          98.38043972567617
+        ],
+        [
+          12.40889008453118,
+          92.48595994811511
+        ],
+        [
+          12.40889008453118,
+          86.48595994811488
+        ],
+        [
+          12.40889008453118,
+          80.48595994811465
+        ],
+        [
+          12.40889008453118,
+          74.48595994811443
+        ],
+        [
+          12.40889008453118,
+          68.4859599481142
+        ],
+        [
+          12.40889008453118,
+          62.48595994811397
+        ],
+        [
+          12.40889008453118,
+          56.485959948113745
+        ],
+        [
+          12.40889008453118,
+          50.48595994811352
+        ],
+        [
+          12.40889008453118,
+          44.48595994811329
+        ],
+        [
+          12.40889008453118,
+          38.48595994811306
+        ],
+        [
+          12.40889008453118,
+          32.485959948112836
+        ],
+        [
+          12.40889008453118,
+          26.48595994811261
+        ],
+        [
+          12.40889008453118,
+          20.48595994811238
+        ],
+        [
+          12.40889008453118,
+          14.485959948112153
+        ],
+        [
+          12.409367033641733,
+          8.485959967068725
+        ],
+        [
+          14.01479237939238,
+          2.7047309057686197
+        ],
+        [
+          18.295746043341897,
+          -1.4992476535388288
+        ],
+        [
+          24.105026755667097,
+          -3.0
+        ],
+        [
+          30.105026755667325,
+          -3.0
+        ],
+        [
+          36.10502675566755,
+          -3.0
+        ],
+        [
+          42.10502675566778,
+          -3.0
+        ],
+        [
+          48.10502675566801,
+          -3.0
+        ],
+        [
+          54.105026755668234,
+          -3.0
+        ],
+        [
+          60.10502675566846,
+          -3.0
+        ],
+        [
+          66.10502675566869,
+          -3.0
+        ],
+        [
+          72.10502675566892,
+          -3.0
+        ],
+        [
+          78.10502675566914,
+          -3.0
+        ],
+        [
+          84.10502675566937,
+          -3.0
+        ],
+        [
+          90.1050267556696,
+          -3.0
+        ],
+        [
+          96.10502675566983,
+          -3.0
+        ],
+        [
+          102.10502675567005,
+          -3.0
+        ],
+        [
+          108.10502675567028,
+          -3.0
+        ],
+        [
+          114.10502675567051,
+          -3.0
+        ],
+        [
+          120.10502675567074,
+          -3.0
+        ],
+        [
+          126.10502675567096,
+          -3.0
+        ],
+        [
+          132.1050267556713,
+          -3.0
+        ],
+        [
+          138.10502675567164,
+          -3.0
+        ],
+        [
+          144.105026755672,
+          -3.0
+        ],
+        [
+          150.10502675567233,
+          -3.0
+        ],
+        [
+          156.10502675567267,
+          -3.0
+        ],
+        [
+          162.105026755673,
+          -3.0
+        ],
+        [
+          168.10502675567335,
+          -3.0
+        ],
+        [
+          174.1050267556737,
+          -3.0
+        ],
+        [
+          180.10502675567403,
+          -3.0
+        ],
+        [
+          186.10502675567437,
+          -3.0
+        ],
+        [
+          192.10502675567471,
+          -3.0
+        ],
+        [
+          198.10502675567506,
+          -3.0
+        ],
+        [
+          204.1050267556754,
+          -3.0
+        ],
+        [
+          210.10502675567574,
+          -3.0
+        ],
+        [
+          216.10502675567608,
+          -3.0
+        ]
+      ],
+      "upper_phase_rad": 2.0140827727522788,
+      "lower_phase_rad": 6.797712355271056
+    },
+    {
+      "frame": 168,
+      "feed_mm": 291.0,
+      "hinge_centres_xz": [
+        [
+          17.417801373953694,
+          102.94977528034785
+        ],
+        [
+          13.529206179180553,
+          98.38043972567617
+        ],
+        [
+          12.40889008453118,
+          92.48595994811511
+        ],
+        [
+          12.40889008453118,
+          86.48595994811488
+        ],
+        [
+          12.40889008453118,
+          80.48595994811465
+        ],
+        [
+          12.40889008453118,
+          74.48595994811443
+        ],
+        [
+          12.40889008453118,
+          68.4859599481142
+        ],
+        [
+          12.40889008453118,
+          62.48595994811397
+        ],
+        [
+          12.40889008453118,
+          56.485959948113745
+        ],
+        [
+          12.40889008453118,
+          50.48595994811352
+        ],
+        [
+          12.40889008453118,
+          44.48595994811329
+        ],
+        [
+          12.40889008453118,
+          38.48595994811306
+        ],
+        [
+          12.40889008453118,
+          32.485959948112836
+        ],
+        [
+          12.40889008453118,
+          26.48595994811261
+        ],
+        [
+          12.40889008453118,
+          20.48595994811238
+        ],
+        [
+          12.40889008453118,
+          14.485959948112153
+        ],
+        [
+          12.409367033641733,
+          8.485959967068725
+        ],
+        [
+          14.01479237939238,
+          2.7047309057686197
+        ],
+        [
+          18.295746043341897,
+          -1.4992476535388288
+        ],
+        [
+          24.105026755667097,
+          -3.0
+        ],
+        [
+          30.105026755667325,
+          -3.0
+        ],
+        [
+          36.10502675566755,
+          -3.0
+        ],
+        [
+          42.10502675566778,
+          -3.0
+        ],
+        [
+          48.10502675566801,
+          -3.0
+        ],
+        [
+          54.105026755668234,
+          -3.0
+        ],
+        [
+          60.10502675566846,
+          -3.0
+        ],
+        [
+          66.10502675566869,
+          -3.0
+        ],
+        [
+          72.10502675566892,
+          -3.0
+        ],
+        [
+          78.10502675566914,
+          -3.0
+        ],
+        [
+          84.10502675566937,
+          -3.0
+        ],
+        [
+          90.1050267556696,
+          -3.0
+        ],
+        [
+          96.10502675566983,
+          -3.0
+        ],
+        [
+          102.10502675567005,
+          -3.0
+        ],
+        [
+          108.10502675567028,
+          -3.0
+        ],
+        [
+          114.10502675567051,
+          -3.0
+        ],
+        [
+          120.10502675567074,
+          -3.0
+        ],
+        [
+          126.10502675567096,
+          -3.0
+        ],
+        [
+          132.1050267556713,
+          -3.0
+        ],
+        [
+          138.10502675567164,
+          -3.0
+        ],
+        [
+          144.105026755672,
+          -3.0
+        ],
+        [
+          150.10502675567233,
+          -3.0
+        ],
+        [
+          156.10502675567267,
+          -3.0
+        ],
+        [
+          162.105026755673,
+          -3.0
+        ],
+        [
+          168.10502675567335,
+          -3.0
+        ],
+        [
+          174.1050267556737,
+          -3.0
+        ],
+        [
+          180.10502675567403,
+          -3.0
+        ],
+        [
+          186.10502675567437,
+          -3.0
+        ],
+        [
+          192.10502675567471,
+          -3.0
+        ],
+        [
+          198.10502675567506,
+          -3.0
+        ],
+        [
+          204.1050267556754,
+          -3.0
+        ],
+        [
+          210.10502675567574,
+          -3.0
+        ],
+        [
+          216.10502675567608,
+          -3.0
+        ]
+      ],
+      "upper_phase_rad": 2.0140827727522788,
+      "lower_phase_rad": 6.797712355271056
+    },
+    {
+      "frame": 192,
+      "feed_mm": 291.0,
+      "hinge_centres_xz": [
+        [
+          17.417801373953694,
+          102.94977528034785
+        ],
+        [
+          13.529206179180553,
+          98.38043972567617
+        ],
+        [
+          12.40889008453118,
+          92.48595994811511
+        ],
+        [
+          12.40889008453118,
+          86.48595994811488
+        ],
+        [
+          12.40889008453118,
+          80.48595994811465
+        ],
+        [
+          12.40889008453118,
+          74.48595994811443
+        ],
+        [
+          12.40889008453118,
+          68.4859599481142
+        ],
+        [
+          12.40889008453118,
+          62.48595994811397
+        ],
+        [
+          12.40889008453118,
+          56.485959948113745
+        ],
+        [
+          12.40889008453118,
+          50.48595994811352
+        ],
+        [
+          12.40889008453118,
+          44.48595994811329
+        ],
+        [
+          12.40889008453118,
+          38.48595994811306
+        ],
+        [
+          12.40889008453118,
+          32.485959948112836
+        ],
+        [
+          12.40889008453118,
+          26.48595994811261
+        ],
+        [
+          12.40889008453118,
+          20.48595994811238
+        ],
+        [
+          12.40889008453118,
+          14.485959948112153
+        ],
+        [
+          12.409367033641733,
+          8.485959967068725
+        ],
+        [
+          14.01479237939238,
+          2.7047309057686197
+        ],
+        [
+          18.295746043341897,
+          -1.4992476535388288
+        ],
+        [
+          24.105026755667097,
+          -3.0
+        ],
+        [
+          30.105026755667325,
+          -3.0
+        ],
+        [
+          36.10502675566755,
+          -3.0
+        ],
+        [
+          42.10502675566778,
+          -3.0
+        ],
+        [
+          48.10502675566801,
+          -3.0
+        ],
+        [
+          54.105026755668234,
+          -3.0
+        ],
+        [
+          60.10502675566846,
+          -3.0
+        ],
+        [
+          66.10502675566869,
+          -3.0
+        ],
+        [
+          72.10502675566892,
+          -3.0
+        ],
+        [
+          78.10502675566914,
+          -3.0
+        ],
+        [
+          84.10502675566937,
+          -3.0
+        ],
+        [
+          90.1050267556696,
+          -3.0
+        ],
+        [
+          96.10502675566983,
+          -3.0
+        ],
+        [
+          102.10502675567005,
+          -3.0
+        ],
+        [
+          108.10502675567028,
+          -3.0
+        ],
+        [
+          114.10502675567051,
+          -3.0
+        ],
+        [
+          120.10502675567074,
+          -3.0
+        ],
+        [
+          126.10502675567096,
+          -3.0
+        ],
+        [
+          132.1050267556713,
+          -3.0
+        ],
+        [
+          138.10502675567164,
+          -3.0
+        ],
+        [
+          144.105026755672,
+          -3.0
+        ],
+        [
+          150.10502675567233,
+          -3.0
+        ],
+        [
+          156.10502675567267,
+          -3.0
+        ],
+        [
+          162.105026755673,
+          -3.0
+        ],
+        [
+          168.10502675567335,
+          -3.0
+        ],
+        [
+          174.1050267556737,
+          -3.0
+        ],
+        [
+          180.10502675567403,
+          -3.0
+        ],
+        [
+          186.10502675567437,
+          -3.0
+        ],
+        [
+          192.10502675567471,
+          -3.0
+        ],
+        [
+          198.10502675567506,
+          -3.0
+        ],
+        [
+          204.1050267556754,
+          -3.0
+        ],
+        [
+          210.10502675567574,
+          -3.0
+        ],
+        [
+          216.10502675567608,
+          -3.0
+        ]
+      ],
+      "upper_phase_rad": 2.0140827727522788,
+      "lower_phase_rad": 6.797712355271056
+    },
+    {
+      "frame": 216,
+      "feed_mm": 145.5,
+      "hinge_centres_xz": [
+        [
+          162.5,
+          105.0
+        ],
+        [
+          156.49999999999974,
+          105.0
+        ],
+        [
+          150.4999999999995,
+          105.0
+        ],
+        [
+          144.49999999999923,
+          105.0
+        ],
+        [
+          138.49999999999898,
+          105.0
+        ],
+        [
+          132.49999999999872,
+          105.0
+        ],
+        [
+          126.49999999999847,
+          105.0
+        ],
+        [
+          120.49999999999821,
+          105.0
+        ],
+        [
+          114.49999999999795,
+          105.0
+        ],
+        [
+          108.4999999999977,
+          105.0
+        ],
+        [
+          102.49999999999744,
+          105.0
+        ],
+        [
+          96.49999999999719,
+          105.0
+        ],
+        [
+          90.49999999999693,
+          105.0
+        ],
+        [
+          84.49999999999667,
+          105.0
+        ],
+        [
+          78.49999999999642,
+          105.0
+        ],
+        [
+          72.49999999999616,
+          105.0
+        ],
+        [
+          66.49999999999591,
+          105.0
+        ],
+        [
+          60.49999999999565,
+          105.0
+        ],
+        [
+          54.499999999995396,
+          105.0
+        ],
+        [
+          48.49999999999511,
+          105.0
+        ],
+        [
+          42.499999999994884,
+          105.0
+        ],
+        [
+          36.49999999999466,
+          105.0
+        ],
+        [
+          30.49999999999443,
+          105.0
+        ],
+        [
+          24.499999999994202,
+          105.0
+        ],
+        [
+          18.64500842888158,
+          103.6888654904225
+        ],
+        [
+          14.222453559414271,
+          99.63411415075313
+        ],
+        [
+          12.41978436265967,
+          93.91131904983683
+        ],
+        [
+          12.40889008453118,
+          87.9113289402868
+        ],
+        [
+          12.40889008453118,
+          81.91132894028657
+        ],
+        [
+          12.40889008453118,
+          75.91132894028634
+        ],
+        [
+          12.40889008453118,
+          69.91132894028611
+        ],
+        [
+          12.40889008453118,
+          63.911328940285884
+        ],
+        [
+          12.40889008453118,
+          57.91132894028566
+        ],
+        [
+          12.40889008453118,
+          51.91132894028543
+        ],
+        [
+          12.40889008453118,
+          45.9113289402852
+        ],
+        [
+          12.40889008453118,
+          39.911328940284974
+        ],
+        [
+          12.40889008453118,
+          33.91132894028475
+        ],
+        [
+          12.40889008453118,
+          27.91132894028452
+        ],
+        [
+          12.40889008453118,
+          21.911328940284292
+        ],
+        [
+          12.40889008453118,
+          15.911328940284065
+        ],
+        [
+          12.40889008453118,
+          9.911328940283838
+        ],
+        [
+          13.362277218841678,
+          3.9875587749138646
+        ],
+        [
+          17.089237403377886,
+          -0.7145437104517356
+        ],
+        [
+          22.66793084476217,
+          -2.9232038217082064
+        ],
+        [
+          28.667439353549128,
+          -3.0
+        ],
+        [
+          34.667439353549355,
+          -3.0
+        ],
+        [
+          40.66743935354958,
+          -3.0
+        ],
+        [
+          46.66743935354981,
+          -3.0
+        ],
+        [
+          52.66743935355004,
+          -3.0
+        ],
+        [
+          58.667439353550265,
+          -3.0
+        ],
+        [
+          64.66743935355049,
+          -3.0
+        ],
+        [
+          70.66743935355072,
+          -3.0
+        ]
+      ],
+      "upper_phase_rad": 2.137754749242365,
+      "lower_phase_rad": 6.921960181591348
+    },
+    {
+      "frame": 240,
+      "feed_mm": 0.0,
+      "hinge_centres_xz": [
+        [
+          308.0,
+          105.0
+        ],
+        [
+          301.9999999999997,
+          105.0
+        ],
+        [
+          295.99999999999943,
+          105.0
+        ],
+        [
+          289.9999999999992,
+          105.0
+        ],
+        [
+          283.9999999999989,
+          105.0
+        ],
+        [
+          277.99999999999864,
+          105.0
+        ],
+        [
+          271.99999999999835,
+          105.0
+        ],
+        [
+          265.9999999999981,
+          105.0
+        ],
+        [
+          259.99999999999784,
+          105.0
+        ],
+        [
+          253.99999999999756,
+          105.0
+        ],
+        [
+          247.9999999999973,
+          105.0
+        ],
+        [
+          241.99999999999702,
+          105.0
+        ],
+        [
+          235.99999999999673,
+          105.0
+        ],
+        [
+          229.99999999999645,
+          105.0
+        ],
+        [
+          223.99999999999616,
+          105.0
+        ],
+        [
+          217.99999999999588,
+          105.0
+        ],
+        [
+          211.9999999999956,
+          105.0
+        ],
+        [
+          205.9999999999953,
+          105.0
+        ],
+        [
+          199.99999999999503,
+          105.0
+        ],
+        [
+          193.99999999999474,
+          105.0
+        ],
+        [
+          187.99999999999446,
+          105.0
+        ],
+        [
+          181.99999999999417,
+          105.0
+        ],
+        [
+          175.99999999999392,
+          105.0
+        ],
+        [
+          169.99999999999366,
+          105.0
+        ],
+        [
+          163.9999999999934,
+          105.0
+        ],
+        [
+          157.99999999999315,
+          105.0
+        ],
+        [
+          151.9999999999929,
+          105.0
+        ],
+        [
+          145.99999999999264,
+          105.0
+        ],
+        [
+          139.99999999999238,
+          105.0
+        ],
+        [
+          133.99999999999213,
+          105.0
+        ],
+        [
+          127.99999999999187,
+          105.0
+        ],
+        [
+          121.99999999999162,
+          105.0
+        ],
+        [
+          115.99999999999136,
+          105.0
+        ],
+        [
+          109.9999999999911,
+          105.0
+        ],
+        [
+          103.99999999999085,
+          105.0
+        ],
+        [
+          97.99999999999059,
+          105.0
+        ],
+        [
+          91.99999999999034,
+          105.0
+        ],
+        [
+          85.99999999999008,
+          105.0
+        ],
+        [
+          79.99999999998983,
+          105.0
+        ],
+        [
+          73.99999999998957,
+          105.0
+        ],
+        [
+          67.99999999998931,
+          105.0
+        ],
+        [
+          61.99999999998906,
+          105.0
+        ],
+        [
+          55.9999999999888,
+          105.0
+        ],
+        [
+          49.99999999998852,
+          105.0
+        ],
+        [
+          43.99999999998829,
+          105.0
+        ],
+        [
+          37.99999999998806,
+          105.0
+        ],
+        [
+          31.999999999987836,
+          105.0
+        ],
+        [
+          25.999999999987608,
+          105.0
+        ],
+        [
+          20.04064465974039,
+          104.30280280503878
+        ],
+        [
+          15.124141332471824,
+          100.86361757697144
+        ],
+        [
+          12.585917167300183,
+          95.42694413751066
+        ],
+        [
+          12.40889008453118,
+          89.42955625510943
+        ]
+      ],
+      "upper_phase_rad": 2.269390502192928,
+      "lower_phase_rad": 7.055541410994618
+    }
+  ],
+  "removed_original_objects": [],
+  "guide_retainer_bolt_centres_xz_mm": [
+    [
+      20,
+      35
+    ],
+    [
+      20,
+      65
+    ],
+    [
+      20,
+      48
+    ],
+    [
+      50,
+      101.5
+    ],
+    [
+      120,
+      89.0
+    ],
+    [
+      190,
+      89.0
+    ],
+    [
+      274,
+      89.0
+    ],
+    [
+      295,
+      89.0
+    ],
+    [
+      80,
+      0
+    ],
+    [
+      180,
+      0
+    ],
+    [
+      285,
+      0
+    ]
+  ],
+  "physical_print_tested": false,
+  "powered_motion_tested": false
+}

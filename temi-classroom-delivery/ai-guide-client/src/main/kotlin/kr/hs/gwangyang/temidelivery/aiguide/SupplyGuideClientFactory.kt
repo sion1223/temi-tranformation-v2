@@ -10,6 +10,7 @@ object SupplyGuideClientFactory {
         localAssetName: String = "ai_guide_config.local.json",
         bundledSupplyAssetName: String = "offline_supply_items.json",
         bundledStaffAssetName: String = "offline_staff_directory.json",
+        schoolGuideAssetName: String = "school_guide.json",
         bazeApiKey: String = "",
     ): SupplyGuideClientBundle {
         val bundledData = runCatching {
@@ -36,7 +37,10 @@ object SupplyGuideClientFactory {
                     availability = RemoteAvailabilityGate(),
                 ),
                 schoolAnswerGateway = localSchoolGateway,
-                voiceRoutingGateway = BazeVoiceRoutingGateway(baze),
+                voiceRoutingGateway = BazeVoiceRoutingGateway(
+                    baze,
+                    schoolGuideJson = readSchoolGuide(context, schoolGuideAssetName),
+                ),
                 speechSynthesisGateway = BazeSpeechSynthesisGateway(baze),
                 voiceRoutingEnabled = true,
                 voiceRoutingStatusMessage = "Gemini 받아쓰기 · 답변·음성 사용 가능 (PC 불필요)",
@@ -118,6 +122,19 @@ object SupplyGuideClientFactory {
             ?.firstOrNull { it == localAssetName }
             ?: assetName
         parseConfig(JSONObject(context.readUtf8Asset(selectedAsset)))
+    }
+
+    /** Optional: a missing or broken guide only turns school answers off, never voice routing. */
+    private fun readSchoolGuide(context: Context, assetName: String): String? = runCatching {
+        parseSchoolGuide(context.readUtf8Asset(assetName))
+    }.getOrNull()
+
+    /** Validates and compacts the guide so the prompt carries no indentation. */
+    internal fun parseSchoolGuide(json: String): String {
+        val root = JSONObject(json)
+        require(root.optInt("schemaVersion", -1) == 1) { "지원하지 않는 학교 안내 자료입니다." }
+        require(root.optJSONArray("places")?.length() ?: 0 > 0) { "학교 안내 자료에 장소가 없습니다." }
+        return root.toString().also { require(it.length <= 40_000) { "학교 안내 자료가 너무 큽니다." } }
     }
 
     private fun Context.readUtf8Asset(name: String): String =

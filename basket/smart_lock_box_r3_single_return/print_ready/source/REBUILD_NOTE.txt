@@ -1,0 +1,5 @@
+The delivered STL and Blender scenes open independently.
+To regenerate within the original workspace: Blender 4.5.3, numpy1.26.4, trimesh4.7.4, manifold3d3.2.1, networkx3.5, Pillow11.3.
+Order: build_single.py -> validate_single.py -> engineering_report.py -> render_single.py -> package_single.py -> verify_delivery.py.
+The build and validation scripts use sibling smart_lock_box_r3_lift/smart_lock_box_r3_lift.blend to preserve its original tray and load-cell geometry. Only those two parts are inherited.
+Original SHA256: 64c4689a288e5784c27f0e71198b5a67b05f5a5f06daa22c4e801a173175f1a4

@@ -1,0 +1,52 @@
+CHECKED_FRAME 1 collision_pairs 0
+CHECKED_FRAME 44 collision_pairs 0
+CHECKED_FRAME 72 collision_pairs 0
+CHECKED_FRAME 90 collision_pairs 0
+CHECKED_FRAME 108 collision_pairs 0
+CHECKED_FRAME 150 collision_pairs 0
+CHECKED_FRAME 168 collision_pairs 0
+CHECKED_FRAME 216 collision_pairs 0
+CHECKED_FRAME 240 collision_pairs 0
+{
+  "pass": true,
+  "stl_types": 13,
+  "printed_piece_count": 136,
+  "animation_frames_checked": 240,
+  "solid_intersection_threshold_mm3": 0.01,
+  "source_sha256_unchanged": true,
+  "max_hinge_pitch_error_mm": 1.1723955140041653e-13,
+  "minimum_drive_rollers_engaged": 2,
+  "minimum_shutter_z_mm": 5.927894115447998,
+  "shutter_to_base_gap_mm": 1.927894115447998,
+  "outside_mm": [
+    255,
+    324,
+    128.0
+  ],
+  "tray_down_z_mm": 66.0,
+  "tray_up_z_mm": 128.0,
+  "lift_travel_mm": 62.0,
+  "closed_cargo_height_mm": 53.099999999999994,
+  "floor_count": 2,
+  "electronics_reserved_bounds_mm": [
+    [
+      85,
+      85,
+      6
+    ],
+    [
+      180,
+      270,
+      26
+    ]
+  ],
+  "payload_design_kg": 1.2,
+  "errors": [],
+  "unexpected_solid_intersections": {},
+  "physical_tested": false,
+  "scope": "All rigid solids at 240 integer frames (9 in quick mode), including new drive fastener heads. Thread/pilot mating and inherited purchased lid miter-gear/shaft mating envelopes excluded as individually listed. Does not validate continuous subframe motion, load deflection, strength, printed tolerances, friction, gear tooth contact, wires, end sensors or powered controller."
+}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_compact_direct\r3_compact_direct_lift.blend"
+
+Blender quit

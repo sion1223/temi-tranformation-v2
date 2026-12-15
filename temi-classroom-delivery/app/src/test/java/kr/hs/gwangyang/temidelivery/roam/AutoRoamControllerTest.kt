@@ -1,5 +1,8 @@
 package kr.hs.gwangyang.temidelivery.roam
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
@@ -23,14 +26,14 @@ class AutoRoamControllerTest {
     }
 
     @Test
-    fun `waits for the idle delay then patrols saved locations at very slow speed`() {
+    fun `waits for the idle delay then patrols saved locations at medium speed`() {
         clock = 59_000; roam.tick()
         assertTrue(robot.goTos.isEmpty())
         assertEquals(RoamPhase.WAITING, roam.state.value.phase)
 
         clock = 60_000; roam.tick()
         assertEquals(listOf("배부1"), robot.goTos)
-        assertEquals(DeliverySpeed.VERY_SLOW, robot.lastSpeed)
+        assertEquals(DeliverySpeed.MEDIUM, robot.lastSpeed)
         assertEquals(RoamPhase.MOVING, roam.state.value.phase)
     }
 
@@ -189,6 +192,89 @@ class AutoRoamControllerTest {
         assertEquals(RoamPhase.HALTED, roam.state.value.phase)
     }
 
+    @Test
+    fun `re-planning mid-leg re-sends the leg slowly and keeps later legs slow for a while`() {
+        clock = 60_000; roam.tick()
+        assertEquals(DeliverySpeed.MEDIUM, robot.lastSpeed)
+        roam.onNavigationEvent(event("배부1", NavigationStatus.GOING))
+        roam.onNavigationEvent(event("배부1", NavigationStatus.CALCULATING))
+        assertEquals(listOf("배부1", "배부1"), robot.goTos)
+        assertEquals(DeliverySpeed.VERY_SLOW, robot.lastSpeed)
+        assertTrue(roam.state.value.obstacleNearby)
+
+        // temi may abort the goal the slow re-send replaced; that is not a failed leg.
+        roam.onNavigationEvent(event("배부1", NavigationStatus.ABORT))
+        assertEquals(RoamPhase.MOVING, roam.state.value.phase)
+
+        roam.onNavigationEvent(event("배부1", NavigationStatus.COMPLETE))
+        clock = 75_000; roam.tick()
+        assertEquals(DeliverySpeed.VERY_SLOW, robot.lastSpeed)
+        roam.onNavigationEvent(event("배부2", NavigationStatus.COMPLETE))
+        clock = 90_000; roam.tick()
+        assertEquals(DeliverySpeed.MEDIUM, robot.lastSpeed)
+    }
+
+    @Test
+    fun `a real abort is not swallowed and slows the next leg`() {
+        val slow = AutoRoamController(robot, now = { clock }, config = AutoRoamConfig(obstacleSlowMillis = 60_000)).apply {
+            setEnabled(true)
+            setForeground(true)
+        }
+        clock = 60_000; slow.tick()
+        slow.onNavigationEvent(event("배부1", NavigationStatus.GOING))
+        slow.onNavigationEvent(event("배부1", NavigationStatus.ABORT))
+        assertEquals(1, robot.goTos.size)
+        assertEquals(RoamPhase.DWELLING, slow.state.value.phase)
+        clock = 90_000; slow.tick()
+        assertEquals(2, robot.goTos.size)
+        assertEquals(DeliverySpeed.VERY_SLOW, robot.lastSpeed)
+    }
+
+    @Test
+    fun `map lap drives the planned points in order without dwelling and loops`() {
+        val job = Job()
+        val lap = listOf(LoopWaypoint(1f, 1f, 0f), LoopWaypoint(2f, 1f, 0f), LoopWaypoint(2f, 2f, 0f))
+        val mapRoam = AutoRoamController(robot, now = { clock }, loopLoader = { lap }).apply {
+            start(CoroutineScope(Dispatchers.Unconfined + job))
+            setEnabled(true)
+            setForeground(true)
+        }
+        try {
+            clock = 60_000; mapRoam.tick()
+            assertEquals(listOf("(1.0,1.0)"), robot.goTos)
+            assertEquals("순찰 지점 1/3", mapRoam.state.value.target)
+
+            // goToPosition events carry no saved-location name.
+            mapRoam.onNavigationEvent(event("", NavigationStatus.COMPLETE))
+            clock = 60_500; mapRoam.tick()
+            assertEquals(listOf("(1.0,1.0)", "(2.0,1.0)"), robot.goTos)
+
+            mapRoam.onNavigationEvent(event("", NavigationStatus.ABORT))
+            clock = 63_500; mapRoam.tick()
+            mapRoam.onNavigationEvent(event("", NavigationStatus.COMPLETE))
+            clock = 64_000; mapRoam.tick()
+            assertEquals(listOf("(1.0,1.0)", "(2.0,1.0)", "(2.0,2.0)", "(1.0,1.0)"), robot.goTos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun `an unreadable map falls back to saved locations`() {
+        val job = Job()
+        val mapRoam = AutoRoamController(robot, now = { clock }, loopLoader = { null }).apply {
+            start(CoroutineScope(Dispatchers.Unconfined + job))
+            setEnabled(true)
+            setForeground(true)
+        }
+        try {
+            clock = 60_000; mapRoam.tick()
+            assertEquals(listOf("배부1"), robot.goTos)
+        } finally {
+            job.cancel()
+        }
+    }
+
     private fun event(location: String, status: NavigationStatus) = NavigationEvent(location, status, 0, "")
 
     private class FakeRobot(locations: List<String>) : RobotGateway {
@@ -202,7 +288,10 @@ class AutoRoamControllerTest {
         override fun refreshRobotState() = Unit
         override fun currentPose(): RobotPose? = pose
         override fun navigateTo(destination: Destination, speed: DeliverySpeed, highAccuracyArrival: Boolean) {
-            goTos += (destination as Destination.SavedLocation).name
+            goTos += when (destination) {
+                is Destination.SavedLocation -> destination.name
+                is Destination.Coordinate -> "(${destination.x},${destination.y})"
+            }
             lastSpeed = speed
         }
         override fun stopMovement() { stops += 1 }

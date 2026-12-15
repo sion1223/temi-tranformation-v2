@@ -1,0 +1,7 @@
+# Build outputs, APKs and vendored Python deps (kept locally, too large for git)
+/artifacts/
+__pycache__/
+*.pyc
+*.blend1
+*.exe
+basket/smart_lock_box_r3/validation/avr_build/

@@ -20,3 +20,6 @@ __pycache__/
 *.py[cod]
 app/src/debug/assets/remote_control.local.json
 remote-control/*.local.txt
+
+# Last temi ADB address found by scripts/connect-temi.ps1
+scripts/.temi-last-ip

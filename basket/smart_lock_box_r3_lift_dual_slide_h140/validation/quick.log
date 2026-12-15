@@ -1,0 +1,36 @@
+CHECKED_FRAME 1 collision_pairs 0
+CHECKED_FRAME 44 collision_pairs 0
+CHECKED_FRAME 72 collision_pairs 0
+CHECKED_FRAME 108 collision_pairs 0
+CHECKED_FRAME 168 collision_pairs 0
+CHECKED_FRAME 216 collision_pairs 0
+CHECKED_FRAME 240 collision_pairs 0
+{
+  "pass": true,
+  "stl_types": 10,
+  "printed_piece_count": 133,
+  "animation_frames_checked": 240,
+  "solid_intersection_threshold_mm3": 0.01,
+  "source_sha256_unchanged": true,
+  "original_lift_poses_preserved": 15,
+  "max_hinge_pitch_error_mm": 1.127986593019159e-13,
+  "minimum_drive_rollers_engaged": 3,
+  "minimum_shutter_z_mm": 11.927894115447998,
+  "shutter_to_base_minimum_vertical_gap_mm": 5.927894115447998,
+  "motor_band_to_tray_front_gap_mm": 2.25,
+  "gear_rotational_envelope_to_tray_front_gap_mm": 0.8500000000000014,
+  "front_housing_to_tray_gap_mm": 0.5,
+  "tray_up_z_mm": 140.0,
+  "tray_down_z_mm": 113.0,
+  "flush_top_gap_mm": 0.0,
+  "outside_height_mm": 140.0,
+  "errors": [],
+  "unexpected_solid_intersections": {},
+  "physical_tested": false,
+  "scope": "STL topology and nominal rigid geometry at sampled poses. Excludes print tolerance, flex, wear, friction, motor torque, fastener protrusion, wiring and powered controller validation. Inherited R3 lift contacts are not requalified."
+}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift\smart_lock_box_r3_lift.blend"
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\r3_lift_dual_internal_slide.blend"
+
+Blender quit

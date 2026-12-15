@@ -1,0 +1,17 @@
+﻿부품,수량,재료,X_mm,Y_mm,Z_mm,참고_STL,주의
+F01_open_lift_frame,1,aluminium,210.5,303.4000120162964,36.0,reference/fabrication/F01_open_lift_frame.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F02_cell_fixed_spacer_3mm,1,aluminium,36.0,25.0,3.0,reference/fabrication/F02_cell_fixed_spacer_3mm.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F03_cell_loaded_spacer_3mm,1,aluminium,30.0,25.0,3.0,reference/fabrication/F03_cell_loaded_spacer_3mm.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+C_CARGO_TRAY,1,aluminium,213.5,297.0,3.0,reference/fabrication/C_CARGO_TRAY.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F04_overload_stop_66_52,1,steel,4.0,4.0,27.200000762939453,reference/fabrication/F04_overload_stop_66_52.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F04_overload_stop_66_288,1,steel,4.0,4.0,27.200000762939453,reference/fabrication/F04_overload_stop_66_288.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F04_overload_stop_196_52,1,steel,4.0,4.0,27.200000762939453,reference/fabrication/F04_overload_stop_196_52.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F04_overload_stop_196_288,1,steel,4.0,4.0,27.200000762939453,reference/fabrication/F04_overload_stop_196_288.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F05_moving_guard_left,1,PC_sheet,0.7999992370605469,268.5,11.0,reference/fabrication/F05_moving_guard_left.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F05_moving_guard_right,1,PC_sheet,0.8000030517578125,268.5,11.0,reference/fabrication/F05_moving_guard_right.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F05_moving_guard_front,1,PC_sheet,209.89999771118164,0.7999992370605469,5.0,reference/fabrication/F05_moving_guard_front.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F05_moving_guard_rear,1,PC_sheet,178.0,0.79998779296875,11.0,reference/fabrication/F05_moving_guard_rear.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F06_guide_shaft_75.0,1,steel,6.0,6.0,102.0,reference/fabrication/F06_guide_shaft_75.0.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F06_guide_shaft_186.0,1,steel,6.0,6.0,102.0,reference/fabrication/F06_guide_shaft_186.0.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F06_guide_shaft_33.0,1,steel,6.0,6.0,102.0,reference/fabrication/F06_guide_shaft_33.0.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.
+F06_guide_shaft_228.5,1,steel,6.0,6.0,102.0,reference/fabrication/F06_guide_shaft_228.5.stl,금속/판재 가공 참고. 플라스틱 출력 제외. 탭·끼워맞춤은 전달서 기준으로 후가공.

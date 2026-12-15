@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "print_only_meshes": 145,
+  "production_stl_types": 10,
+  "no_electronics_or_purchased_parts_in_print_scene": true,
+  "html_local_links_checked": 20,
+  "gif_frames": 18,
+  "delivered_hashes_and_zip_files_checked": 33,
+  "zip_bytes": 13747537
+}

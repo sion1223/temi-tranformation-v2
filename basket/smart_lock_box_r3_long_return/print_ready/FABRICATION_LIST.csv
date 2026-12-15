@@ -1,0 +1,11 @@
+﻿부품,수량,재료,X_mm,Y_mm,Z_mm,참고_STL,주의
+F01_open_lift_frame,1,aluminium,279.5,234.39999675750732,36.0,reference/fabrication/F01_open_lift_frame.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F02_TRAY_STANDOFF_66_52,1,aluminium,6.0,6.0,28.0,reference/fabrication/F02_TRAY_STANDOFF_66_52.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F02_TRAY_STANDOFF_66_219,1,aluminium,6.0,6.0,28.0,reference/fabrication/F02_TRAY_STANDOFF_66_219.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F02_TRAY_STANDOFF_265_52,1,aluminium,6.0,6.0,28.0,reference/fabrication/F02_TRAY_STANDOFF_265_52.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F02_TRAY_STANDOFF_265_219,1,aluminium,6.0,6.0,28.0,reference/fabrication/F02_TRAY_STANDOFF_265_219.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+C_CARGO_TRAY,1,aluminium,282.5,228.0,3.0,reference/fabrication/C_CARGO_TRAY.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F06_guide_shaft_75.0,1,steel,6.0,6.0,96.0,reference/fabrication/F06_guide_shaft_75.0.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F06_guide_shaft_255.0,1,steel,6.0,6.0,96.0,reference/fabrication/F06_guide_shaft_255.0.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F06_guide_shaft_33.0,1,steel,6.0,6.0,96.0,reference/fabrication/F06_guide_shaft_33.0.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.
+F06_guide_shaft_297.5,1,steel,6.0,6.0,96.0,reference/fabrication/F06_guide_shaft_297.5.stl,플라스틱 출력 제외. 탭·공차·끼워맞춤 후가공 필요.

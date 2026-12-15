@@ -1,0 +1,4 @@
+Blender 4.5.3, NumPy 1.26.4, trimesh 4.7.4, manifold3d 3.2.1, networkx 3.5, Pillow 11.3.0.
+These scripts reproduce the workspace build with its original sibling R3-LIFT source.
+Source Blender SHA-256: 64c4689a288e5784c27f0e71198b5a67b05f5a5f06daa22c4e801a173175f1a4
+The STL and included Blender models open without these Python libraries.

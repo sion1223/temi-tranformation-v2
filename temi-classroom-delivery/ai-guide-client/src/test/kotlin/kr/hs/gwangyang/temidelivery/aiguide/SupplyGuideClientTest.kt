@@ -11,6 +11,55 @@ import java.net.InetSocketAddress
 
 class SupplyGuideClientTest {
     @Test
+    fun `bundled school guide parses and keeps visit purposes`() {
+        val raw = java.io.File("../app/src/main/assets/school_guide.json").readText(Charsets.UTF_8)
+        val compact = JSONObject(SupplyGuideClientFactory.parseSchoolGuide(raw))
+
+        assertTrue(compact.getJSONArray("places").length() > 5)
+        assertTrue(compact.getJSONArray("visitPurposes").length() > 5)
+        assertEquals("광양고등학교", compact.getJSONObject("school").getString("name"))
+    }
+
+    @Test
+    fun `voice routing sends the school guide and today's date to Gemini`() = runBlocking {
+        val bodies = mutableListOf<String>()
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+            createContext("/gemini/v1beta/models/") { exchange ->
+                bodies += exchange.requestBody.use { it.readBytes().toString(Charsets.UTF_8) }
+                val text = if (bodies.size == 1) "행정실은 어디서 뭐 해요" else
+                    """{"destination":"assistant","deviceCommand":null,"answer":"행정실은 방문객 접수를 해요."}"""
+                val bytes = JSONObject().put("candidates", org.json.JSONArray().put(JSONObject().put("content",
+                    JSONObject().put("parts", org.json.JSONArray().put(JSONObject().put("text", text))))))
+                    .toString().toByteArray(Charsets.UTF_8)
+                exchange.sendResponseHeaders(200, bytes.size.toLong())
+                exchange.responseBody.use { it.write(bytes) }
+            }
+            start()
+        }
+        try {
+            val gateway = BazeVoiceRoutingGateway(
+                BazeDirectClient("test-key", "http://127.0.0.1:${server.address.port}"),
+                schoolGuideJson = """{"schemaVersion":1,"places":[{"name":"행정실"}]}""",
+                today = { java.time.LocalDate.of(2026, 11, 13) },
+            )
+            val route = gateway.routeWav(ByteArray(3_244)).getOrThrow()
+
+            assertEquals(VoiceRouteDestination.ASSISTANT, route.destination)
+            assertEquals("행정실은 방문객 접수를 해요.", route.answer)
+            val routing = JSONObject(bodies[1])
+            val system = routing.getJSONObject("systemInstruction").getJSONArray("parts")
+                .getJSONObject(0).getString("text")
+            assertTrue(system.contains("학교 안내 자료:"))
+            assertTrue(system.contains("\"name\":\"행정실\""))
+            val user = JSONObject(routing.getJSONArray("contents").getJSONObject(0)
+                .getJSONArray("parts").getJSONObject(0).getString("text"))
+            assertEquals("2026-11-13", user.getString("today"))
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
     fun `config parser reads an enabled backend`() {
         val config = SupplyGuideClientFactory.parseConfig(
             JSONObject(

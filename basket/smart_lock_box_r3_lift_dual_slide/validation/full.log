@@ -1,0 +1,28 @@
+CHECKED_FRAME 1 collision_pairs 0
+CHECKED_FRAME 44 collision_pairs 0
+CHECKED_FRAME 72 collision_pairs 0
+CHECKED_FRAME 108 collision_pairs 0
+CHECKED_FRAME 168 collision_pairs 0
+CHECKED_FRAME 216 collision_pairs 0
+CHECKED_FRAME 240 collision_pairs 0
+{
+  "pass": true,
+  "stl_types": 10,
+  "printed_piece_count": 145,
+  "animation_frames_checked": 240,
+  "solid_intersection_threshold_mm3": 0.01,
+  "source_sha256_unchanged": true,
+  "original_lift_poses_preserved": 20,
+  "max_hinge_pitch_error_mm": 1.2523315717771766e-13,
+  "minimum_drive_rollers_engaged": 3,
+  "minimum_shutter_z_mm": 29.92789602279663,
+  "errors": [],
+  "unexpected_solid_intersections": {},
+  "physical_tested": false,
+  "scope": "STL topology and nominal rigid geometry at sampled poses. Excludes print tolerance, flex, wear, friction, motor torque, fastener protrusion, wiring and powered controller validation. Inherited R3 lift contacts are not requalified."
+}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift\smart_lock_box_r3_lift.blend"
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide\r3_lift_dual_internal_slide.blend"
+
+Blender quit

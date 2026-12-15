@@ -87,9 +87,10 @@ interface VoiceRoutingGateway {
     /**
      * For audio overheard without a button press: routes it only when it opens with the call word.
      * Fails with [NotCalledException] for other speech and [CalledWithoutCommandException] when
-     * the call word is all that was said.
+     * the call word is all that was said. [onCalled] runs (on a background thread) as soon as the
+     * call word is heard with a command, before the slower answer is worked out.
      */
-    suspend fun routeWavIfCalled(wavBytes: ByteArray): Result<VoiceRoute> =
+    suspend fun routeWavIfCalled(wavBytes: ByteArray, onCalled: () -> Unit = {}): Result<VoiceRoute> =
         Result.failure(UnsupportedOperationException("이 연결은 호출어 감지를 지원하지 않습니다."))
 }
 

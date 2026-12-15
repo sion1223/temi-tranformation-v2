@@ -1,0 +1,4 @@
+Blender 4.5.3; numpy 1.26.4; trimesh 4.7.4; manifold3d 3.2.1; networkx 3.5; Pillow 11.3.
+Workspace rebuild order: build_dual_slide.py, export_metal_references.py, validate_dual_slide.py, render_dual_slide.py, package_dual_slide.py, verify_delivery.py.
+Scripts require the original sibling smart_lock_box_r3_lift/smart_lock_box_r3_lift.blend. The delivered STL and Blender models open independently.
+Original SHA256: 64c4689a288e5784c27f0e71198b5a67b05f5a5f06daa22c4e801a173175f1a4

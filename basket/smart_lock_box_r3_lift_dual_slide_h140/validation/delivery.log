@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "print_only_meshes": 133,
+  "production_stl_types": 10,
+  "no_electronics_or_purchased_parts_in_print_scene": true,
+  "html_local_links_checked": 21,
+  "gif_frames": 18,
+  "delivered_hashes_and_zip_files_checked": 49,
+  "zip_bytes": 12923415
+}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\print_ready\printed_parts_only.blend"
+
+Blender quit

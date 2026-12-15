@@ -1,0 +1,57 @@
+{
+  "pass": true,
+  "archive": "r3_single_left_floor_return_H129_STL.zip",
+  "archive_bytes": 15739955,
+  "archive_sha256": "ad87c25264b30e97d2d49b3441f2ebde0f8720dfdf9316dc474626464c3baac1",
+  "archive_crc_pass": true,
+  "hashed_files_checked": 61,
+  "stl_types": 14,
+  "printed_piece_count": 138,
+  "print_only_meshes_have_print_ids": true,
+  "html_local_links_checked": 27,
+  "gif_frames": 18,
+  "preview_sizes": {
+    "00_overview.png": [
+      1600,
+      1420
+    ],
+    "01_closed.png": [
+      1400,
+      1100
+    ],
+    "02_open_lift_up.png": [
+      1400,
+      1100
+    ],
+    "03_cutaway_closed.png": [
+      1400,
+      1100
+    ],
+    "04_cutaway_stored.png": [
+      1400,
+      1100
+    ],
+    "06_open_floor_down.png": [
+      1400,
+      1100
+    ]
+  },
+  "assembly_bounds_mm": [
+    [
+      0.0,
+      0.0,
+      -9.0
+    ],
+    [
+      255.0,
+      324.0,
+      120.0
+    ]
+  ],
+  "outside_mm": [
+    255.0,
+    324.0,
+    129.0
+  ],
+  "physical_tested": false
+}

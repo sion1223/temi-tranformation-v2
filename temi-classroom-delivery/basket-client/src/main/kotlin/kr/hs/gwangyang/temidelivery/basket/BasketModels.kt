@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 const val BASKET_PROTOCOL_VERSION = 1
+const val MAX_UNLOCK_PASSWORD_LENGTH = 64
 
 enum class BasketConnectionState {
     DISABLED,
@@ -47,6 +48,12 @@ enum class BasketCommandType {
     UNLOCK,
     LOCK,
     SAFE_STATE,
+
+    /** Opens the basket from the temi screen with the password, outside any delivery. */
+    MANUAL_UNLOCK,
+
+    /** Re-locks a manually opened basket; always allowed because it only releases the coil. */
+    MANUAL_LOCK,
 }
 
 data class BasketSnapshot(
@@ -114,6 +121,8 @@ data class BasketUnlockRequest(
     val missionId: String,
     val stopId: String,
     val expectedQuantity: Int,
+    /** Typed by the person at the basket; verified by the firmware, never stored by the app. */
+    val password: String,
     val expectedWeightGrams: Int? = null,
     val weightToleranceGrams: Int? = null,
 ) {
@@ -121,7 +130,14 @@ data class BasketUnlockRequest(
         require(missionId.isNotBlank()) { "missionId가 비어 있습니다." }
         require(stopId.isNotBlank()) { "stopId가 비어 있습니다." }
         require(expectedQuantity > 0) { "expectedQuantity는 1 이상이어야 합니다." }
+        require(password.isNotEmpty() && password.length <= MAX_UNLOCK_PASSWORD_LENGTH) {
+            "바구니 비밀번호를 입력해 주세요."
+        }
     }
+
+    // Keep the password out of logs and crash reports.
+    override fun toString() =
+        "BasketUnlockRequest(missionId=$missionId, stopId=$stopId, expectedQuantity=$expectedQuantity)"
 }
 
 data class BasketLockRequest(
@@ -168,6 +184,16 @@ interface BasketGateway {
     suspend fun lock(request: BasketLockRequest): Result<Unit>
 
     suspend fun safeState(reason: String): Result<Unit>
+
+    /**
+     * Opens the basket until [manualLock] (or the firmware's hold limit) without a prepared
+     * delivery. [password] is verified by the firmware and never stored.
+     */
+    suspend fun manualUnlock(password: String): Result<Unit> =
+        Result.failure(BasketDisabledException("이 바구니 연결은 수동 열기를 지원하지 않습니다."))
+
+    suspend fun manualLock(): Result<Unit> =
+        Result.failure(BasketDisabledException("이 바구니 연결은 수동 잠금을 지원하지 않습니다."))
 }
 
 open class BasketException(message: String, cause: Throwable? = null) : Exception(message, cause)

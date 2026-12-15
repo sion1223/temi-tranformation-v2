@@ -27,9 +27,20 @@ data class AutoRoamConfig(
     val lowBatteryPercent: Int = 20,
     /** While charging, temi waits on the charger until it reaches this level. */
     val resumeBatteryPercent: Int = 40,
+    /** Cautious speed: right after temi sees an obstacle, and for the drive back to the charger. */
     val speed: DeliverySpeed = DeliverySpeed.VERY_SLOW,
+    /** Patrol speed while temi's sensors report nothing in the way. */
+    val clearSpeed: DeliverySpeed = DeliverySpeed.MEDIUM,
+    /** After an obstacle, stay at [speed] until this long passes without another one. */
+    val obstacleSlowMillis: Long = 20_000L,
     /** A leg with neither COMPLETE nor ABORT after this long is treated as failed and stopped. */
     val legTimeoutMillis: Long = 300_000L,
+    /** Map laps: barely stop at each point so the lap looks like one continuous drive. */
+    val waypointPauseMillis: Long = 500L,
+    /** Map laps: an unreachable point is skipped quickly; the next one is close by. */
+    val waypointAbortBackoffMillis: Long = 3_000L,
+    /** If the map cannot be read, patrol saved locations and try the map again after this. */
+    val loopRetryMillis: Long = 60_000L,
 )
 
 enum class RoamPhase {
@@ -56,6 +67,9 @@ data class AutoRoamState(
     val secondsUntilStart: Int? = null,
     val message: String = "자율 순찰이 꺼져 있어요",
     val battery: BatteryStatus? = null,
+    /** Speed of the leg temi is driving, or the one the next leg will use. */
+    val speed: DeliverySpeed = DeliverySpeed.VERY_SLOW,
+    val obstacleNearby: Boolean = false,
 )
 
 /**
@@ -69,6 +83,8 @@ class AutoRoamController(
     private val robot: RobotGateway,
     private val now: () -> Long = System::currentTimeMillis,
     private val config: AutoRoamConfig = AutoRoamConfig(),
+    /** Builds one lap around temi's mapped area (off the main thread); null keeps saved-location patrol. */
+    private val loopLoader: (suspend () -> List<LoopWaypoint>?)? = null,
 ) {
     private val _state = MutableStateFlow(AutoRoamState())
     val state: StateFlow<AutoRoamState> = _state.asStateFlow()
@@ -92,8 +108,22 @@ class AutoRoamController(
     private var consecutiveAborts = 0
     private var offMap = false
     private var legStartedAt: Long? = null
+    private var currentLeg: Destination? = null
+    private var currentLegSpeed: DeliverySpeed? = null
+    private var lastObstacleAt: Long? = null
+    /** temi may abort the goal a slow-down replaced; ignore that one ABORT. */
+    private var reissuedAt: Long? = null
+    /** This leg already reached GOING, so a new CALCULATING means temi is re-planning around something. */
+    private var legGoing = false
+
+    private var scope: CoroutineScope? = null
+    private var loop: List<LoopWaypoint> = emptyList()
+    private var loopLoading = false
+    private var loopRetryAt = 0L
+    private var coordinateLeg = false
 
     fun start(scope: CoroutineScope) {
+        this.scope = scope
         scope.launch { robot.navigationEvents.collect(::onNavigationEvent) }
         scope.launch {
             while (isActive) {
@@ -130,6 +160,9 @@ class AutoRoamController(
         tick()
     }
 
+    /** Someone is configuring temi on the admin screen; nothing should drive the robot then. */
+    val adminScreenOpen: Boolean get() = adminOpen
+
     fun setAdminOpen(value: Boolean) {
         if (adminOpen == value) return
         adminOpen = value
@@ -146,6 +179,40 @@ class AutoRoamController(
         lastActivityAt = now()
         tick()
     }
+
+    /**
+     * temi's sensors saw something in the way. A patrol leg running at [AutoRoamConfig.clearSpeed]
+     * is re-sent at the cautious speed right away; later legs stay slow until the path is clear.
+     */
+    fun onObstacle() {
+        lastObstacleAt = now()
+        val leg = currentLeg
+        if (moving && leg != null && currentLegSpeed != config.speed) {
+            runCatching { robot.navigateTo(leg, config.speed, highAccuracyArrival = false) }
+                .onSuccess {
+                    currentLegSpeed = config.speed
+                    reissuedAt = now()
+                    legGoing = false
+                }
+        }
+        publish()
+    }
+
+    /**
+     * temi's SDK has no obstacle event for goTo. It re-plans (GOING -> CALCULATING/REPOSING) when
+     * something blocks the way, gives up with ABORT, or names the obstacle in the description.
+     */
+    private fun looksBlocked(event: NavigationEvent): Boolean = when (event.status) {
+        NavigationStatus.CALCULATING, NavigationStatus.REPOSING -> legGoing
+        NavigationStatus.ABORT -> true
+        else -> event.description.contains("obstacle", ignoreCase = true) || event.description.contains("장애물")
+    }
+
+    private fun obstacleRecently(): Boolean =
+        lastObstacleAt?.let { now() - it < config.obstacleSlowMillis } == true
+
+    private fun legSpeed(home: Boolean): DeliverySpeed =
+        if (home || obstacleRecently()) config.speed else config.clearSpeed
 
     fun onBattery(status: BatteryStatus?) {
         battery = status
@@ -221,8 +288,16 @@ class AutoRoamController(
 
     internal fun onNavigationEvent(event: NavigationEvent) {
         val expected = target ?: return
-        if (!(moving || goingHome) || !event.location.equals(expected, ignoreCase = true)) return
+        if (!(moving || goingHome)) return
+        // goToPosition reports no saved-location name, so a map-lap leg takes temi's next result.
+        if (!coordinateLeg && !event.location.equals(expected, ignoreCase = true)) return
+        if (looksBlocked(event)) {
+            // A failed leg only slows the next ones; re-sending it would hide the ABORT below.
+            if (event.status == NavigationStatus.ABORT) lastObstacleAt = now() else onObstacle()
+        }
         when (event.status) {
+            NavigationStatus.GOING -> legGoing = true
+
             NavigationStatus.COMPLETE -> {
                 consecutiveAborts = 0
                 moving = false
@@ -232,11 +307,14 @@ class AutoRoamController(
                     target = null
                 } else {
                     visited += 1
-                    dwellUntil = now() + config.dwellMillis
+                    dwellUntil = now() + if (coordinateLeg) config.waypointPauseMillis else config.dwellMillis
                 }
             }
 
             NavigationStatus.ABORT -> {
+                val replaced = reissuedAt?.let { now() - it < REISSUE_ABORT_GRACE_MILLIS } == true
+                reissuedAt = null
+                if (replaced) return
                 moving = false
                 if (goingHome) {
                     goingHome = false
@@ -244,7 +322,8 @@ class AutoRoamController(
                     lastActivityAt = now()
                 } else {
                     recordFailedMove("길이 막혀서 순찰을 멈췄어요")
-                    dwellUntil = if (halted) null else now() + config.abortBackoffMillis
+                    val backoff = if (coordinateLeg) config.waypointAbortBackoffMillis else config.abortBackoffMillis
+                    dwellUntil = if (halted) null else now() + backoff
                 }
             }
 
@@ -254,6 +333,26 @@ class AutoRoamController(
     }
 
     private fun goNext() {
+        if (needsLoop()) {
+            requestLoop()
+            return
+        }
+        if (loop.isNotEmpty()) {
+            if (nextIndex >= loop.size) nextIndex = 0
+            val index = nextIndex
+            val point = loop[index]
+            nextIndex = (nextIndex + 1) % loop.size
+            dwellUntil = null
+            navigateTo(
+                Destination.Coordinate(point.x, point.y, point.yaw, displayName = waypointName(index)),
+                waypointName(index),
+                home = false,
+            )
+            // A new round: re-read the map in the background (temi may be on another floor's map
+            // or the room was re-mapped) while this round's first leg already runs.
+            if (index == 0 && visited > 0) refreshLoop()
+            return
+        }
         val stops = patrolStops()
         if (stops.isEmpty()) {
             dwellUntil = null
@@ -276,10 +375,67 @@ class AutoRoamController(
         navigate(home, home = true)
     }
 
-    private fun navigate(location: String, home: Boolean) {
-        target = location
+    /** Waiting for the first map read; a failed read falls back to saved locations until the retry. */
+    private fun needsLoop(): Boolean = loopLoader != null && loop.isEmpty() && (loopLoading || now() >= loopRetryAt)
+
+    private fun requestLoop() {
+        val loader = loopLoader ?: return
+        val scope = scope ?: return
+        if (loopLoading) return
+        loopLoading = true
+        scope.launch {
+            val points = runCatching { loader() }.getOrNull().orEmpty()
+            loopLoading = false
+            loop = points
+            nextIndex = 0
+            if (points.isEmpty()) loopRetryAt = now() + config.loopRetryMillis
+            tick()
+        }
+    }
+
+    /** Forget the lap so the next patrol re-reads temi's map (it may have been edited). */
+    fun reloadMap() {
+        loop = emptyList()
+        loopRetryAt = 0L
+        nextIndex = 0
+    }
+
+    /** Swap in a fresh plan without interrupting the leg temi is driving now. */
+    private fun refreshLoop() {
+        val loader = loopLoader ?: return
+        val scope = scope ?: return
+        if (loopLoading) return
+        loopLoading = true
+        scope.launch {
+            val points = runCatching { loader() }.getOrNull().orEmpty()
+            loopLoading = false
+            if (points.isEmpty()) return@launch
+            // The new plan starts at temi's pose, i.e. at the point it is heading to now.
+            loop = points
+            nextIndex = 1 % points.size
+            publish()
+        }
+    }
+
+    private fun waypointName(index: Int): String {
+        val zones = loop.maxOf { it.zone } + 1
+        val point = "순찰 지점 ${index + 1}/${loop.size}"
+        return if (zones > 1) "구역 ${loop[index].zone + 1} · $point" else point
+    }
+
+    private fun navigate(location: String, home: Boolean) =
+        navigateTo(Destination.SavedLocation(location), location, home)
+
+    private fun navigateTo(destination: Destination, label: String, home: Boolean) {
+        target = label
+        coordinateLeg = destination is Destination.Coordinate
+        val speed = legSpeed(home)
+        currentLeg = destination
+        currentLegSpeed = speed
+        reissuedAt = null
+        legGoing = false
         runCatching {
-            robot.navigateTo(Destination.SavedLocation(location), config.speed, highAccuracyArrival = home)
+            robot.navigateTo(destination, speed, highAccuracyArrival = home)
         }.onSuccess {
             moving = !home
             goingHome = home
@@ -314,7 +470,7 @@ class AutoRoamController(
     private fun patrolStops(): List<String> = robot.savedLocations.value.filterNot { it.isHomeBase() }
 
     private fun publish() {
-        val stops = patrolStops()
+        val stops = if (loop.isNotEmpty()) loop.indices.map(::waypointName) else patrolStops()
         val nextName = if (stops.isEmpty()) null else stops[nextIndex % stops.size]
         val ready = robot.isReady.value
         val idleLeft = (config.idleBeforeRoamMillis - (now() - lastActivityAt)).coerceAtLeast(0)
@@ -340,12 +496,13 @@ class AutoRoamController(
                 else -> "앱이 화면에 없어서 순찰을 쉬어요"
             }
             RoamPhase.WAITING -> when {
+                loopLoading -> "temi 지도를 읽고 순찰 경로를 만드는 중이에요"
                 stops.isEmpty() -> "temi 지도에 저장된 위치가 없어요"
                 offMap -> "temi가 지도 밖에 있어요. 지도 안으로 옮겨 주면 순찰해요"
                 needsCharger() -> "배터리가 낮아서 곧 충전기로 돌아가요"
                 else -> "가만히 있으면 ${secondsLeft}초 뒤에 순찰을 시작해요"
             }
-            RoamPhase.MOVING -> "교실을 천천히 돌아다니고 있어요"
+            RoamPhase.MOVING -> if (loop.isNotEmpty()) "지도를 따라 교실을 한 바퀴 돌고 있어요" else "교실을 천천히 돌아다니고 있어요"
             RoamPhase.DWELLING -> "${target ?: "위치"}에 잠시 머무르는 중이에요"
             RoamPhase.GOING_HOME -> "배터리가 낮아서 충전기로 돌아가요"
             RoamPhase.CHARGING -> "충전 중이에요. ${config.resumeBatteryPercent}%가 되면 다시 순찰해요"
@@ -363,12 +520,15 @@ class AutoRoamController(
             },
             message = message,
             battery = battery,
+            speed = if ((moving || goingHome) && currentLegSpeed != null) currentLegSpeed!! else legSpeed(home = false),
+            obstacleNearby = obstacleRecently(),
         )
     }
 
     private companion object {
         const val TICK_MILLIS = 1_000L
         const val HOME_IDLE_MILLIS = 10_000L
+        const val REISSUE_ABORT_GRACE_MILLIS = 1_500L
     }
 }
 

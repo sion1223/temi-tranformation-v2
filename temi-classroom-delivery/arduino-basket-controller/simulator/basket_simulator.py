@@ -8,6 +8,7 @@ dependencies. Set BASKET_DEVICE_TOKEN before starting it; an empty token is refu
 from __future__ import annotations
 
 import argparse
+import hmac
 import json
 import os
 import threading
@@ -55,6 +56,7 @@ class BasketState:
 class BasketHandler(BaseHTTPRequestHandler):
     state: BasketState
     device_token: str
+    unlock_password: str
 
     def do_GET(self) -> None:  # noqa: N802 - BaseHTTPRequestHandler API
         if self.path != "/api/v1/basket/status":
@@ -149,6 +151,11 @@ class BasketHandler(BaseHTTPRequestHandler):
             return self.failure(409, "mission_mismatch", "준비된 배부 작업과 일치하지 않습니다.")
 
         if command == "UNLOCK":
+            password = body.get("password")
+            if not isinstance(password, str) or not password:
+                return self.failure(400, "password_required", "바구니를 열려면 비밀번호가 필요합니다.")
+            if not hmac.compare_digest(password.encode("utf-8"), self.unlock_password.encode("utf-8")):
+                return self.failure(403, "invalid_password", "비밀번호가 올바르지 않습니다.")
             if self.state.mission.get("expectedQuantity") != body["expectedQuantity"]:
                 return self.failure(409, "mission_mismatch", "준비된 수량과 일치하지 않습니다.")
             if not self.safe_for_unlock():
@@ -221,6 +228,9 @@ def main() -> None:
     token = os.environ.get("BASKET_DEVICE_TOKEN", "").strip()
     if not token:
         raise SystemExit("BASKET_DEVICE_TOKEN 환경 변수를 먼저 설정하세요.")
+    unlock_password = os.environ.get("BASKET_UNLOCK_PASSWORD", "")
+    if len(unlock_password) < 4:
+        raise SystemExit("BASKET_UNLOCK_PASSWORD 환경 변수를 4자 이상으로 설정하세요.")
 
     state = BasketState(args.device_id, args.firmware_version)
 
@@ -229,6 +239,7 @@ def main() -> None:
 
     BoundHandler.state = state
     BoundHandler.device_token = token
+    BoundHandler.unlock_password = unlock_password
     server = ThreadingHTTPServer((args.host, args.port), BoundHandler)
     print(f"basket simulator listening on http://{args.host}:{args.port}")
     try:

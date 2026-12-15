@@ -1,0 +1,4913 @@
+{
+  "pass": true,
+  "stl_types": 13,
+  "printed_piece_count": 136,
+  "animation_frames_checked": 240,
+  "solid_collision_frames_checked": [
+    1,
+    44,
+    72,
+    90,
+    108,
+    150,
+    168,
+    216,
+    240
+  ],
+  "solid_intersection_threshold_mm3": 0.01,
+  "source_sha256_unchanged": true,
+  "max_hinge_pitch_error_mm": 1.1723955140041653e-13,
+  "minimum_drive_rollers_engaged": 2,
+  "minimum_shutter_z_mm": 5.927894115447998,
+  "shutter_to_base_gap_mm": 1.927894115447998,
+  "outside_mm": [
+    255,
+    324,
+    128.0
+  ],
+  "tray_down_z_mm": 66.0,
+  "tray_up_z_mm": 128.0,
+  "lift_travel_mm": 62.0,
+  "closed_cargo_height_mm": 53.099999999999994,
+  "floor_count": 2,
+  "electronics_reserved_bounds_mm": [
+    [
+      85,
+      85,
+      6
+    ],
+    [
+      180,
+      270,
+      26
+    ]
+  ],
+  "payload_design_kg": 1.2,
+  "errors": [],
+  "unexpected_solid_intersections": {},
+  "samples": [
+    {
+      "frame": 1,
+      "side": "left",
+      "feed_mm": 0.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 2,
+      "bounds_mm": [
+        [
+          13.45810228095263,
+          11.49999941662196,
+          115.23360634959224
+        ],
+        [
+          130.4500335900342,
+          315.5000001835878,
+          124.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 1,
+      "side": "right",
+      "feed_mm": 0.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 2,
+      "bounds_mm": [
+        [
+          131.0499939918518,
+          11.5,
+          115.23360602320965
+        ],
+        [
+          248.0418941161906,
+          315.5,
+          124.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 44,
+      "side": "left",
+      "feed_mm": 55.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.4999994212194,
+          60.871629238128854
+        ],
+        [
+          75.45002596063966,
+          315.5000001835878,
+          124.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 44,
+      "side": "right",
+      "feed_mm": 55.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          186.0499939918518,
+          11.5,
+          60.87162923812866
+        ],
+        [
+          252.49111075897255,
+          315.5,
+          124.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 72,
+      "side": "left",
+      "feed_mm": 110.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.499999429490629,
+          5.927894115448187
+        ],
+        [
+          20.469880754568283,
+          315.50000003915636,
+          123.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 72,
+      "side": "right",
+      "feed_mm": 110.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          241.03015104666193,
+          11.5,
+          5.927894115447998
+        ],
+        [
+          252.49111075897255,
+          315.5,
+          123.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 108,
+      "side": "left",
+      "feed_mm": 110.0,
+      "lift_mm": 62.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.499999429490629,
+          5.927894115448187
+        ],
+        [
+          20.469880754568283,
+          315.50000003915636,
+          123.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 108,
+      "side": "right",
+      "feed_mm": 110.0,
+      "lift_mm": 62.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          241.03015104666193,
+          11.5,
+          5.927894115447998
+        ],
+        [
+          252.49111075897255,
+          315.5,
+          123.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 168,
+      "side": "left",
+      "feed_mm": 110.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.499999429490629,
+          5.927894115448187
+        ],
+        [
+          20.469880754568283,
+          315.50000003915636,
+          123.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 168,
+      "side": "right",
+      "feed_mm": 110.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          241.03015104666193,
+          11.5,
+          5.927894115447998
+        ],
+        [
+          252.49111075897255,
+          315.5,
+          123.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 216,
+      "side": "left",
+      "feed_mm": 55.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.4999994212194,
+          60.871629238128854
+        ],
+        [
+          75.45002596063966,
+          315.5000001835878,
+          124.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 216,
+      "side": "right",
+      "feed_mm": 55.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          186.0499939918518,
+          11.5,
+          60.87162923812866
+        ],
+        [
+          252.49111075897255,
+          315.5,
+          124.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 240,
+      "side": "left",
+      "feed_mm": 0.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 2,
+      "bounds_mm": [
+        [
+          13.45810228095263,
+          11.49999941662196,
+          115.23360634959224
+        ],
+        [
+          130.4500335900342,
+          315.5000001835878,
+          124.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 240,
+      "side": "right",
+      "feed_mm": 0.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 2,
+      "bounds_mm": [
+        [
+          131.0499939918518,
+          11.5,
+          115.23360602320965
+        ],
+        [
+          248.0418941161906,
+          315.5,
+          124.40000009536743
+        ]
+      ]
+    }
+  ],
+  "inventory": {
+    "S_CASE": {
+      "kind": "print",
+      "print_id": "P01",
+      "closed": true,
+      "components": 1
+    },
+    "S_SERVICE_PANEL": {
+      "kind": "print",
+      "print_id": "P02",
+      "closed": true,
+      "components": 1
+    },
+    "S_FRONT_RETAINER": {
+      "kind": "print",
+      "print_id": "P04",
+      "closed": true,
+      "components": 1
+    },
+    "S_REAR_RETAINER": {
+      "kind": "print",
+      "print_id": "P05",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_00": {
+      "kind": "print",
+      "print_id": "P07",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_01": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_02": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_03": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_04": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_05": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_06": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_07": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_08": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_09": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_10": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_11": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_12": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_13": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_14": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_15": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_16": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_17": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_18": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_00": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_00": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_01": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_01": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_02": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_02": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_03": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_03": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_04": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_04": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_05": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_05": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_06": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_06": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_07": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_07": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_08": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_08": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_09": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_09": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_10": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_10": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_11": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_11": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_12": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_12": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_13": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_13": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_14": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_14": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_15": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_15": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_16": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_16": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_17": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_17": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_18": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_18": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_19": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_19": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_DRIVE_WHEEL": {
+      "kind": "print",
+      "print_id": "P09",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_DRIVE_COVER": {
+      "kind": "print",
+      "print_id": "P10",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_00": {
+      "kind": "print",
+      "print_id": "P07",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_01": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_02": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_03": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_04": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_05": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_06": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_07": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_08": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_09": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_10": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_11": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_12": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_13": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_14": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_15": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_16": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_17": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_RIGHT_SLAT_18": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_00": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_00": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_01": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_01": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_02": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_02": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_03": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_03": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_04": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_04": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_05": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_05": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_06": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_06": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_07": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_07": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_08": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_08": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_09": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_09": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_10": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_10": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_11": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_11": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_12": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_12": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_13": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_13": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_14": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_14": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_15": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_15": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_16": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_16": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_17": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_17": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_18": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_18": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_front_ROLLER_19": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_rear_ROLLER_19": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_DRIVE_WHEEL": {
+      "kind": "print",
+      "print_id": "P09",
+      "closed": true,
+      "components": 1
+    },
+    "S_right_DRIVE_COVER": {
+      "kind": "print",
+      "print_id": "P10",
+      "closed": true,
+      "components": 1
+    },
+    "S_DIRECT_MOTOR_MOUNT_100.0": {
+      "kind": "print",
+      "print_id": "P11",
+      "closed": true,
+      "components": 1
+    },
+    "S_DIRECT_MOTOR_MOUNT_161.0": {
+      "kind": "print",
+      "print_id": "P11",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_75.0": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_75.0": {
+      "kind": "print",
+      "print_id": "P13",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_186.0": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_186.0": {
+      "kind": "print",
+      "print_id": "P13",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_33.0": {
+      "kind": "print",
+      "print_id": "P14",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_33.0": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_228.5": {
+      "kind": "print",
+      "print_id": "P14",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_228.5": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_00": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_01": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_02": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_03": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_04": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_05": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_06": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_07": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_08": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_09": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_11": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_12": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_13": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_14": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_15": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_16": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_17": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_18": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_19": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_OUTPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_INPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_OUTPUT_STEEL_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_SHAFT_BUSHING": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_MOTOR_POLOLU_3046": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_MOTOR_D_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_MOTOR_BRASS_REDUCER": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_00": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_01": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_02": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_03": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_04": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_05": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_06": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_07": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_08": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_09": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_11": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_12": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_13": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_14": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_15": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_16": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_17": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_18": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_STEEL_PIN_19": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_OUTPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_INPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_OUTPUT_STEEL_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_SHAFT_BUSHING": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_MOTOR_POLOLU_3046": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_MOTOR_D_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_right_MOTOR_BRASS_REDUCER": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F01_open_lift_frame": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F02_cell_fixed_spacer_3mm": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F03_cell_loaded_spacer_3mm": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOAD_CELL_L6D_3kg": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_CARGO_TRAY": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_CELL_FIXED_M6_123.25": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_CELL_LOADED_M6_123.25": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_CELL_FIXED_M6_138.25": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_CELL_LOADED_M6_138.25": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F04_overload_stop_66_52": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F04_overload_stop_66_288": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F04_overload_stop_196_52": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F04_overload_stop_196_288": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F05_moving_guard_left": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F05_moving_guard_right": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F05_moving_guard_front": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F05_moving_guard_rear": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_DIRECT_MOTOR_100.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_SCREW_100.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_NUT_100.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_DIRECT_MOTOR_161.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_SCREW_161.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_NUT_161.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_75.0": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_186.0": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_186.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_33.0": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_228.5": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_228.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_-7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_-7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_100.0_90": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_100.0_210": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_100.0_330": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_100.0_-10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_100.0_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_161.0_-7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_161.0_-7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_161.0_7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_161.0_7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_161.0_90": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_161.0_210": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_161.0_330": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_161.0_-10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_161.0_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_75.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_75.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_75.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_75.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_186.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_186.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_186.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_186.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_186.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_186.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_186.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_186.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_33.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 2
+    },
+    "C_LOWER_GUIDE_M2_33.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_33.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 2
+    },
+    "C_LOWER_GUIDE_M2_33.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_228.5_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 2
+    },
+    "C_LOWER_GUIDE_M2_228.5_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_228.5_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 2
+    },
+    "C_LOWER_GUIDE_M2_228.5_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_228.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_228.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_228.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_228.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    }
+  },
+  "excluded_mating_pairs": [
+    {
+      "a": "S_CASE",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_CASE",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_100.0_-10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_100.0_10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_161.0_-10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_161.0_10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_75.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_75.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_75.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_75.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_186.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_186.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_186.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_186.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_33.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_33.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_33.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_33.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_228.5_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_228.5_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_228.5_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_228.5_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_SERVICE_PANEL",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_SERVICE_PANEL",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_FRONT_RETAINER",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_FRONT_RETAINER",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_REAR_RETAINER",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_REAR_RETAINER",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_00",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_01",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_02",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_03",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_04",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_05",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_06",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_07",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_08",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_09",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_10",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_11",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_12",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_13",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_14",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_15",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_16",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_17",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_18",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LEFT_SLAT_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_00",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_00",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_01",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_01",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_02",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_02",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_03",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_03",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_04",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_04",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_05",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_05",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_06",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_06",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_07",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_07",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_08",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_08",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_09",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_09",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_10",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_10",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_11",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_11",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_12",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_12",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_13",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_13",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_14",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_14",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_15",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_15",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_16",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_16",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_17",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_17",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_18",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_18",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_19",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_front_ROLLER_19",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_19",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_rear_ROLLER_19",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_DRIVE_WHEEL",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_DRIVE_WHEEL",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_DRIVE_COVER",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_DRIVE_COVER",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_00",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_01",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_02",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_03",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_04",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_05",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_06",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_07",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_08",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_09",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_10",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_11",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_12",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_13",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_14",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_15",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_16",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_17",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_18",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_RIGHT_SLAT_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_00",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_00",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_01",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_01",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_02",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_02",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_03",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_03",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_04",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_04",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_05",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_05",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_06",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_06",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_07",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_07",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_08",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_08",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_09",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_09",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_10",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_10",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_11",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_11",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_12",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_12",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_13",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_13",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_14",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_14",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_15",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_15",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_16",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_16",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_17",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_17",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_18",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_18",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_19",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_front_ROLLER_19",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_19",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_rear_ROLLER_19",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_DRIVE_WHEEL",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_DRIVE_WHEEL",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_DRIVE_COVER",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_DRIVE_COVER",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_DIRECT_MOTOR_MOUNT_100.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_DIRECT_MOTOR_MOUNT_100.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_DIRECT_MOTOR_MOUNT_161.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_DIRECT_MOTOR_MOUNT_161.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_75.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_75.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_75.0",
+      "b": "C_GUIDE_SET_M2_LOWER_75.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_75.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_75.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_75.0",
+      "b": "C_GUIDE_SET_M2_UPPER_75.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_LOWER_GUIDE_186.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_186.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_186.0",
+      "b": "C_GUIDE_SET_M2_LOWER_186.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_186.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_186.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_186.0",
+      "b": "C_GUIDE_SET_M2_UPPER_186.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_33.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_33.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_33.0",
+      "b": "C_GUIDE_SET_M2_UPPER_33.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_LOWER_GUIDE_33.0",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_33.0",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_33.0",
+      "b": "C_GUIDE_SET_M2_LOWER_33.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_228.5",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_228.5",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_UPPER_GUIDE_228.5",
+      "b": "C_GUIDE_SET_M2_UPPER_228.5",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_LOWER_GUIDE_228.5",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_228.5",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_LOWER_GUIDE_228.5",
+      "b": "C_GUIDE_SET_M2_LOWER_228.5",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_left_STEEL_PIN_00",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_01",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_02",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_03",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_04",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_05",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_06",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_07",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_08",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_09",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_10",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_11",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_12",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_13",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_14",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_15",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_16",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_17",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_18",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_19",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_STEEL_PIN_19",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_OUTPUT_MITER_ENVELOPE",
+      "b": "S_left_INPUT_MITER_ENVELOPE",
+      "reason": "purchased meshing miter gear clearance envelopes, teeth omitted"
+    },
+    {
+      "a": "S_left_OUTPUT_MITER_ENVELOPE",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_OUTPUT_MITER_ENVELOPE",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_INPUT_MITER_ENVELOPE",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_INPUT_MITER_ENVELOPE",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_OUTPUT_STEEL_SHAFT",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_OUTPUT_STEEL_SHAFT",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_SHAFT_BUSHING",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_SHAFT_BUSHING",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_POLOLU_3046",
+      "b": "S_left_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_POLOLU_3046",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_left_MOTOR_BRASS_REDUCER",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_00",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_01",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_02",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_03",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_04",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_05",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_06",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_07",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_08",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_09",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_11",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_12",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_13",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_14",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_15",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_16",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_17",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_18",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_STEEL_PIN_19",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_OUTPUT_MITER_ENVELOPE",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_INPUT_MITER_ENVELOPE",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_OUTPUT_STEEL_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_SHAFT_BUSHING",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_MOTOR_POLOLU_3046",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "S_right_MOTOR_BRASS_REDUCER",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F01_open_lift_frame",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F02_cell_fixed_spacer_3mm",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F03_cell_loaded_spacer_3mm",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOAD_CELL_L6D_3kg",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_CARGO_TRAY",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_CELL_FIXED_M6_123.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_CELL_LOADED_M6_123.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_CELL_FIXED_M6_138.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_CELL_LOADED_M6_138.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_66_52",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_66_288",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_196_52",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_196_288",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_left",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_right",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_front",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_rear",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_DIRECT_MOTOR_100.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LEAD_SCREW_100.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LEAD_NUT_100.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_DIRECT_MOTOR_161.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LEAD_SCREW_161.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LEAD_NUT_161.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_-7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_-7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_100.0_90",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_100.0_210",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_100.0_330",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_100.0_-10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_100.0_10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_-7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_-7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_161.0_90",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_161.0_210",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_161.0_330",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_161.0_-10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_161.0_10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_75.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_75.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_75.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_75.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_186.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_186.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_186.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_186.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_33.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_33.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_33.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_33.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_228.5_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_228.5_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_228.5_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_228.5_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_left_MOTOR_BRASS_REDUCER",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_00",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_01",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_02",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_03",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_04",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_05",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_06",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_07",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_08",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_09",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_10",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_11",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_12",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_13",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_14",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_15",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_16",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_17",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_18",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_STEEL_PIN_19",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_OUTPUT_MITER_ENVELOPE",
+      "b": "S_right_INPUT_MITER_ENVELOPE",
+      "reason": "purchased meshing miter gear clearance envelopes, teeth omitted"
+    },
+    {
+      "a": "S_right_OUTPUT_MITER_ENVELOPE",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_INPUT_MITER_ENVELOPE",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_OUTPUT_STEEL_SHAFT",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_SHAFT_BUSHING",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_POLOLU_3046",
+      "b": "S_right_MOTOR_D_SHAFT",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "S_right_MOTOR_BRASS_REDUCER",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F01_open_lift_frame",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F02_cell_fixed_spacer_3mm",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F03_cell_loaded_spacer_3mm",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOAD_CELL_L6D_3kg",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_CARGO_TRAY",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_CELL_FIXED_M6_123.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_CELL_LOADED_M6_123.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_CELL_FIXED_M6_138.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_CELL_LOADED_M6_138.25",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_66_52",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_66_288",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_196_52",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F04_overload_stop_196_288",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_left",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_right",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_front",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F05_moving_guard_rear",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_DIRECT_MOTOR_100.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LEAD_SCREW_100.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LEAD_NUT_100.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_DIRECT_MOTOR_161.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LEAD_SCREW_161.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LEAD_NUT_161.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "F06_guide_shaft_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LM6LUU_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_-7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_-7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_100.0_7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_100.0_90",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_100.0_210",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_100.0_330",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_100.0_-10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_100.0_10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_-7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_-7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_7.7_-7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_M2_161.0_7.7_7.7",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_161.0_90",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_161.0_210",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_NUT_M3_161.0_330",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_161.0_-10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_MOTOR_FOOT_M3_161.0_10",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_75.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_75.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_75.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_75.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_75.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_186.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_186.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_186.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_186.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_186.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_33.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_33.0_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_33.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_33.0_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_33.0",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_228.5_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_228.5_-6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_UPPER_GUIDE_M2_228.5_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_LOWER_GUIDE_M2_228.5_6",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_LOWER_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_GUIDE_SET_M2_UPPER_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_M25_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "S_right_MOTOR_D_SHAFT",
+      "b": "C_BEARING_CLAMP_NUT_228.5",
+      "reason": "inherited lid motor shaft mating envelope"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_100.0_90",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_100.0_210",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_100.0_330",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_161.0_90",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_161.0_210",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_161.0_330",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_LOAD_CELL_L6D_3kg",
+      "b": "C_CELL_FIXED_M6_123.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_LOAD_CELL_L6D_3kg",
+      "b": "C_CELL_LOADED_M6_123.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_LOAD_CELL_L6D_3kg",
+      "b": "C_CELL_FIXED_M6_138.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_LOAD_CELL_L6D_3kg",
+      "b": "C_CELL_LOADED_M6_138.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_CELL_FIXED_M6_123.25",
+      "b": "C_CELL_LOADED_M6_123.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_CELL_FIXED_M6_123.25",
+      "b": "C_CELL_FIXED_M6_138.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_CELL_FIXED_M6_123.25",
+      "b": "C_CELL_LOADED_M6_138.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_CELL_LOADED_M6_123.25",
+      "b": "C_CELL_FIXED_M6_138.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_CELL_LOADED_M6_123.25",
+      "b": "C_CELL_LOADED_M6_138.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_CELL_FIXED_M6_138.25",
+      "b": "C_CELL_LOADED_M6_138.25",
+      "reason": "original tapped load cell thread envelope"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_-7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_-7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_161.0",
+      "b": "C_MOTOR_M2_161.0_-7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_161.0",
+      "b": "C_MOTOR_M2_161.0_-7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_161.0",
+      "b": "C_MOTOR_M2_161.0_7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_161.0",
+      "b": "C_MOTOR_M2_161.0_7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    }
+  ],
+  "physical_tested": false,
+  "scope": "All rigid solids at 240 integer frames (9 in quick mode), including new drive fastener heads. Thread/pilot mating and inherited purchased lid miter-gear/shaft mating envelopes excluded as individually listed. Does not validate continuous subframe motion, load deflection, strength, printed tolerances, friction, gear tooth contact, wires, end sensors or powered controller."
+}

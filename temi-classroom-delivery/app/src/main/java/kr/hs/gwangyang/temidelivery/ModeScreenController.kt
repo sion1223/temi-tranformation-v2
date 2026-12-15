@@ -37,7 +37,10 @@ class ModeScreenController(
     private val canStartDelivery: () -> Boolean,
     private val startDelivery: () -> Unit,
     private val startVoice: () -> Unit,
+    /** Shows the password dialog; the firmware checks the password. */
+    private val openBasket: () -> Unit,
 ) {
+    private var lastBasketNotice: String? = null
     private var adminRequested = false
     private var lastTouchAt = SystemClock.elapsedRealtime()
     private var ui: DeliveryUiState? = null
@@ -70,6 +73,8 @@ class ModeScreenController(
         screen.btnModeRoamToggle.setOnClickListener { toggleRoam() }
         screen.btnModeVoice.setOnClickListener { startVoice() }
         screen.btnModeAdmin.setOnClickListener { openAdmin() }
+        screen.btnModeBasketOpen.setOnClickListener { openBasket() }
+        screen.btnModeBasketLock.setOnClickListener { viewModel.requestBasketManualLock() }
     }
 
     /** Every finger down anywhere in the activity. */
@@ -171,6 +176,7 @@ class ModeScreenController(
             chips.forEach { (chipMode, chip) -> styleChip(chip, chipMode == mode) }
 
             tvRowNext.text = roam.nextTarget ?: "—"
+            tvRowSpeed.text = speedText(roam.speed) + if (roam.obstacleNearby) " · 장애물 감지" else ""
             tvModeClock.text = clock.format(Date())
             tvModeBattery.text = roam.battery?.let {
                 if (it.charging) "배터리 ${it.percent}% · 충전 중" else "배터리 ${it.percent}%"
@@ -187,6 +193,28 @@ class ModeScreenController(
 
             val roamOn = state.featureSettings.autoRoamEnabled
             btnModeRoamToggle.setText(if (roamOn) R.string.mode_action_roam_off else R.string.mode_action_roam_on)
+
+            val basket = state.basket
+            val basketBusy = basket.isRefreshing || basket.isActing
+            btnModeBasketOpen.isVisible = basket.enabled
+            btnModeBasketLock.isVisible = basket.enabled
+            btnModeBasketOpen.isEnabled = !basketBusy
+            btnModeBasketLock.isEnabled = !basketBusy
+            btnModeBasketOpen.alpha = if (basketBusy) 0.4f else 1f
+            btnModeBasketLock.alpha = if (basketBusy) 0.4f else 1f
+        }
+        showBasketNotice(state)
+    }
+
+    /** The admin screen shows basket results as text; here they pop up once as a toast. */
+    private fun showBasketNotice(state: DeliveryUiState) {
+        val basket = state.basket
+        if (!basket.enabled || basket.isActing) return
+        val notice = basket.error ?: basket.actionMessage
+        if (notice == lastBasketNotice) return
+        lastBasketNotice = notice
+        if (notice != null && screen.root.isVisible) {
+            Toast.makeText(activity, notice, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -305,3 +333,12 @@ private val RobotMode.titleRes: Int
         RobotMode.CHARGING -> R.string.mode_title_charging
         RobotMode.STOPPED -> R.string.mode_title_stopped
     }
+
+private fun speedText(speed: kr.hs.gwangyang.temidelivery.domain.DeliverySpeed): String {
+    val name = when (speed) {
+        kr.hs.gwangyang.temidelivery.domain.DeliverySpeed.VERY_SLOW -> "아주 느리게"
+        kr.hs.gwangyang.temidelivery.domain.DeliverySpeed.SLOW -> "느리게"
+        kr.hs.gwangyang.temidelivery.domain.DeliverySpeed.MEDIUM -> "보통"
+    }
+    return "$name · ${speed.maxMetersPerSecond} m/s"
+}

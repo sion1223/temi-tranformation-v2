@@ -13,6 +13,83 @@ class VoiceCommandInterpreterTest {
     private val interpreter = VoiceCommandInterpreter()
 
     @Test
+    fun `negated movement requests stop the robot instead of moving it`() {
+        val phrases = listOf(
+            "따라오지 마",
+            "따라오지 마세요",
+            "테미야, 따라오지 마!",
+            "나 따라오지 말아 줘",
+            "그만 따라와",
+            "따라오기 그만",
+            "오지 마",
+            "움직이지 마",
+            "도서관으로 가지 마",
+            "가만히 있어",
+            "Don't follow me",
+            // Transcripts temi logged on 2026-12-15 that used to be rejected.
+            "그만 따라와.",
+            "그만 따라와 줄래?",
+            "따라오지 마.",
+            "그만 움직여",
+        )
+
+        phrases.forEach { phrase ->
+            assertEquals(
+                phrase,
+                VoiceCommandInterpretation.Matched(VoiceRobotCommand.StopMovement),
+                interpreter.interpret(phrase, listOf("도서관")),
+            )
+        }
+    }
+
+    @Test
+    fun `negations of other verbs are not movement commands`() {
+        listOf("걱정하지 마", "잊지 마", "울지 마").forEach { phrase ->
+            assertEquals(phrase, VoiceCommandInterpretation.NotACommand, interpreter.interpret(phrase, emptyList()))
+        }
+    }
+
+    @Test
+    fun `take me there requests go to the saved location`() {
+        val phrases = listOf(
+            "도서관으로 데려다줘",
+            "도서관으로 데려와 줘",
+            "나를 도서관으로 데려다 주세요",
+            "날 도서관까지 데려가 줘",
+            "도서관 데려다줘",
+            "도서관으로 안내해 줘",
+            "테미야 도서관으로 데려다줘",
+            "Take me to the 도서관",
+        )
+
+        phrases.forEach { phrase ->
+            assertEquals(
+                phrase,
+                VoiceCommandInterpretation.Matched(VoiceRobotCommand.GoToSavedLocation("도서관")),
+                interpreter.interpret(phrase, listOf("도서관")),
+            )
+        }
+        assertEquals(
+            VoiceCommandInterpretation.Matched(VoiceRobotCommand.GoToHomeBase),
+            interpreter.interpret("홈베이스로 데려다줘", emptyList()),
+        )
+        assertEquals(VoiceCommandInterpretation.NotACommand, interpreter.interpret("나를 데려다줘", emptyList()))
+        assertEquals(VoiceCommandInterpretation.NotACommand, interpreter.interpret("선생님 데려와", emptyList()))
+    }
+
+    @Test
+    fun `commands said after the call word are still matched`() {
+        assertEquals(
+            VoiceCommandInterpretation.Matched(VoiceRobotCommand.FollowMe),
+            interpreter.interpret("테미야, 따라와 줘", emptyList()),
+        )
+        assertEquals(
+            VoiceCommandInterpretation.Matched(VoiceRobotCommand.StopMovement),
+            interpreter.interpret("테미야 멈춰", emptyList()),
+        )
+    }
+
+    @Test
     fun `Korean home base commands are matched explicitly`() {
         val phrases = listOf(
             "홈베이스로 가",

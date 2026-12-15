@@ -20,7 +20,7 @@ class FakeBasketGatewayTest {
     @Test
     fun `unlock requires prepared mission and safe status`() = runBlocking {
         val gateway = FakeBasketGateway()
-        val request = BasketUnlockRequest("mission-1", "group-1", expectedQuantity = 1)
+        val request = BasketUnlockRequest("mission-1", "group-1", expectedQuantity = 1, password = "open-sesame")
 
         assertFalse(gateway.unlock(request).isSuccess)
         assertTrue(gateway.prepareMission(request.toMission()).isSuccess)
@@ -31,7 +31,7 @@ class FakeBasketGatewayTest {
     @Test
     fun `open door blocks lock and safe state remains failed closed`() = runBlocking {
         val gateway = FakeBasketGateway()
-        val request = BasketUnlockRequest("mission-1", "group-1", expectedQuantity = 1)
+        val request = BasketUnlockRequest("mission-1", "group-1", expectedQuantity = 1, password = "open-sesame")
         gateway.prepareMission(request.toMission()).getOrThrow()
         gateway.unlock(request).getOrThrow()
         gateway.setDoor(BasketDoorState.OPEN)

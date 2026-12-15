@@ -1,0 +1,2694 @@
+{
+  "pass": true,
+  "stl_types": 14,
+  "printed_piece_count": 174,
+  "animation_frames_checked": 240,
+  "solid_collision_frames_checked": [
+    1,
+    44,
+    72,
+    90,
+    108,
+    150,
+    168,
+    216,
+    240
+  ],
+  "solid_intersection_threshold_mm3": 0.01,
+  "source_sha256_unchanged": true,
+  "max_hinge_pitch_error_mm": 8.499867476530198e-13,
+  "minimum_drive_rollers_engaged": 2,
+  "minimum_shutter_z_mm": -6.400021645081857,
+  "shutter_to_duct_bottom_gap_mm": 1.099978354918143,
+  "outside_mm": [
+    255,
+    324,
+    121.0
+  ],
+  "assembly_datum_bottom_z_mm": -9.0,
+  "shutter_count": 1,
+  "storage_path": "roof -> left upper wheel -> left lower wheel -> under-floor duct",
+  "tray_down_z_mm": 62.0,
+  "tray_up_z_mm": 112.0,
+  "lift_travel_mm": 50.0,
+  "closed_cargo_height_mm": 41.099999999999994,
+  "cargo_and_equipment_floors": 2,
+  "separate_return_duct_cover": true,
+  "weighing_retained": false,
+  "pressure_sensing": false,
+  "actuator_count": 4,
+  "feed_axis_world": "Y / 324mm long side",
+  "lock_mount_only": true,
+  "electronics_reserved_bounds_mm": [
+    [
+      69,
+      90,
+      6
+    ],
+    [
+      185,
+      240,
+      26
+    ]
+  ],
+  "payload_design_kg": 1.2,
+  "errors": [],
+  "unexpected_solid_intersections": {},
+  "samples": [
+    {
+      "frame": 1,
+      "side": "left",
+      "feed_mm": 0.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          8.49999972461828,
+          9.01773675176615,
+          87.53038010601381
+        ],
+        [
+          243.50000087342184,
+          310.10003222920244,
+          108.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 44,
+      "side": "left",
+      "feed_mm": 145.5,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          8.499999451422068,
+          9.008879757965873,
+          -6.400021645081857
+        ],
+        [
+          243.50000085708953,
+          164.60001697041338,
+          108.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 72,
+      "side": "left",
+      "feed_mm": 291.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 2,
+      "bounds_mm": [
+        [
+          8.499999451422068,
+          9.008879757965873,
+          -6.400021645081857
+        ],
+        [
+          243.50000082822513,
+          218.0050218434392,
+          106.75258024444992
+        ]
+      ]
+    },
+    {
+      "frame": 108,
+      "side": "left",
+      "feed_mm": 291.0,
+      "lift_mm": 50.0,
+      "engaged_rollers": 2,
+      "bounds_mm": [
+        [
+          8.499999451422068,
+          9.008879757965873,
+          -6.400021645081857
+        ],
+        [
+          243.50000082822513,
+          218.0050218434392,
+          106.75258024444992
+        ]
+      ]
+    },
+    {
+      "frame": 168,
+      "side": "left",
+      "feed_mm": 291.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 2,
+      "bounds_mm": [
+        [
+          8.499999451422068,
+          9.008879757965873,
+          -6.400021645081857
+        ],
+        [
+          243.50000082822513,
+          218.0050218434392,
+          106.75258024444992
+        ]
+      ]
+    },
+    {
+      "frame": 216,
+      "side": "left",
+      "feed_mm": 145.5,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          8.499999451422068,
+          9.008879757965873,
+          -6.400021645081857
+        ],
+        [
+          243.50000085708953,
+          164.60001697041338,
+          108.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 240,
+      "side": "left",
+      "feed_mm": 0.0,
+      "lift_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          8.49999972461828,
+          9.01773675176615,
+          87.53038010601381
+        ],
+        [
+          243.50000087342184,
+          310.10003222920244,
+          108.40000009536743
+        ]
+      ]
+    }
+  ],
+  "inventory": {
+    "S_CASE": {
+      "kind": "print",
+      "print_id": "P01",
+      "closed": true,
+      "components": 1
+    },
+    "S_SERVICE_PANEL": {
+      "kind": "print",
+      "print_id": "P02",
+      "closed": true,
+      "components": 1
+    },
+    "S_BOTTOM_RETURN_COVER": {
+      "kind": "print",
+      "print_id": "P03",
+      "closed": true,
+      "components": 1
+    },
+    "S_FRONT_RETAINER": {
+      "kind": "print",
+      "print_id": "P04",
+      "closed": true,
+      "components": 1
+    },
+    "S_REAR_RETAINER": {
+      "kind": "print",
+      "print_id": "P05",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_00": {
+      "kind": "print",
+      "print_id": "P07",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_01": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_02": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_03": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_04": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_05": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_06": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_07": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_08": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_09": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_10": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_11": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_12": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_13": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_14": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_15": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_16": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_17": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_18": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_19": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_20": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_21": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_22": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_23": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_24": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_25": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_26": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_27": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_28": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_29": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_30": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_31": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_32": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_33": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_34": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_35": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_36": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_37": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_38": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_39": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_40": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_41": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_42": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_43": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_44": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_45": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_46": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_47": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_48": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_49": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_LEFT_SLAT_50": {
+      "kind": "print",
+      "print_id": "P06",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_00": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_00": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_01": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_01": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_02": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_02": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_03": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_03": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_04": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_04": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_05": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_05": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_06": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_06": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_07": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_07": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_08": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_08": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_09": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_09": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_10": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_10": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_11": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_11": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_12": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_12": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_13": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_13": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_14": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_14": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_15": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_15": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_16": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_16": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_17": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_17": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_18": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_18": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_19": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_19": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_20": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_20": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_21": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_21": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_22": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_22": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_23": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_23": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_24": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_24": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_25": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_25": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_26": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_26": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_27": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_27": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_28": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_28": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_29": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_29": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_30": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_30": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_31": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_31": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_32": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_32": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_33": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_33": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_34": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_34": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_35": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_35": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_36": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_36": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_37": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_37": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_38": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_38": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_39": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_39": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_40": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_40": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_41": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_41": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_42": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_42": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_43": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_43": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_44": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_44": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_45": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_45": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_46": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_46": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_47": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_47": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_48": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_48": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_49": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_49": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_50": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_50": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_front_ROLLER_51": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_rear_ROLLER_51": {
+      "kind": "print",
+      "print_id": "P08",
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_DRIVE_WHEEL": {
+      "kind": "print",
+      "print_id": "P09",
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_DRIVE_COVER": {
+      "kind": "print",
+      "print_id": "P10",
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_DRIVE_WHEEL": {
+      "kind": "print",
+      "print_id": "P09",
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_DRIVE_COVER": {
+      "kind": "print",
+      "print_id": "P10",
+      "closed": true,
+      "components": 1
+    },
+    "S_DIRECT_MOTOR_MOUNT_100.0": {
+      "kind": "print",
+      "print_id": "P11",
+      "closed": true,
+      "components": 1
+    },
+    "S_DIRECT_MOTOR_MOUNT_230.0": {
+      "kind": "print",
+      "print_id": "P11",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_75.0": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_75.0": {
+      "kind": "print",
+      "print_id": "P13",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_255.0": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_255.0": {
+      "kind": "print",
+      "print_id": "P13",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_33.0": {
+      "kind": "print",
+      "print_id": "P14",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_33.0": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_UPPER_GUIDE_297.5": {
+      "kind": "print",
+      "print_id": "P14",
+      "closed": true,
+      "components": 1
+    },
+    "S_LOWER_GUIDE_297.5": {
+      "kind": "print",
+      "print_id": "P12",
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_00": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_01": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_02": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_03": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_04": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_05": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_06": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_07": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_08": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_09": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_11": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_12": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_13": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_14": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_15": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_16": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_17": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_18": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_19": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_20": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_21": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_22": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_23": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_24": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_25": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_26": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_27": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_28": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_29": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_30": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_31": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_32": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_33": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_34": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_35": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_36": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_37": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_38": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_39": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_40": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_41": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_42": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_43": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_44": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_45": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_46": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_47": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_48": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_49": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_50": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_left_STEEL_PIN_51": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_OUTPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_INPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_OUTPUT_STEEL_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_SHAFT_BUSHING": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_MOTOR_POLOLU_3046": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_MOTOR_D_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_upper_MOTOR_BRASS_REDUCER": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_OUTPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_INPUT_MITER_ENVELOPE": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_OUTPUT_STEEL_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_SHAFT_BUSHING": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_MOTOR_POLOLU_3046": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_MOTOR_D_SHAFT": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "S_lower_MOTOR_BRASS_REDUCER": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F01_open_lift_frame": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F02_TRAY_STANDOFF_66_52": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_LOWER_M3_66_52": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_UPPER_M3_66_52": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F02_TRAY_STANDOFF_66_219": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_LOWER_M3_66_219": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_UPPER_M3_66_219": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F02_TRAY_STANDOFF_265_52": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_LOWER_M3_265_52": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_UPPER_M3_265_52": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F02_TRAY_STANDOFF_265_219": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_LOWER_M3_265_219": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRAY_UPPER_M3_265_219": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_CARGO_TRAY": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_DIRECT_MOTOR_100.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_SCREW_100.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_NUT_100.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_DIRECT_MOTOR_230.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_SCREW_230.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LEAD_NUT_230.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_75.0": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_255.0": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_255.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_33.0": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "F06_guide_shaft_297.5": {
+      "kind": "fabrication",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LM6LUU_297.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_-7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_-7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_100.0_7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_100.0_90": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_100.0_210": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_100.0_330": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_100.0_-10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_100.0_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_230.0_-7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_230.0_-7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_230.0_7.7_-7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_M2_230.0_7.7_7.7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_230.0_90": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_230.0_210": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_NUT_M3_230.0_330": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_230.0_-10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_MOTOR_FOOT_M3_230.0_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_75.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_75.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_75.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_75.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_75.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_255.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_255.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_255.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_255.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_255.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_255.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_255.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_255.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_33.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_33.0_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_33.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_33.0_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_33.0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_297.5_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_297.5_-6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_UPPER_GUIDE_M2_297.5_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_LOWER_GUIDE_M2_297.5_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_LOWER_297.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_GUIDE_SET_M2_UPPER_297.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_M25_297.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BEARING_CLAMP_NUT_297.5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_1": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_1": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_2": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_2": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_3": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_3": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_4": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_4": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_6": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_7": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_8": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_8": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_9": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_9": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_FRONT_M2_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_TRACK_REAR_M2_10": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BOTTOM_M2_0": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BOTTOM_M2_1": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BOTTOM_M2_2": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BOTTOM_M2_3": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BOTTOM_M2_4": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    },
+    "C_BOTTOM_M2_5": {
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "closed": true,
+      "components": 1
+    }
+  },
+  "excluded_mating_pairs": [
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_100.0_-10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_100.0_10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_230.0_-10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_MOTOR_FOOT_M3_230.0_10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_75.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_75.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_75.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_75.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_255.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_255.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_255.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_255.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_33.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_33.0_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_33.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_33.0_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_297.5_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_297.5_-6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_UPPER_GUIDE_M2_297.5_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_LOWER_GUIDE_M2_297.5_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_1",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_1",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_2",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_2",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_3",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_3",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_4",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_4",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_5",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_5",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_6",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_8",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_8",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_9",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_9",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_FRONT_M2_10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_TRACK_REAR_M2_10",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_BOTTOM_M2_0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_BOTTOM_M2_1",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_BOTTOM_M2_2",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_BOTTOM_M2_3",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_BOTTOM_M2_4",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_CASE",
+      "b": "C_BOTTOM_M2_5",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_LOWER_GUIDE_75.0",
+      "b": "C_GUIDE_SET_M2_LOWER_75.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_75.0",
+      "b": "C_GUIDE_SET_M2_UPPER_75.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_LOWER_GUIDE_255.0",
+      "b": "C_GUIDE_SET_M2_LOWER_255.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_255.0",
+      "b": "C_GUIDE_SET_M2_UPPER_255.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_33.0",
+      "b": "C_GUIDE_SET_M2_UPPER_33.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_LOWER_GUIDE_33.0",
+      "b": "C_GUIDE_SET_M2_LOWER_33.0",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_UPPER_GUIDE_297.5",
+      "b": "C_GUIDE_SET_M2_UPPER_297.5",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_LOWER_GUIDE_297.5",
+      "b": "C_GUIDE_SET_M2_LOWER_297.5",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "S_upper_OUTPUT_MITER_ENVELOPE",
+      "b": "S_upper_INPUT_MITER_ENVELOPE",
+      "reason": "purchased meshing miter gear clearance envelopes, teeth omitted"
+    },
+    {
+      "a": "S_upper_INPUT_MITER_ENVELOPE",
+      "b": "S_upper_MOTOR_D_SHAFT",
+      "reason": "lid motor shaft in input hub and reducing sleeve"
+    },
+    {
+      "a": "S_upper_MOTOR_D_SHAFT",
+      "b": "S_upper_MOTOR_BRASS_REDUCER",
+      "reason": "lid motor shaft in input hub and reducing sleeve"
+    },
+    {
+      "a": "S_lower_OUTPUT_MITER_ENVELOPE",
+      "b": "S_lower_INPUT_MITER_ENVELOPE",
+      "reason": "purchased meshing miter gear clearance envelopes, teeth omitted"
+    },
+    {
+      "a": "S_lower_INPUT_MITER_ENVELOPE",
+      "b": "S_lower_MOTOR_D_SHAFT",
+      "reason": "lid motor shaft in input hub and reducing sleeve"
+    },
+    {
+      "a": "S_lower_MOTOR_D_SHAFT",
+      "b": "S_lower_MOTOR_BRASS_REDUCER",
+      "reason": "lid motor shaft in input hub and reducing sleeve"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_100.0_90",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_100.0_210",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_100.0_330",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_230.0_90",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_230.0_210",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F01_open_lift_frame",
+      "b": "C_NUT_M3_230.0_330",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_66_52",
+      "b": "C_TRAY_LOWER_M3_66_52",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_66_52",
+      "b": "C_TRAY_UPPER_M3_66_52",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_66_219",
+      "b": "C_TRAY_LOWER_M3_66_219",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_66_219",
+      "b": "C_TRAY_UPPER_M3_66_219",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_265_52",
+      "b": "C_TRAY_LOWER_M3_265_52",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_265_52",
+      "b": "C_TRAY_UPPER_M3_265_52",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_265_219",
+      "b": "C_TRAY_LOWER_M3_265_219",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "F02_TRAY_STANDOFF_265_219",
+      "b": "C_TRAY_UPPER_M3_265_219",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_-7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_-7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_100.0",
+      "b": "C_MOTOR_M2_100.0_7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_230.0",
+      "b": "C_MOTOR_M2_230.0_-7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_230.0",
+      "b": "C_MOTOR_M2_230.0_-7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_230.0",
+      "b": "C_MOTOR_M2_230.0_7.7_-7.7",
+      "reason": "specified screw thread within pilot hole"
+    },
+    {
+      "a": "C_DIRECT_MOTOR_230.0",
+      "b": "C_MOTOR_M2_230.0_7.7_7.7",
+      "reason": "specified screw thread within pilot hole"
+    }
+  ],
+  "physical_tested": false,
+  "scope": "All rigid solids at 240 integer frames (9 in quick mode), including new drive fastener heads. Thread/pilot mating and inherited purchased lid miter-gear/shaft mating envelopes excluded as individually listed. Does not validate continuous subframe motion, load deflection, strength, printed tolerances, friction, gear tooth contact, wires, end sensors or powered controller."
+}

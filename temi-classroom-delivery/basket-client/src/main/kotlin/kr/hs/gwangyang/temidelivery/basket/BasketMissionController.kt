@@ -58,7 +58,7 @@ class BasketMissionController(
     }
 
     /** Refreshes STATUS at the destination and unlocks only the prepared stop. */
-    suspend fun unlock(stop: BasketMissionStop): Result<Unit> = captureLocked {
+    suspend fun unlock(stop: BasketMissionStop, password: String): Result<Unit> = captureLocked {
         val active = requireCurrent(stop)
         if (active.unlocked) return@captureLocked
 
@@ -74,7 +74,7 @@ class BasketMissionController(
         }
 
         gateway.refresh().getOrThrow()
-        val result = gateway.unlock(stop.toUnlockRequest(active.missionId))
+        val result = gateway.unlock(stop.toUnlockRequest(active.missionId, password))
         result.exceptionOrNull()?.let { cause ->
             if (cause.commandOutcomeMayBeUnknown()) {
                 session = active.copy(unlockOutcomeUnknown = true)
@@ -168,10 +168,11 @@ class BasketMissionController(
         weightToleranceGrams = weightToleranceGrams,
     )
 
-    private fun BasketMissionStop.toUnlockRequest(missionId: String) = BasketUnlockRequest(
+    private fun BasketMissionStop.toUnlockRequest(missionId: String, password: String) = BasketUnlockRequest(
         missionId = missionId,
         stopId = stopId,
         expectedQuantity = expectedQuantity,
+        password = password,
         expectedWeightGrams = expectedWeightGrams,
         weightToleranceGrams = weightToleranceGrams,
     )

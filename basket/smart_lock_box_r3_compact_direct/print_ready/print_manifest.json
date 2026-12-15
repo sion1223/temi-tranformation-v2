@@ -1,0 +1,2932 @@
+{
+  "revision": "R3-COMPACT-DIRECT-H128",
+  "source_sha256": "64c4689a288e5784c27f0e71198b5a67b05f5a5f06daa22c4e801a173175f1a4",
+  "previous_height_mm": 140,
+  "outside_mm": [
+    255,
+    324,
+    128.0
+  ],
+  "height_reduction_from_previous_mm": 12.0,
+  "payload_design_kg": 1.2,
+  "unit": "mm",
+  "parts": [
+    {
+      "id": "P01",
+      "file": "P01_compact_case.stl",
+      "name_ko": "1층 바닥 일체형 저상 케이스",
+      "quantity": 1,
+      "dimensions_mm": [
+        255.0,
+        324.0,
+        128.0
+      ],
+      "volume_mm3": 1006185.951,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "668c6eacf62f464d6e426505c8c2615daf7e6f8acca0431597adc6e18104e05c",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          255.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          324.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "file": "P02_service_panel.stl",
+      "name_ko": "1층 정비 패널",
+      "quantity": 1,
+      "dimensions_mm": [
+        215.0,
+        49.0,
+        4.0
+      ],
+      "volume_mm3": 41989.069,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "af0030a41e1c007cca0e7049c2dd17cba4c5715532644e5857573f398985283b",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          240.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          5.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          55.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "file": "P04_front_track_retainer.stl",
+      "name_ko": "앞 덮개 가이드·모터 고정판",
+      "quantity": 1,
+      "dimensions_mm": [
+        248.7,
+        123.85,
+        13.5
+      ],
+      "volume_mm3": 28122.446,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "5dc04fb42d5cde743a4fa14dd16dbad023205e13cdfdcfd1126f79f9d9636ecc",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          252.85000610351562
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          6.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          4.150000095367432
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "file": "P05_rear_track_retainer.stl",
+      "name_ko": "뒤 덮개 가이드",
+      "quantity": 1,
+      "dimensions_mm": [
+        248.7,
+        123.85,
+        2.0
+      ],
+      "volume_mm3": 17758.795,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "ec6ba749616f88de67cb6cfb8b1cd54538cb137b2f2682e711bc0de1a6fed0d9",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          252.85000610351562
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          317.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          4.150000095367432
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P06",
+      "file": "P06_hinged_slat.stl",
+      "name_ko": "분절 덮개 슬랫",
+      "quantity": 36,
+      "dimensions_mm": [
+        9.8,
+        304.0,
+        5.3
+      ],
+      "volume_mm3": 5637.941,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "2a441112e091d4b1d68f7f130bdac6f1b362c3828fa5d416911248404e3531d4",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          7.900000095367432
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          11.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          3.4000000953674316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P07",
+      "file": "P07_leading_slat.stl",
+      "name_ko": "중앙 맞댐 선단 슬랫",
+      "quantity": 2,
+      "dimensions_mm": [
+        10.0,
+        304.0,
+        5.3
+      ],
+      "volume_mm3": 6780.988,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "2355d804b5d5faf4f2a746e5c3f9ef1be32510bdcebaec2a35ff06eb5df933c3",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          7.900000095367432
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          11.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          3.4000000953674316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P08",
+      "file": "P08_guide_roller.stl",
+      "name_ko": "힌지 끝 가이드 롤러",
+      "quantity": 80,
+      "dimensions_mm": [
+        3.4,
+        3.4,
+        2.5
+      ],
+      "volume_mm3": 18.228,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "f0b23e767082bc3fae1a82efbdabe74d68fa283bf0db7cc6e46a09376b7f47c0",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          1.7000000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          2.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.7000000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "file": "P09_drive_sprocket.stl",
+      "name_ko": "12톱니 모터 구동 휠",
+      "quantity": 2,
+      "dimensions_mm": [
+        24.8146,
+        24.8146,
+        3.5
+      ],
+      "volume_mm3": 1133.453,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "6875d8f653860071201d8dec2f40431cdd44e12862656ff6a1fe07e2acbb7dd4",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          12.407279968261719
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          5.75
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          12.407279968261719
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P10",
+      "file": "P10_drive_wheel_cover.stl",
+      "name_ko": "구동 휠 보호·이탈 방지 덮개",
+      "quantity": 2,
+      "dimensions_mm": [
+        34.0,
+        34.0,
+        1.5
+      ],
+      "volume_mm3": 1311.462,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "89951691b08b1bb3568b8b34b5d82d0bab9b2d4b5bbe4cd4d0fe369edc04cbf5",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          17.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -17.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P11",
+      "file": "P11_direct_motor_mount.stl",
+      "name_ko": "수직 직동 모터 고정대",
+      "quantity": 2,
+      "dimensions_mm": [
+        37.5,
+        33.2,
+        30.0
+      ],
+      "volume_mm3": 4824.432,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "876d2df7d93a01797fe6fd1a5a0970284968e230822d3ff856dad92bf96bf999",
+      "print_to_local_mm": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          -15.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          43.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          37.20000076293945
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P12",
+      "file": "P12_lower_guide_socket.stl",
+      "name_ko": "수직 가이드 하부 소켓",
+      "quantity": 4,
+      "dimensions_mm": [
+        17.0,
+        10.5,
+        8.0
+      ],
+      "volume_mm3": 1170.328,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "f3d85b9efc0bbb195a3d1cd4edb4ecdcf5dcefc34d93c534a871a32fc4e18c1c",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          8.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P13",
+      "file": "P13_upper_guide_clamp.stl",
+      "name_ko": "수직 가이드 상부 고정대",
+      "quantity": 2,
+      "dimensions_mm": [
+        17.0,
+        10.5,
+        6.0
+      ],
+      "volume_mm3": 790.745,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "580a54c272ee50e903b60f0bd58667aa23858c2303ea0df67839665ccc1c8ce9",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          8.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          9.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          118.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P14",
+      "file": "P14_rear_upper_guide_bridge.stl",
+      "name_ko": "뒤 수직 가이드 상부 고정대",
+      "quantity": 2,
+      "dimensions_mm": [
+        17.0,
+        19.5,
+        6.0
+      ],
+      "volume_mm3": 1618.412,
+      "watertight": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0,
+      "sha256": "a369ead677b8aee92dae66abd32c86b7b83e8466064b1d1e8ee50ab71a9ba4e0",
+      "print_to_local_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          8.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          298.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          118.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "shutter_count": 2,
+  "slats_per_shutter": 19,
+  "slat_pitch_mm": 6.0,
+  "sprocket_teeth": 12,
+  "nominal_guide_feed_mm": 110.0,
+  "floor_count": 2,
+  "new_lift_motor_count": 2,
+  "lid_motor_count": 2,
+  "lift": {
+    "type": "two vertical integrated lead screw stepper motors",
+    "payload_design_kg": 1.2,
+    "outside_mm": [
+      255,
+      324,
+      128.0
+    ],
+    "tray_down_top_mm": 66.0,
+    "tray_up_top_mm": 128.0,
+    "lift_travel_mm": 62.0,
+    "cargo_rectangle_mm": [
+      213.5,
+      297
+    ],
+    "closed_cargo_height_mm": 53.099999999999994,
+    "lead_cut_length_mm": 83.3,
+    "lead_pitch_mm": 1.0,
+    "motor_body_mm": [
+      20,
+      20,
+      28.2
+    ],
+    "guide_rods_mm": [
+      6,
+      110
+    ],
+    "bearing_mm": [
+      6,
+      12,
+      35
+    ],
+    "electronics_reserved_bounds_mm": [
+      [
+        85,
+        85,
+        6
+      ],
+      [
+        180,
+        270,
+        26
+      ]
+    ],
+    "guide_count": 4,
+    "motor_axes_xy_mm": [
+      [
+        100,
+        16
+      ],
+      [
+        161,
+        306
+      ]
+    ],
+    "cargo_clear_rectangle_mm": [
+      213.5,
+      277.5
+    ],
+    "rear_corner_reliefs_mm": [
+      [
+        18,
+        19.5
+      ],
+      [
+        17.5,
+        19.5
+      ]
+    ],
+    "fabrication": [
+      {
+        "object": "F01_open_lift_frame",
+        "file": "F01_open_lift_frame.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          210.5,
+          303.4000120162964,
+          36.0
+        ],
+        "volume_mm3": 72466.94597081096,
+        "estimated_mass_g": 195.66075412118963,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          25.5,
+          9.300000190734863,
+          13.0
+        ],
+        "sha256": "7fc837e94a7f2cfff7a5db59fb348ad291c5339b4e20501f1d174b481b27c91e"
+      },
+      {
+        "object": "F02_cell_fixed_spacer_3mm",
+        "file": "F02_cell_fixed_spacer_3mm.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          36.0,
+          25.0,
+          3.0
+        ],
+        "volume_mm3": 2507.2904534348636,
+        "estimated_mass_g": 6.769684224274132,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          112.75,
+          42.0,
+          35.0
+        ],
+        "sha256": "ecf74b5ebbd44ae2106f2cfe2ad33487fd35ed6fe91ed57b624d90496e38bbf8"
+      },
+      {
+        "object": "F03_cell_loaded_spacer_3mm",
+        "file": "F03_cell_loaded_spacer_3mm.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          30.0,
+          25.0,
+          3.0
+        ],
+        "volume_mm3": 2057.2903429346625,
+        "estimated_mass_g": 5.554683925923589,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          115.75,
+          147.0,
+          60.0
+        ],
+        "sha256": "52aad58a7be6706de1dc77d133dfbf8af5b214dc2151ad7bcb18a1286bc5b5d5"
+      },
+      {
+        "object": "C_CARGO_TRAY",
+        "file": "C_CARGO_TRAY.stl",
+        "quantity": 1,
+        "material": "aluminium",
+        "dimensions_mm": [
+          213.5,
+          297.0,
+          3.0
+        ],
+        "volume_mm3": 187731.09122925313,
+        "estimated_mass_g": 506.8739463189835,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          24.0,
+          20.0,
+          63.0
+        ],
+        "sha256": "6dda8379b276aa45500aeec5d7f4feca739f08583d07fb8ed6ca73f91c51f5c0"
+      },
+      {
+        "object": "F04_overload_stop_66_52",
+        "file": "F04_overload_stop_66_52.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          4.0,
+          4.0,
+          27.200000762939453
+        ],
+        "volume_mm3": 341.25640444824484,
+        "estimated_mass_g": 2.6788627749187217,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          64.0,
+          50.0,
+          35.0
+        ],
+        "sha256": "0f1c6488306bb0edc832cd76a421a1d276cbe3da95f318c57d3aa5a0821862c8"
+      },
+      {
+        "object": "F04_overload_stop_66_288",
+        "file": "F04_overload_stop_66_288.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          4.0,
+          4.0,
+          27.200000762939453
+        ],
+        "volume_mm3": 341.25628358147634,
+        "estimated_mass_g": 2.678861826114589,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          64.0,
+          286.0,
+          35.0
+        ],
+        "sha256": "1a6df395786b8652946954851d6106320d30cacc590793c89700590103e5e849"
+      },
+      {
+        "object": "F04_overload_stop_196_52",
+        "file": "F04_overload_stop_196_52.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          4.0,
+          4.0,
+          27.200000762939453
+        ],
+        "volume_mm3": 341.2563343435904,
+        "estimated_mass_g": 2.6788622245971845,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          194.0,
+          50.0,
+          35.0
+        ],
+        "sha256": "7f7f327f8a9946fb418a03d87b9c834e5181f020b60eae4a50b04585ba784729"
+      },
+      {
+        "object": "F04_overload_stop_196_288",
+        "file": "F04_overload_stop_196_288.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          4.0,
+          4.0,
+          27.200000762939453
+        ],
+        "volume_mm3": 341.256213475237,
+        "estimated_mass_g": 2.6788612757806103,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          194.0,
+          286.0,
+          35.0
+        ],
+        "sha256": "7f91595455e449887a33c6fb05b417c88b56ff1da67248385e73725905748769"
+      },
+      {
+        "object": "F05_moving_guard_left",
+        "file": "F05_moving_guard_left.stl",
+        "quantity": 1,
+        "material": "PC_sheet",
+        "dimensions_mm": [
+          0.7999992370605469,
+          268.5,
+          11.0
+        ],
+        "volume_mm3": 2362.797746658325,
+        "estimated_mass_g": 2.83535729598999,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          25.0,
+          29.0,
+          52.0
+        ],
+        "sha256": "b149e3197b1dec633e33a4fbbce25faba14d541129d10f3260270579bb62d2ca"
+      },
+      {
+        "object": "F05_moving_guard_right",
+        "file": "F05_moving_guard_right.stl",
+        "quantity": 1,
+        "material": "PC_sheet",
+        "dimensions_mm": [
+          0.8000030517578125,
+          268.5,
+          11.0
+        ],
+        "volume_mm3": 2362.809013366699,
+        "estimated_mass_g": 2.835370816040039,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          235.6999969482422,
+          29.0,
+          52.0
+        ],
+        "sha256": "85711cddd9732875d87dd2f5081444b3d204848976a3e5f9fef775b122fcdf02"
+      },
+      {
+        "object": "F05_moving_guard_front",
+        "file": "F05_moving_guard_front.stl",
+        "quantity": 1,
+        "material": "PC_sheet",
+        "dimensions_mm": [
+          209.89999771118164,
+          0.7999992370605469,
+          5.0
+        ],
+        "volume_mm3": 839.5991901397792,
+        "estimated_mass_g": 1.007519028167735,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          25.799999237060547,
+          27.0,
+          58.0
+        ],
+        "sha256": "823fbf153e3d0a0d0fad63588a48db81a3a581b1dd3dac82a2d0c2925c5435be"
+      },
+      {
+        "object": "F05_moving_guard_rear",
+        "file": "F05_moving_guard_rear.stl",
+        "quantity": 1,
+        "material": "PC_sheet",
+        "dimensions_mm": [
+          178.0,
+          0.79998779296875,
+          11.0
+        ],
+        "volume_mm3": 1566.3760986328125,
+        "estimated_mass_g": 1.8796513183593748,
+        "moving": true,
+        "reference_origin_in_assembly_mm": [
+          42.0,
+          315.20001220703125,
+          52.0
+        ],
+        "sha256": "4efeda4632187189a628afa3c42a2588a12efee03cab8eb5a09ceb1002ca86d1"
+      },
+      {
+        "object": "F06_guide_shaft_75.0",
+        "file": "F06_guide_shaft_75.0.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          110.0
+        ],
+        "volume_mm3": 3105.183383146223,
+        "estimated_mass_g": 24.37568955769785,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          72.0,
+          13.0,
+          7.0
+        ],
+        "sha256": "020379c7b6ee97f2f6b6d4c873b4df53e08ae29fd3341e01623d5a31080551c4"
+      },
+      {
+        "object": "F06_guide_shaft_186.0",
+        "file": "F06_guide_shaft_186.0.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          110.0
+        ],
+        "volume_mm3": 3105.18320326154,
+        "estimated_mass_g": 24.375688145603085,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          183.0,
+          13.0,
+          7.0
+        ],
+        "sha256": "c43c5003728bb522803c35cfc926e2d568bf23160750324f9993355229b3963d"
+      },
+      {
+        "object": "F06_guide_shaft_33.0",
+        "file": "F06_guide_shaft_33.0.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          110.0
+        ],
+        "volume_mm3": 3105.179420511704,
+        "estimated_mass_g": 24.375658451016875,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          30.0,
+          303.0,
+          7.0
+        ],
+        "sha256": "62cb7abb19d461ac295523ed8e14e71bd46f48e580d12384d9e8e89d08ceee17"
+      },
+      {
+        "object": "F06_guide_shaft_228.5",
+        "file": "F06_guide_shaft_228.5.stl",
+        "quantity": 1,
+        "material": "steel",
+        "dimensions_mm": [
+          6.0,
+          6.0,
+          110.0
+        ],
+        "volume_mm3": 3105.1800539065152,
+        "estimated_mass_g": 24.37566342316614,
+        "moving": false,
+        "reference_origin_in_assembly_mm": [
+          225.5,
+          303.0,
+          7.0
+        ],
+        "sha256": "b001010da3f71a55e39cb62bd65fa0b20a3db0e87cf9bb11fd2cfff59e856fcb"
+      }
+    ],
+    "purchased": [
+      {
+        "object": "C_LOAD_CELL_L6D_3kg",
+        "part": "Zemic L6D-C3-3kg-0.40B; original envelope retained"
+      },
+      {
+        "object": "C_CELL_FIXED_M6_123.25",
+        "part": "M6 fixed-end fastener envelope, final length matched to cell thread"
+      },
+      {
+        "object": "C_CELL_LOADED_M6_123.25",
+        "part": "M6 flush loaded-end fastener, short spacer revision"
+      },
+      {
+        "object": "C_CELL_FIXED_M6_138.25",
+        "part": "M6 fixed-end fastener envelope, final length matched to cell thread"
+      },
+      {
+        "object": "C_CELL_LOADED_M6_138.25",
+        "part": "M6 flush loaded-end fastener, short spacer revision"
+      },
+      {
+        "object": "C_DIRECT_MOTOR_100.0",
+        "part": "StepperOnline 8E11S0504SC5-100RS; 20x20x28.2 mm, 0.5 A/phase"
+      },
+      {
+        "object": "C_LEAD_SCREW_100.0",
+        "part": "Integrated Tr3.5x1 lead screw; factory length 83.3 mm from motor face, not stock100 mm"
+      },
+      {
+        "object": "C_LEAD_NUT_100.0",
+        "part": "Supplied POM nut, length9.5 / flange3.2 / 3x diameter3.2 at PCD12.7"
+      },
+      {
+        "object": "C_DIRECT_MOTOR_161.0",
+        "part": "StepperOnline 8E11S0504SC5-100RS; 20x20x28.2 mm, 0.5 A/phase"
+      },
+      {
+        "object": "C_LEAD_SCREW_161.0",
+        "part": "Integrated Tr3.5x1 lead screw; factory length 83.3 mm from motor face, not stock100 mm"
+      },
+      {
+        "object": "C_LEAD_NUT_161.0",
+        "part": "Supplied POM nut, length9.5 / flange3.2 / 3x diameter3.2 at PCD12.7"
+      },
+      {
+        "object": "C_LM6LUU_75.0",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_LM6LUU_186.0",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_LM6LUU_33.0",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_LM6LUU_228.5",
+        "part": "LM6LUU long linear bearing, 6x12x35 mm"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_-7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_-7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_100.0_7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_NUT_M3_100.0_90",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_100.0_210",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_100.0_330",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_100.0_-10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_100.0_10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_MOTOR_M2_161.0_-7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_161.0_-7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_161.0_7.7_-7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_MOTOR_M2_161.0_7.7_7.7",
+        "part": "M2x5 socket screw, head diameter3.8 x1.5"
+      },
+      {
+        "object": "C_NUT_M3_161.0_90",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_161.0_210",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_NUT_M3_161.0_330",
+        "part": "M3x6; tap M3 through 3mm aluminium nut seat"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_161.0_-10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_MOTOR_FOOT_M3_161.0_10",
+        "part": "M3x6 base mounting screw"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_75.0_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_75.0_-6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_75.0_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_75.0_6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_75.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_75.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_75.0",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_75.0",
+        "part": "M2.5 hex nut"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_186.0_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_186.0_-6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_186.0_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_186.0_6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_186.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_186.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_186.0",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_186.0",
+        "part": "M2.5 hex nut"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_33.0_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_33.0_-6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_33.0_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_33.0_6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_33.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_33.0",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_33.0",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_33.0",
+        "part": "M2.5 hex nut"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_228.5_-6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_228.5_-6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_UPPER_GUIDE_M2_228.5_6",
+        "part": "M2x16 front / M2x24 rear; head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_LOWER_GUIDE_M2_228.5_6",
+        "part": "M2x9 trimmed length, low head diameter3.8 x1.4; counterbored"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_LOWER_228.5",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_GUIDE_SET_M2_UPPER_228.5",
+        "part": "M2x3 flat point; rear upper M2x8"
+      },
+      {
+        "object": "C_BEARING_CLAMP_M25_228.5",
+        "part": "M2.5x18 split bearing clamp bolt"
+      },
+      {
+        "object": "C_BEARING_CLAMP_NUT_228.5",
+        "part": "M2.5 hex nut"
+      }
+    ],
+    "moving_objects": [
+      "F01_open_lift_frame",
+      "F02_cell_fixed_spacer_3mm",
+      "F03_cell_loaded_spacer_3mm",
+      "C_LOAD_CELL_L6D_3kg",
+      "C_CARGO_TRAY",
+      "C_CELL_FIXED_M6_123.25",
+      "C_CELL_LOADED_M6_123.25",
+      "C_CELL_FIXED_M6_138.25",
+      "C_CELL_LOADED_M6_138.25",
+      "F04_overload_stop_66_52",
+      "F04_overload_stop_66_288",
+      "F04_overload_stop_196_52",
+      "F04_overload_stop_196_288",
+      "F05_moving_guard_left",
+      "F05_moving_guard_right",
+      "F05_moving_guard_front",
+      "F05_moving_guard_rear",
+      "C_LEAD_NUT_100.0",
+      "C_LEAD_NUT_161.0",
+      "C_LM6LUU_75.0",
+      "C_LM6LUU_186.0",
+      "C_LM6LUU_33.0",
+      "C_LM6LUU_228.5",
+      "C_NUT_M3_100.0_90",
+      "C_NUT_M3_100.0_210",
+      "C_NUT_M3_100.0_330",
+      "C_NUT_M3_161.0_90",
+      "C_NUT_M3_161.0_210",
+      "C_NUT_M3_161.0_330",
+      "C_BEARING_CLAMP_M25_75.0",
+      "C_BEARING_CLAMP_NUT_75.0",
+      "C_BEARING_CLAMP_M25_186.0",
+      "C_BEARING_CLAMP_NUT_186.0",
+      "C_BEARING_CLAMP_M25_33.0",
+      "C_BEARING_CLAMP_NUT_33.0",
+      "C_BEARING_CLAMP_M25_228.5",
+      "C_BEARING_CLAMP_NUT_228.5"
+    ],
+    "removed": [
+      "S_GUARD_DECK",
+      "triangular ramps",
+      "horizontal slider",
+      "PQ12 horizontal actuator",
+      "large raised pedestal"
+    ],
+    "physical_tested": false
+  },
+  "motion_samples": [
+    {
+      "frame": 1,
+      "side": "left",
+      "feed_mm": 0.0,
+      "hinge_centres_xz": [
+        [
+          128.35,
+          121.0
+        ],
+        [
+          122.35000000000002,
+          121.0
+        ],
+        [
+          116.35000000000007,
+          121.0
+        ],
+        [
+          110.35000000000011,
+          121.0
+        ],
+        [
+          104.35000000000014,
+          121.0
+        ],
+        [
+          98.35000000000016,
+          121.0
+        ],
+        [
+          92.35000000000021,
+          121.0
+        ],
+        [
+          86.35000000000024,
+          121.0
+        ],
+        [
+          80.35000000000026,
+          121.0
+        ],
+        [
+          74.35000000000029,
+          121.0
+        ],
+        [
+          68.35000000000032,
+          121.0
+        ],
+        [
+          62.35000000000035,
+          121.0
+        ],
+        [
+          56.35000000000038,
+          121.0
+        ],
+        [
+          50.350000000000406,
+          121.0
+        ],
+        [
+          44.350000000000435,
+          121.0
+        ],
+        [
+          38.35000000000046,
+          121.0
+        ],
+        [
+          32.35000000000049,
+          121.0
+        ],
+        [
+          26.35000000000052,
+          121.0
+        ],
+        [
+          20.378137086313814,
+          120.41960932111806
+        ],
+        [
+          15.358015089429648,
+          117.13352120051037
+        ]
+      ],
+      "sprocket_angle_rad": -1.888587431869367
+    },
+    {
+      "frame": 1,
+      "side": "right",
+      "feed_mm": 0.0,
+      "hinge_centres_xz": [
+        [
+          133.15,
+          121.0
+        ],
+        [
+          139.14999999999998,
+          121.0
+        ],
+        [
+          145.14999999999992,
+          121.0
+        ],
+        [
+          151.1499999999999,
+          121.0
+        ],
+        [
+          157.14999999999986,
+          121.0
+        ],
+        [
+          163.14999999999984,
+          121.0
+        ],
+        [
+          169.1499999999998,
+          121.0
+        ],
+        [
+          175.14999999999975,
+          121.0
+        ],
+        [
+          181.14999999999975,
+          121.0
+        ],
+        [
+          187.1499999999997,
+          121.0
+        ],
+        [
+          193.1499999999997,
+          121.0
+        ],
+        [
+          199.14999999999964,
+          121.0
+        ],
+        [
+          205.14999999999964,
+          121.0
+        ],
+        [
+          211.14999999999958,
+          121.0
+        ],
+        [
+          217.14999999999958,
+          121.0
+        ],
+        [
+          223.14999999999952,
+          121.0
+        ],
+        [
+          229.14999999999952,
+          121.0
+        ],
+        [
+          235.14999999999947,
+          121.0
+        ],
+        [
+          241.1218629136862,
+          120.41960932111806
+        ],
+        [
+          246.14198491057036,
+          117.13352120051037
+        ]
+      ],
+      "sprocket_angle_rad": -1.2530052217204262
+    },
+    {
+      "frame": 44,
+      "side": "left",
+      "feed_mm": 55.0,
+      "hinge_centres_xz": [
+        [
+          73.35,
+          121.0
+        ],
+        [
+          67.35000000000002,
+          121.0
+        ],
+        [
+          61.35000000000005,
+          121.0
+        ],
+        [
+          55.35000000000008,
+          121.0
+        ],
+        [
+          49.35000000000011,
+          121.0
+        ],
+        [
+          43.350000000000136,
+          121.0
+        ],
+        [
+          37.350000000000165,
+          121.0
+        ],
+        [
+          31.350000000000193,
+          121.0
+        ],
+        [
+          25.35000000000022,
+          121.0
+        ],
+        [
+          19.42430886698395,
+          120.05862621871394
+        ],
+        [
+          14.712467171845564,
+          116.34398655382657
+        ],
+        [
+          12.489212397688643,
+          110.7710933905596
+        ],
+        [
+          12.40889008453118,
+          104.77163105414907
+        ],
+        [
+          12.40889008453118,
+          98.77163105414913
+        ],
+        [
+          12.40889008453118,
+          92.77163105414918
+        ],
+        [
+          12.40889008453118,
+          86.77163105414924
+        ],
+        [
+          12.40889008453118,
+          80.7716310541493
+        ],
+        [
+          12.40889008453118,
+          74.77163105414935
+        ],
+        [
+          12.40889008453118,
+          68.77163105414941
+        ],
+        [
+          12.40889008453118,
+          62.771631054149466
+        ]
+      ],
+      "sprocket_angle_rad": -6.688990481166816
+    },
+    {
+      "frame": 44,
+      "side": "right",
+      "feed_mm": 55.0,
+      "hinge_centres_xz": [
+        [
+          188.15,
+          121.0
+        ],
+        [
+          194.14999999999998,
+          121.0
+        ],
+        [
+          200.14999999999995,
+          121.0
+        ],
+        [
+          206.14999999999992,
+          121.0
+        ],
+        [
+          212.1499999999999,
+          121.0
+        ],
+        [
+          218.14999999999986,
+          121.0
+        ],
+        [
+          224.14999999999984,
+          121.0
+        ],
+        [
+          230.1499999999998,
+          121.0
+        ],
+        [
+          236.14999999999978,
+          121.0
+        ],
+        [
+          242.07569113301605,
+          120.05862621871394
+        ],
+        [
+          246.78753282815444,
+          116.34398655382657
+        ],
+        [
+          249.01078760231135,
+          110.7710933905596
+        ],
+        [
+          249.09110991546882,
+          104.77163105414907
+        ],
+        [
+          249.09110991546882,
+          98.77163105414913
+        ],
+        [
+          249.09110991546882,
+          92.77163105414918
+        ],
+        [
+          249.09110991546882,
+          86.77163105414924
+        ],
+        [
+          249.09110991546882,
+          80.7716310541493
+        ],
+        [
+          249.09110991546882,
+          74.77163105414935
+        ],
+        [
+          249.09110991546882,
+          68.77163105414941
+        ],
+        [
+          249.09110991546882,
+          62.771631054149466
+        ]
+      ],
+      "sprocket_angle_rad": 3.547397827577023
+    },
+    {
+      "frame": 72,
+      "side": "left",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          18.57109716291303,
+          119.65002493658487
+        ],
+        [
+          14.17786480237846,
+          115.56352161144842
+        ],
+        [
+          12.41646563599584,
+          109.82788973896342
+        ],
+        [
+          12.40889008453118,
+          103.82789452138026
+        ],
+        [
+          12.40889008453118,
+          97.82789452138032
+        ],
+        [
+          12.40889008453118,
+          91.82789452138037
+        ],
+        [
+          12.40889008453118,
+          85.82789452138043
+        ],
+        [
+          12.40889008453118,
+          79.82789452138049
+        ],
+        [
+          12.40889008453118,
+          73.82789452138054
+        ],
+        [
+          12.40889008453118,
+          67.8278945213806
+        ],
+        [
+          12.40889008453118,
+          61.82789452138066
+        ],
+        [
+          12.40889008453118,
+          55.82789452138071
+        ],
+        [
+          12.40889008453118,
+          49.82789452138077
+        ],
+        [
+          12.40889008453118,
+          43.82789452138083
+        ],
+        [
+          12.40889008453118,
+          37.827894521380884
+        ],
+        [
+          12.40889008453118,
+          31.82789452138094
+        ],
+        [
+          12.40889008453118,
+          25.827894521380998
+        ],
+        [
+          12.40889008453118,
+          19.827894521381054
+        ],
+        [
+          12.40889008453118,
+          13.827894521381111
+        ],
+        [
+          12.40889008453118,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": -11.483016822507357
+    },
+    {
+      "frame": 72,
+      "side": "right",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          242.92890283708698,
+          119.65002493658487
+        ],
+        [
+          247.32213519762155,
+          115.56352161144842
+        ],
+        [
+          249.08353436400415,
+          109.82788973896342
+        ],
+        [
+          249.09110991546882,
+          103.82789452138026
+        ],
+        [
+          249.09110991546882,
+          97.82789452138032
+        ],
+        [
+          249.09110991546882,
+          91.82789452138037
+        ],
+        [
+          249.09110991546882,
+          85.82789452138043
+        ],
+        [
+          249.09110991546882,
+          79.82789452138049
+        ],
+        [
+          249.09110991546882,
+          73.82789452138054
+        ],
+        [
+          249.09110991546882,
+          67.8278945213806
+        ],
+        [
+          249.09110991546882,
+          61.82789452138066
+        ],
+        [
+          249.09110991546882,
+          55.82789452138071
+        ],
+        [
+          249.09110991546882,
+          49.82789452138077
+        ],
+        [
+          249.09110991546882,
+          43.82789452138083
+        ],
+        [
+          249.09110991546882,
+          37.827894521380884
+        ],
+        [
+          249.09110991546882,
+          31.82789452138094
+        ],
+        [
+          249.09110991546882,
+          25.827894521380998
+        ],
+        [
+          249.09110991546882,
+          19.827894521381054
+        ],
+        [
+          249.09110991546882,
+          13.827894521381111
+        ],
+        [
+          249.09110991546882,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": 8.341424168917564
+    },
+    {
+      "frame": 108,
+      "side": "left",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          18.57109716291303,
+          119.65002493658487
+        ],
+        [
+          14.17786480237846,
+          115.56352161144842
+        ],
+        [
+          12.41646563599584,
+          109.82788973896342
+        ],
+        [
+          12.40889008453118,
+          103.82789452138026
+        ],
+        [
+          12.40889008453118,
+          97.82789452138032
+        ],
+        [
+          12.40889008453118,
+          91.82789452138037
+        ],
+        [
+          12.40889008453118,
+          85.82789452138043
+        ],
+        [
+          12.40889008453118,
+          79.82789452138049
+        ],
+        [
+          12.40889008453118,
+          73.82789452138054
+        ],
+        [
+          12.40889008453118,
+          67.8278945213806
+        ],
+        [
+          12.40889008453118,
+          61.82789452138066
+        ],
+        [
+          12.40889008453118,
+          55.82789452138071
+        ],
+        [
+          12.40889008453118,
+          49.82789452138077
+        ],
+        [
+          12.40889008453118,
+          43.82789452138083
+        ],
+        [
+          12.40889008453118,
+          37.827894521380884
+        ],
+        [
+          12.40889008453118,
+          31.82789452138094
+        ],
+        [
+          12.40889008453118,
+          25.827894521380998
+        ],
+        [
+          12.40889008453118,
+          19.827894521381054
+        ],
+        [
+          12.40889008453118,
+          13.827894521381111
+        ],
+        [
+          12.40889008453118,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": -11.483016822507357
+    },
+    {
+      "frame": 108,
+      "side": "right",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          242.92890283708698,
+          119.65002493658487
+        ],
+        [
+          247.32213519762155,
+          115.56352161144842
+        ],
+        [
+          249.08353436400415,
+          109.82788973896342
+        ],
+        [
+          249.09110991546882,
+          103.82789452138026
+        ],
+        [
+          249.09110991546882,
+          97.82789452138032
+        ],
+        [
+          249.09110991546882,
+          91.82789452138037
+        ],
+        [
+          249.09110991546882,
+          85.82789452138043
+        ],
+        [
+          249.09110991546882,
+          79.82789452138049
+        ],
+        [
+          249.09110991546882,
+          73.82789452138054
+        ],
+        [
+          249.09110991546882,
+          67.8278945213806
+        ],
+        [
+          249.09110991546882,
+          61.82789452138066
+        ],
+        [
+          249.09110991546882,
+          55.82789452138071
+        ],
+        [
+          249.09110991546882,
+          49.82789452138077
+        ],
+        [
+          249.09110991546882,
+          43.82789452138083
+        ],
+        [
+          249.09110991546882,
+          37.827894521380884
+        ],
+        [
+          249.09110991546882,
+          31.82789452138094
+        ],
+        [
+          249.09110991546882,
+          25.827894521380998
+        ],
+        [
+          249.09110991546882,
+          19.827894521381054
+        ],
+        [
+          249.09110991546882,
+          13.827894521381111
+        ],
+        [
+          249.09110991546882,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": 8.341424168917564
+    },
+    {
+      "frame": 168,
+      "side": "left",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          18.57109716291303,
+          119.65002493658487
+        ],
+        [
+          14.17786480237846,
+          115.56352161144842
+        ],
+        [
+          12.41646563599584,
+          109.82788973896342
+        ],
+        [
+          12.40889008453118,
+          103.82789452138026
+        ],
+        [
+          12.40889008453118,
+          97.82789452138032
+        ],
+        [
+          12.40889008453118,
+          91.82789452138037
+        ],
+        [
+          12.40889008453118,
+          85.82789452138043
+        ],
+        [
+          12.40889008453118,
+          79.82789452138049
+        ],
+        [
+          12.40889008453118,
+          73.82789452138054
+        ],
+        [
+          12.40889008453118,
+          67.8278945213806
+        ],
+        [
+          12.40889008453118,
+          61.82789452138066
+        ],
+        [
+          12.40889008453118,
+          55.82789452138071
+        ],
+        [
+          12.40889008453118,
+          49.82789452138077
+        ],
+        [
+          12.40889008453118,
+          43.82789452138083
+        ],
+        [
+          12.40889008453118,
+          37.827894521380884
+        ],
+        [
+          12.40889008453118,
+          31.82789452138094
+        ],
+        [
+          12.40889008453118,
+          25.827894521380998
+        ],
+        [
+          12.40889008453118,
+          19.827894521381054
+        ],
+        [
+          12.40889008453118,
+          13.827894521381111
+        ],
+        [
+          12.40889008453118,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": -11.483016822507357
+    },
+    {
+      "frame": 168,
+      "side": "right",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          242.92890283708698,
+          119.65002493658487
+        ],
+        [
+          247.32213519762155,
+          115.56352161144842
+        ],
+        [
+          249.08353436400415,
+          109.82788973896342
+        ],
+        [
+          249.09110991546882,
+          103.82789452138026
+        ],
+        [
+          249.09110991546882,
+          97.82789452138032
+        ],
+        [
+          249.09110991546882,
+          91.82789452138037
+        ],
+        [
+          249.09110991546882,
+          85.82789452138043
+        ],
+        [
+          249.09110991546882,
+          79.82789452138049
+        ],
+        [
+          249.09110991546882,
+          73.82789452138054
+        ],
+        [
+          249.09110991546882,
+          67.8278945213806
+        ],
+        [
+          249.09110991546882,
+          61.82789452138066
+        ],
+        [
+          249.09110991546882,
+          55.82789452138071
+        ],
+        [
+          249.09110991546882,
+          49.82789452138077
+        ],
+        [
+          249.09110991546882,
+          43.82789452138083
+        ],
+        [
+          249.09110991546882,
+          37.827894521380884
+        ],
+        [
+          249.09110991546882,
+          31.82789452138094
+        ],
+        [
+          249.09110991546882,
+          25.827894521380998
+        ],
+        [
+          249.09110991546882,
+          19.827894521381054
+        ],
+        [
+          249.09110991546882,
+          13.827894521381111
+        ],
+        [
+          249.09110991546882,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": 8.341424168917564
+    },
+    {
+      "frame": 192,
+      "side": "left",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          18.57109716291303,
+          119.65002493658487
+        ],
+        [
+          14.17786480237846,
+          115.56352161144842
+        ],
+        [
+          12.41646563599584,
+          109.82788973896342
+        ],
+        [
+          12.40889008453118,
+          103.82789452138026
+        ],
+        [
+          12.40889008453118,
+          97.82789452138032
+        ],
+        [
+          12.40889008453118,
+          91.82789452138037
+        ],
+        [
+          12.40889008453118,
+          85.82789452138043
+        ],
+        [
+          12.40889008453118,
+          79.82789452138049
+        ],
+        [
+          12.40889008453118,
+          73.82789452138054
+        ],
+        [
+          12.40889008453118,
+          67.8278945213806
+        ],
+        [
+          12.40889008453118,
+          61.82789452138066
+        ],
+        [
+          12.40889008453118,
+          55.82789452138071
+        ],
+        [
+          12.40889008453118,
+          49.82789452138077
+        ],
+        [
+          12.40889008453118,
+          43.82789452138083
+        ],
+        [
+          12.40889008453118,
+          37.827894521380884
+        ],
+        [
+          12.40889008453118,
+          31.82789452138094
+        ],
+        [
+          12.40889008453118,
+          25.827894521380998
+        ],
+        [
+          12.40889008453118,
+          19.827894521381054
+        ],
+        [
+          12.40889008453118,
+          13.827894521381111
+        ],
+        [
+          12.40889008453118,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": -11.483016822507357
+    },
+    {
+      "frame": 192,
+      "side": "right",
+      "feed_mm": 110.0,
+      "hinge_centres_xz": [
+        [
+          242.92890283708698,
+          119.65002493658487
+        ],
+        [
+          247.32213519762155,
+          115.56352161144842
+        ],
+        [
+          249.08353436400415,
+          109.82788973896342
+        ],
+        [
+          249.09110991546882,
+          103.82789452138026
+        ],
+        [
+          249.09110991546882,
+          97.82789452138032
+        ],
+        [
+          249.09110991546882,
+          91.82789452138037
+        ],
+        [
+          249.09110991546882,
+          85.82789452138043
+        ],
+        [
+          249.09110991546882,
+          79.82789452138049
+        ],
+        [
+          249.09110991546882,
+          73.82789452138054
+        ],
+        [
+          249.09110991546882,
+          67.8278945213806
+        ],
+        [
+          249.09110991546882,
+          61.82789452138066
+        ],
+        [
+          249.09110991546882,
+          55.82789452138071
+        ],
+        [
+          249.09110991546882,
+          49.82789452138077
+        ],
+        [
+          249.09110991546882,
+          43.82789452138083
+        ],
+        [
+          249.09110991546882,
+          37.827894521380884
+        ],
+        [
+          249.09110991546882,
+          31.82789452138094
+        ],
+        [
+          249.09110991546882,
+          25.827894521380998
+        ],
+        [
+          249.09110991546882,
+          19.827894521381054
+        ],
+        [
+          249.09110991546882,
+          13.827894521381111
+        ],
+        [
+          249.09110991546882,
+          7.827894521381168
+        ]
+      ],
+      "sprocket_angle_rad": 8.341424168917564
+    },
+    {
+      "frame": 216,
+      "side": "left",
+      "feed_mm": 55.0,
+      "hinge_centres_xz": [
+        [
+          73.35,
+          121.0
+        ],
+        [
+          67.35000000000002,
+          121.0
+        ],
+        [
+          61.35000000000005,
+          121.0
+        ],
+        [
+          55.35000000000008,
+          121.0
+        ],
+        [
+          49.35000000000011,
+          121.0
+        ],
+        [
+          43.350000000000136,
+          121.0
+        ],
+        [
+          37.350000000000165,
+          121.0
+        ],
+        [
+          31.350000000000193,
+          121.0
+        ],
+        [
+          25.35000000000022,
+          121.0
+        ],
+        [
+          19.42430886698395,
+          120.05862621871394
+        ],
+        [
+          14.712467171845564,
+          116.34398655382657
+        ],
+        [
+          12.489212397688643,
+          110.7710933905596
+        ],
+        [
+          12.40889008453118,
+          104.77163105414907
+        ],
+        [
+          12.40889008453118,
+          98.77163105414913
+        ],
+        [
+          12.40889008453118,
+          92.77163105414918
+        ],
+        [
+          12.40889008453118,
+          86.77163105414924
+        ],
+        [
+          12.40889008453118,
+          80.7716310541493
+        ],
+        [
+          12.40889008453118,
+          74.77163105414935
+        ],
+        [
+          12.40889008453118,
+          68.77163105414941
+        ],
+        [
+          12.40889008453118,
+          62.771631054149466
+        ]
+      ],
+      "sprocket_angle_rad": -6.688990481166816
+    },
+    {
+      "frame": 216,
+      "side": "right",
+      "feed_mm": 55.0,
+      "hinge_centres_xz": [
+        [
+          188.15,
+          121.0
+        ],
+        [
+          194.14999999999998,
+          121.0
+        ],
+        [
+          200.14999999999995,
+          121.0
+        ],
+        [
+          206.14999999999992,
+          121.0
+        ],
+        [
+          212.1499999999999,
+          121.0
+        ],
+        [
+          218.14999999999986,
+          121.0
+        ],
+        [
+          224.14999999999984,
+          121.0
+        ],
+        [
+          230.1499999999998,
+          121.0
+        ],
+        [
+          236.14999999999978,
+          121.0
+        ],
+        [
+          242.07569113301605,
+          120.05862621871394
+        ],
+        [
+          246.78753282815444,
+          116.34398655382657
+        ],
+        [
+          249.01078760231135,
+          110.7710933905596
+        ],
+        [
+          249.09110991546882,
+          104.77163105414907
+        ],
+        [
+          249.09110991546882,
+          98.77163105414913
+        ],
+        [
+          249.09110991546882,
+          92.77163105414918
+        ],
+        [
+          249.09110991546882,
+          86.77163105414924
+        ],
+        [
+          249.09110991546882,
+          80.7716310541493
+        ],
+        [
+          249.09110991546882,
+          74.77163105414935
+        ],
+        [
+          249.09110991546882,
+          68.77163105414941
+        ],
+        [
+          249.09110991546882,
+          62.771631054149466
+        ]
+      ],
+      "sprocket_angle_rad": 3.547397827577023
+    },
+    {
+      "frame": 240,
+      "side": "left",
+      "feed_mm": 0.0,
+      "hinge_centres_xz": [
+        [
+          128.35,
+          121.0
+        ],
+        [
+          122.35000000000002,
+          121.0
+        ],
+        [
+          116.35000000000007,
+          121.0
+        ],
+        [
+          110.35000000000011,
+          121.0
+        ],
+        [
+          104.35000000000014,
+          121.0
+        ],
+        [
+          98.35000000000016,
+          121.0
+        ],
+        [
+          92.35000000000021,
+          121.0
+        ],
+        [
+          86.35000000000024,
+          121.0
+        ],
+        [
+          80.35000000000026,
+          121.0
+        ],
+        [
+          74.35000000000029,
+          121.0
+        ],
+        [
+          68.35000000000032,
+          121.0
+        ],
+        [
+          62.35000000000035,
+          121.0
+        ],
+        [
+          56.35000000000038,
+          121.0
+        ],
+        [
+          50.350000000000406,
+          121.0
+        ],
+        [
+          44.350000000000435,
+          121.0
+        ],
+        [
+          38.35000000000046,
+          121.0
+        ],
+        [
+          32.35000000000049,
+          121.0
+        ],
+        [
+          26.35000000000052,
+          121.0
+        ],
+        [
+          20.378137086313814,
+          120.41960932111806
+        ],
+        [
+          15.358015089429648,
+          117.13352120051037
+        ]
+      ],
+      "sprocket_angle_rad": -1.888587431869367
+    },
+    {
+      "frame": 240,
+      "side": "right",
+      "feed_mm": 0.0,
+      "hinge_centres_xz": [
+        [
+          133.15,
+          121.0
+        ],
+        [
+          139.14999999999998,
+          121.0
+        ],
+        [
+          145.14999999999992,
+          121.0
+        ],
+        [
+          151.1499999999999,
+          121.0
+        ],
+        [
+          157.14999999999986,
+          121.0
+        ],
+        [
+          163.14999999999984,
+          121.0
+        ],
+        [
+          169.1499999999998,
+          121.0
+        ],
+        [
+          175.14999999999975,
+          121.0
+        ],
+        [
+          181.14999999999975,
+          121.0
+        ],
+        [
+          187.1499999999997,
+          121.0
+        ],
+        [
+          193.1499999999997,
+          121.0
+        ],
+        [
+          199.14999999999964,
+          121.0
+        ],
+        [
+          205.14999999999964,
+          121.0
+        ],
+        [
+          211.14999999999958,
+          121.0
+        ],
+        [
+          217.14999999999958,
+          121.0
+        ],
+        [
+          223.14999999999952,
+          121.0
+        ],
+        [
+          229.14999999999952,
+          121.0
+        ],
+        [
+          235.14999999999947,
+          121.0
+        ],
+        [
+          241.1218629136862,
+          120.41960932111806
+        ],
+        [
+          246.14198491057036,
+          117.13352120051037
+        ]
+      ],
+      "sprocket_angle_rad": -1.2530052217204262
+    }
+  ],
+  "removed_original_objects": [
+    "LIFT_VERTICAL_27mm",
+    "SLIDER_Y_18mm",
+    "셸_격납슬롯내벽",
+    "R3_base_255x324",
+    "R3_right_wall",
+    "도어_가이드판_앞",
+    "도어_가이드판_뒤",
+    "도어_본체",
+    "도어_숄더볼트_앞",
+    "도어_숄더볼트_뒤",
+    "RIG_도어_Y축회전_하강",
+    "잠금_5065_프레임",
+    "잠금_5065_코일",
+    "잠금_5065_플랜지",
+    "R3_lock_bolt_4p3mm",
+    "R3_lock_base",
+    "R3_door_keeper",
+    "R3_keeper_blind_M2p5",
+    "R3_keeper_inside_head",
+    "R3_keeper_blind_M2p5.001",
+    "R3_keeper_inside_head.001",
+    "R3_cell_loaded_M6",
+    "R3_cell_loaded_M6.001",
+    "R3_single_weighing_tray",
+    "R3_L6D_3kg_envelope",
+    "R3_cell_loaded_spacer",
+    "L_front_wall",
+    "L_captive_service_panel",
+    "L_rear_wall",
+    "L_right_lower_extension",
+    "L_right_top_seal",
+    "L_left_outer_wall",
+    "L_slot_inner_extension",
+    "L_guide_lower_support_6",
+    "L_guide_lower_support_312",
+    "L_panel_internal_ear_29",
+    "L_panel_internal_ear_229",
+    "L_deck_post_37_185",
+    "L_deck_post_37_300",
+    "L_deck_post_224_185",
+    "L_deck_post_224_300",
+    "L_lock_pedestal_210_48",
+    "L_lock_pedestal_210_72",
+    "L_lock_pedestal_233_48",
+    "L_lock_pedestal_233_72",
+    "L_shaft_socket_84_140",
+    "L_shaft_socket_84_270",
+    "L_shaft_socket_194_140",
+    "L_shaft_socket_194_270",
+    "L_PQ12_fixed_mount",
+    "L_limit_switch_backplate_58",
+    "L_limit_switch_foot_58",
+    "L_limit_switch_backplate_210",
+    "L_limit_switch_foot_210",
+    "L_switch_mount_latch_retracted",
+    "L_switch_mount_latch_extended",
+    "L_switch_mount_panel",
+    "L_switch_mount_deck",
+    "L_switch_mount_closed",
+    "L_switch_mount_stowed",
+    "L_cradle_side_76",
+    "L_cradle_side_186",
+    "L_cradle_front",
+    "L_cradle_rear",
+    "L_cell_fixed_pedestal",
+    "L_overload_stop_80_44",
+    "L_overload_stop_80_284",
+    "L_overload_stop_198_44",
+    "L_overload_stop_198_284",
+    "L_bearing_holder_84_140",
+    "L_bushing_tab_84_140_-10",
+    "L_bushing_tab_84_140_10",
+    "L_bearing_holder_84_270",
+    "L_bushing_tab_84_270_-10",
+    "L_bushing_tab_84_270_10",
+    "L_bearing_holder_194_140",
+    "L_bushing_tab_194_140_-10",
+    "L_bushing_tab_194_140_10",
+    "L_bearing_holder_194_270",
+    "L_bushing_tab_194_270_-10",
+    "L_bushing_tab_194_270_10",
+    "L_roller_bracket_100_110",
+    "L_roller_bracket_100_250",
+    "L_roller_bracket_178_110",
+    "L_roller_bracket_178_250",
+    "L_limit_flag_58",
+    "L_flag_bridge_58",
+    "L_limit_flag_210",
+    "L_flag_bridge_210",
+    "L_slide_spacer_100",
+    "L_slider_bar_100",
+    "L_POM_ramp_100_110",
+    "L_POM_ramp_100_250",
+    "L_slide_spacer_178",
+    "L_slider_bar_178",
+    "L_POM_ramp_178_110",
+    "L_POM_ramp_178_250",
+    "L_slider_crossbar",
+    "L_output_link",
+    "L_PQ12_link_clevis",
+    "L_panel_M3_29",
+    "L_panel_M3_229",
+    "L_deck_M3_37_185",
+    "L_deck_M3_37_300",
+    "L_deck_M3_224_185",
+    "L_deck_M3_224_300",
+    "L_cell_fixed_M6_123.25",
+    "L_cell_fixed_M6_138.25",
+    "L_6mm_shaft_84_140",
+    "L_LM6UU_84_140",
+    "L_6mm_shaft_84_270",
+    "L_LM6UU_84_270",
+    "L_6mm_shaft_194_140",
+    "L_LM6UU_194_140",
+    "L_6mm_shaft_194_270",
+    "L_LM6UU_194_270",
+    "L_MGN7_200_rail_100",
+    "L_MGN7C_100",
+    "L_623ZZ_100_110",
+    "L_roller_shoulder_M3_100_110",
+    "L_623ZZ_100_250",
+    "L_roller_shoulder_M3_100_250",
+    "L_MGN7_200_rail_178",
+    "L_MGN7C_178",
+    "L_623ZZ_178_110",
+    "L_roller_shoulder_M3_178_110",
+    "L_623ZZ_178_250",
+    "L_roller_shoulder_M3_178_250",
+    "L_PQ12_BODY",
+    "L_PQ12_rear_eye",
+    "L_PQ12_rod",
+    "L_PQ12_rod_eye",
+    "L_PQ12_M3_pin_205",
+    "L_PQ12_M3_pin_248",
+    "L_DOWN_58",
+    "L_DOWN_58_lever",
+    "L_UP_58",
+    "L_UP_58_lever",
+    "L_DOWN_210",
+    "L_DOWN_210_lever",
+    "L_UP_210",
+    "L_UP_210_lever",
+    "L_latch_retracted",
+    "L_latch_retracted_lever",
+    "L_latch_extended",
+    "L_latch_extended_lever",
+    "L_panel_seated",
+    "L_panel_seated_lever",
+    "L_deck_seated",
+    "L_deck_seated_lever",
+    "L_lid_closed",
+    "L_lid_closed_lever",
+    "L_lid_stowed",
+    "L_lid_stowed_lever",
+    "L_closed_switch_lever",
+    "L_stowed_switch_lever",
+    "L_Nano",
+    "L_Nano_components",
+    "L_Nano_standoff",
+    "L_Nano_standoff.001",
+    "L_HX711",
+    "L_HX711_components",
+    "L_HX711_standoff",
+    "L_HX711_standoff.001",
+    "L_BLE",
+    "L_BLE_components",
+    "L_BLE_standoff",
+    "L_BLE_standoff.001",
+    "L_D24V10F5",
+    "L_D24V10F5_components",
+    "L_D24V10F5_standoff",
+    "L_D24V10F5_standoff.001",
+    "L_DRV8876",
+    "L_DRV8876_components",
+    "L_DRV8876_standoff",
+    "L_DRV8876_standoff.001",
+    "L_MCP23017",
+    "L_MCP23017_components",
+    "L_MCP23017_standoff",
+    "L_MCP23017_standoff.001",
+    "L_power_and_latch_board",
+    "L_power_and_latch_board_components",
+    "L_power_and_latch_board_standoff",
+    "L_power_and_latch_board_standoff.001",
+    "L_IRLZ44N",
+    "L_FUSE_MAIN",
+    "L_FUSE_MOTOR",
+    "L_12V_jack",
+    "L_motor_cable",
+    "L_power_bus",
+    "L_latch_wire",
+    "L_HX_signal",
+    "L_sensor_service_loop",
+    "L_BLE_UART",
+    "L_fixed_guard_deck",
+    "L_moving_skirt_left",
+    "L_moving_skirt_right",
+    "L_moving_skirt_front",
+    "L_moving_skirt_rear",
+    "L_motor_label",
+    "L_tray_label",
+    "L_A4_reference"
+  ],
+  "guide_retainer_bolt_centres_xz_mm": [
+    [
+      20,
+      20
+    ],
+    [
+      20,
+      65
+    ],
+    [
+      20,
+      85.40889008453118
+    ],
+    [
+      243,
+      20
+    ],
+    [
+      243,
+      65
+    ],
+    [
+      243,
+      85.40889008453118
+    ],
+    [
+      50,
+      105.0
+    ],
+    [
+      95,
+      105.0
+    ],
+    [
+      145,
+      105.0
+    ],
+    [
+      195,
+      105.0
+    ],
+    [
+      226,
+      105.0
+    ]
+  ],
+  "physical_print_tested": false,
+  "powered_motion_tested": false
+}

@@ -36,6 +36,8 @@ class PersonDetectionController(
     private val robot = Robot.getInstance()
     private val main = Handler(Looper.getMainLooper())
     private var camera: PersonCamera? = null
+    /** The person-finding camera owns temi's detection mode and turns while it runs. */
+    val cameraActive: Boolean get() = camera != null
     private var frame: PersonFrame? = null
     private val ranges = ArrayDeque<PersonRangeSample>()
     private var armed = false
@@ -123,7 +125,7 @@ class PersonDetectionController(
         guarded = null
         armed = false
         cameraStartedAt = SystemClock.elapsedRealtime()
-        container.headControl.controller.setPaused("카메라 사람 찾기 중", true)
+        container.headControl.controller.setPaused(kr.hs.gwangyang.temidelivery.HEAD_PAUSE_PERSON_CAMERA, true)
         rangeStatus = runCatching {
             check(robot.isReady) { "테미 연결 대기 · 카메라 탐지만 가능합니다." }
             check(robot.checkSelfPermission(Permission.SETTINGS) == Permission.GRANTED) {
@@ -494,7 +496,7 @@ class PersonDetectionController(
         originalDetection = null
         originalTracking = null
         originalTilt = null
-        container.headControl.controller.setPaused("카메라 사람 찾기 중", false)
+        container.headControl.controller.setPaused(kr.hs.gwangyang.temidelivery.HEAD_PAUSE_PERSON_CAMERA, false)
         binding.personPreview.showFrame(null)
         binding.tvPersonStatus.text = message
         render()

@@ -7,6 +7,10 @@ import kotlin.math.abs
 
 const val MIN_HEAD_ANGLE = -30
 const val MAX_HEAD_ANGLE = 50
+/** A front ultrasonic sensor on the screen still looks ahead within this many degrees of level. */
+const val FRONT_SONAR_AIM_TOLERANCE = 5
+const val HEAD_PAUSE_HOME_BASE = "홈베이스 복귀 중"
+const val HEAD_PAUSE_PERSON_CAMERA = "카메라 사람 찾기 중"
 
 data class HeadRobotSnapshot(
     val ready: Boolean = false,
@@ -52,6 +56,11 @@ class HeadControlController(
     private var lastCorrectionAt: Long? = null
     private var correctionAttempts = 0
     private var correctionFailed = false
+    /** A guarded goTo is held or driving (see [setNavigating]). */
+    private var navigating = false
+    private var levelAttempts = 0
+    private var lastLevelAt: Long? = null
+    private var levelFailed = false
 
     fun setForeground(value: Boolean) {
         foreground = value
@@ -60,6 +69,22 @@ class HeadControlController(
 
     fun setPaused(reason: String, paused: Boolean) {
         if (paused) pauses.add(reason) else pauses.remove(reason)
+    }
+
+    /**
+     * Whether a guarded goTo is held or driving. With [FeatureSettings.frontSonarOnScreen] the
+     * screen is then kept at 0° whatever the saved hold says, so the front sensor looks ahead;
+     * each new trip gets fresh correction attempts.
+     */
+    fun setNavigating(value: Boolean) {
+        if (value == navigating) return
+        navigating = value
+        if (value) {
+            levelAttempts = 0
+            lastLevelAt = null
+            levelFailed = false
+        }
+        tick()
     }
 
     fun pauseAfterStop() {
@@ -109,6 +134,14 @@ class HeadControlController(
             holdEnabled = settings.headAngleHoldEnabled,
             targetAngle = settings.headAngleDegrees,
         )
+        if (settings.frontSonarOnScreen && navigating) {
+            // Safety, not a screen preference: runs with the app in the background as well.
+            runCatching { keepScreenLevelForSonar() }.onFailure {
+                _state.value = _state.value.copy(currentAngle = null, tracking = null)
+                publish("화면 0° 고정 실패: ${it.message ?: "연결을 확인해 주세요."}", canControl = false)
+            }
+            return
+        }
         if (!foreground) {
             publish("앱 화면을 벗어나 각도 보정을 일시 중지했습니다.", canControl = false)
             return
@@ -201,6 +234,59 @@ class HeadControlController(
             robot.tiltTo(settings.headAngleDegrees)
         }
         publish("선택한 각도로 이동 중입니다.")
+    }
+
+    private fun keepScreenLevelForSonar() {
+        val snapshot = robot.snapshot()
+        if (!snapshot.ready) {
+            _state.value = _state.value.copy(currentAngle = null, tracking = null)
+            publish("temi 연결을 기다리는 중입니다.", canControl = false)
+            return
+        }
+        _state.value = _state.value.copy(
+            currentAngle = snapshot.angle,
+            tracking = snapshot.tracking,
+            canControl = snapshot.settingsAllowed,
+        )
+        if (!snapshot.settingsAllowed) {
+            publish("이동 중 화면 0° 고정에는 temi Settings 권한이 필요합니다.")
+            return
+        }
+        levelPauseMessage(snapshot)?.let { publish(it); return }
+        val current = checkNotNull(snapshot.angle) { "현재 머리 각도를 읽지 못했습니다." }
+        if (abs(current) <= ANGLE_TOLERANCE) {
+            levelAttempts = 0
+            publish("이동 중 화면 0° 고정 (앞 초음파 센서)")
+            return
+        }
+        if (levelFailed) {
+            publish("화면을 0°로 맞추지 못해 temi가 출발하지 않고 기다립니다.")
+            return
+        }
+        val now = nowMillis()
+        val last = lastLevelAt
+        if (last == null || now - last >= CORRECTION_INTERVAL_MILLIS) {
+            if (levelAttempts >= MAX_CORRECTION_ATTEMPTS) {
+                levelFailed = true
+                publish("화면을 0°로 맞추지 못해 temi가 출발하지 않고 기다립니다.")
+                return
+            }
+            lastLevelAt = now
+            levelAttempts += 1
+            robot.tiltTo(0)
+        }
+        publish("앞 초음파 센서를 위해 화면을 0°로 맞추는 중입니다.")
+    }
+
+    /**
+     * The level hold ignores a user stop (a new trip must still look ahead), the home-base
+     * return (the guard holds that leg too) and the person camera (it wants 0° as well).
+     */
+    private fun levelPauseMessage(snapshot: HeadRobotSnapshot): String? = when {
+        emergencyStopped() -> "긴급 정지 중: 화면 0° 고정 일시 중지"
+        snapshot.charging -> "충전 중: 화면 0° 고정 일시 중지"
+        else -> pauses.firstOrNull { it != HEAD_PAUSE_HOME_BASE && it != HEAD_PAUSE_PERSON_CAMERA }
+            ?.let { "$it: 화면 0° 고정 일시 중지" }
     }
 
     private fun checkActionAllowed(allowWhilePaused: Boolean = false) {

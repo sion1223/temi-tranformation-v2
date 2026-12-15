@@ -9,7 +9,9 @@ import com.robotemi.sdk.listeners.OnGoToLocationStatusChangedListener
 import com.robotemi.sdk.listeners.OnRobotDragStateChangedListener
 import com.robotemi.sdk.listeners.OnRobotLiftedListener
 import com.robotemi.sdk.permission.Permission
+import kr.hs.gwangyang.temidelivery.FRONT_SONAR_AIM_TOLERANCE
 import kr.hs.gwangyang.temidelivery.FeatureSettingsStore
+import kr.hs.gwangyang.temidelivery.HEAD_PAUSE_HOME_BASE
 import kr.hs.gwangyang.temidelivery.HeadControlController
 import kr.hs.gwangyang.temidelivery.HeadControlRobot
 import kr.hs.gwangyang.temidelivery.HeadRobotSnapshot
@@ -18,6 +20,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 /** SDK calls and listener registration remain outside the independently tested head policy. */
 class TemiHeadControl(
@@ -102,6 +105,11 @@ class TemiHeadControl(
         }
     }
 
+    /** The screen is level enough for a front sensor mounted on it; unknown counts as not level. */
+    fun screenLevel(): Boolean = runCatching {
+        robot.isReady && abs(robot.getPosition().tiltAngle) <= FRONT_SONAR_AIM_TOLERANCE
+    }.getOrDefault(false)
+
     fun beforeFollow() = controller.setPaused("따라가기 중", true)
 
     override fun onBeWithMeStatusChanged(status: String) {
@@ -137,7 +145,7 @@ class TemiHeadControl(
             OnGoToLocationStatusChangedListener.REPOSING,
         )
         if (active) controller.setPaused("따라가기 중", false)
-        controller.setPaused("홈베이스 복귀 중", active && location.equals("home base", ignoreCase = true))
+        controller.setPaused(HEAD_PAUSE_HOME_BASE, active && location.equals("home base", ignoreCase = true))
         // Navigation and tilt can coexist only with Launcher 138 (19627+) and SDK 1.138.0.
         val version = robot.launcherVersion.substringBefore('-').toIntOrNull() ?: 0
         controller.setPaused("이동 중 (머리 제어 미지원 버전)", active && version < 19627)

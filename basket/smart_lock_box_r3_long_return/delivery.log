@@ -1,0 +1,69 @@
+{
+  "pass": true,
+  "archive": "r3_long_axis_floor_return_H121_STL.zip",
+  "archive_bytes": 16355806,
+  "archive_sha256": "cbd3516591b127b6e7002fb7b84a8597d697f2d705fe1ce0e854f183f0397993",
+  "archive_crc_pass": true,
+  "hashed_files_checked": 55,
+  "stl_types": 14,
+  "printed_piece_count": 174,
+  "print_only_meshes_have_print_ids": true,
+  "html_local_links_checked": 27,
+  "gif_frames": 18,
+  "preview_sizes": {
+    "00_overview.png": [
+      1600,
+      1420
+    ],
+    "01_closed.png": [
+      1400,
+      1100
+    ],
+    "02_open_lift_up.png": [
+      1400,
+      1100
+    ],
+    "03_cutaway_closed.png": [
+      1400,
+      1100
+    ],
+    "04_cutaway_stored.png": [
+      1400,
+      1100
+    ],
+    "06_open_floor_down.png": [
+      1400,
+      1100
+    ]
+  },
+  "assembly_bounds_mm": [
+    [
+      -1.4162489605951123e-05,
+      -1.1146404176543001e-05,
+      -9.0
+    ],
+    [
+      255.0,
+      324.0,
+      112.0
+    ]
+  ],
+  "outside_mm": [
+    255.0000141624896,
+    324.0000111464042,
+    121.0
+  ],
+  "actuators": [
+    "S_upper_MOTOR_POLOLU_3046",
+    "S_lower_MOTOR_POLOLU_3046",
+    "C_DIRECT_MOTOR_100.0",
+    "C_DIRECT_MOTOR_230.0"
+  ],
+  "pressure_sensing": false,
+  "physical_tested": false
+}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_long_return\print_ready\printed_parts_only.blend"
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_long_return\r3_long_axis_floor_return.blend"
+
+Blender quit

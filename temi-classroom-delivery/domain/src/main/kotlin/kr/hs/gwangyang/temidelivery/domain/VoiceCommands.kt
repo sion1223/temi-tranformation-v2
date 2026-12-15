@@ -44,10 +44,11 @@ class VoiceCommandInterpreter {
         transcript: String,
         savedLocations: List<String>,
     ): VoiceCommandInterpretation {
-        val normalized = transcript.normalizedSpeech()
+        val normalized = transcript.normalizedSpeech().withoutCallWord()
         if (normalized.isEmpty()) return VoiceCommandInterpretation.NotACommand
 
-        if (normalized in STOP_COMMANDS) {
+        // "따라오지 마", "가지 마세요": a negated movement request means stand still, never move.
+        if (normalized in STOP_COMMANDS || normalized.isNegatedMovement()) {
             return VoiceCommandInterpretation.Matched(VoiceRobotCommand.StopMovement)
         }
         if (normalized in FOLLOW_COMMANDS) {
@@ -75,6 +76,21 @@ class VoiceCommandInterpreter {
         }
     }
 
+    /** "테미야 따라와" is the same command as "따라와"; the call word is not part of it. */
+    private fun String.withoutCallWord(): String {
+        val callWord = CALL_WORDS.firstOrNull(::startsWith) ?: return this
+        return removePrefix(callWord)
+    }
+
+    private fun String.isNegatedMovement(): Boolean {
+        if (this in STOP_FOLLOWING_COMMANDS) return true
+        // "그만 따라와 줄래?", "그만 움직여": "stop" in front of any movement request.
+        if (startsWith("그만") && STOP_PREFIXED_MOVEMENTS.any(removePrefix("그만")::startsWith)) return true
+        val ending = NEGATION_ENDINGS.firstOrNull(::endsWith) ?: return false
+        val stem = dropLast(ending.length)
+        return MOVEMENT_STEMS.any(stem::endsWith)
+    }
+
     private fun extractNavigationTarget(normalized: String): String? {
         val englishPrefix = ENGLISH_NAVIGATION_PREFIXES.firstOrNull(normalized::startsWith)
         if (englishPrefix != null) {
@@ -82,13 +98,44 @@ class VoiceCommandInterpreter {
         }
 
         val suffix = KOREAN_NAVIGATION_SUFFIXES.firstOrNull(normalized::endsWith) ?: return null
-        return normalized.dropLast(suffix.length).ifBlank { null }
+        // "나를 도서관으로 데려다줘": who is being taken is not part of the place name.
+        val target = normalized.dropLast(suffix.length)
+        val person = PERSON_PREFIXES.firstOrNull(target::startsWith)
+        return (if (person != null) target.removePrefix(person) else target).ifBlank { null }
     }
 
     private fun String.normalizedSpeech(): String =
         lowercase(Locale.ROOT).filter(Char::isLetterOrDigit)
 
     private companion object {
+        // Longest first. Spellings speech-to-text uses for "테미야" (see CallWord in ai-guide-client).
+        val CALL_WORDS = listOf(
+            "헤이테미야", "하이테미야", "heytemi", "hitemi", "헤이테미", "하이테미",
+            "테미이야", "테미야", "테미아", "테미여", "태미야", "테민아", "temi", "테미", "태미",
+        )
+
+        val STOP_FOLLOWING_COMMANDS = setOf(
+            "그만따라와", "그만따라와줘", "그만따라오세요", "그만따라와요",
+            "따라오기그만", "따라오기중지", "따라오기멈춰", "따라가기그만", "따라가기중지", "따라가기멈춰",
+            "따라가기종료", "따라오는거그만", "따라오는거멈춰", "그만해", "그만해줘", "그만하세요",
+            "움직이지마", "가만히있어", "가만히있어줘", "가만히있으세요", "제자리에있어", "제자리에있어줘",
+            "dontfollowme", "stopfollowingme", "stopfollowing",
+        )
+
+        val STOP_PREFIXED_MOVEMENTS = listOf("따라", "쫓아", "움직", "돌아다니", "이동", "가", "와")
+
+        // A negated imperative ("~지 마", "~지 말아 줘"), longest first.
+        val NEGATION_ENDINGS = listOf(
+            "지말아주세요", "지말아줄래", "지마세요", "지말아줘", "지말아요", "지마라", "지말아", "지말고", "지마요", "지마",
+        )
+
+        // Verb stems that make the robot's body move; "오지 마", "가지 마", "따라오지 마" etc.
+        val MOVEMENT_STEMS = listOf(
+            "따라오", "따라가", "쫓아오", "다가오", "움직이", "이동하", "돌아다니", "오", "가",
+        )
+
+        val PERSON_PREFIXES = listOf("나를", "저를", "날", "우리를", "저희를")
+
         val STOP_COMMANDS = setOf(
             "멈춰",
             "멈춰줘",
@@ -157,6 +204,10 @@ class VoiceCommandInterpreter {
         )
 
         val ENGLISH_NAVIGATION_PREFIXES = listOf(
+            "pleasetakemeto",
+            "takemeto",
+            "bringmeto",
+            "guidemeto",
             "pleasemoveto",
             "pleasegoto",
             "moveto",
@@ -165,6 +216,42 @@ class VoiceCommandInterpreter {
 
         // Longest suffixes must be checked first.
         val KOREAN_NAVIGATION_SUFFIXES = listOf(
+            // "도서관으로 데려다줘 / 데려와줘 / 안내해줘": temi guides the speaker there.
+            "으로데려다주세요",
+            "까지데려다주세요",
+            "로데려다주세요",
+            "에데려다주세요",
+            "으로데려와주세요",
+            "까지데려와주세요",
+            "로데려와주세요",
+            "으로데려가주세요",
+            "까지데려가주세요",
+            "로데려가주세요",
+            "으로안내해주세요",
+            "까지안내해주세요",
+            "로안내해주세요",
+            "으로데려다줄래",
+            "로데려다줄래",
+            "으로데려다줘",
+            "까지데려다줘",
+            "로데려다줘",
+            "에데려다줘",
+            "으로데려와줘",
+            "까지데려와줘",
+            "로데려와줘",
+            "으로데려가줘",
+            "까지데려가줘",
+            "로데려가줘",
+            "에데려가줘",
+            "으로안내해줘",
+            "까지안내해줘",
+            "로안내해줘",
+            "으로데려와",
+            "로데려와",
+            "으로데려가",
+            "로데려가",
+            "데려다주세요",
+            "데려다줘",
             "으로이동해주세요",
             "까지이동해주세요",
             "로이동해주세요",

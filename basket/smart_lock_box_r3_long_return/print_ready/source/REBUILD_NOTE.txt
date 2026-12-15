@@ -1,0 +1,4 @@
+Units: mm. Blender4.5.3, numpy1.26.4, trimesh4.7.4, manifold3d3.2.1, networkx3.5, Pillow11.3.
+Build sequence: build_long.py -> validate_long.py -> engineering_report.py -> render_single.py -> package_long.py -> verify_delivery.py. Run Python scripts with Blender --background --python-exit-code 1 --python.
+Build and validation inspect the original sibling R3-LIFT .blend only for provenance hashing; no original pressure or tray mesh is retained. Original workspace layout is required for this hash check. Delivered STL and Blender files open independently.
+Source SHA256: 64c4689a288e5784c27f0e71198b5a67b05f5a5f06daa22c4e801a173175f1a4

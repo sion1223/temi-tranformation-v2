@@ -31,6 +31,7 @@ import kr.hs.gwangyang.temidelivery.domain.VoiceCommandResult
 import kr.hs.gwangyang.temidelivery.domain.VoiceRobotCommand
 import kr.hs.gwangyang.temidelivery.data.KioskGateway
 import kr.hs.gwangyang.temidelivery.data.KioskState
+import kr.hs.gwangyang.temidelivery.roam.isMissionBusy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
@@ -507,7 +508,16 @@ class DeliveryViewModel(
         val audioMs = ((wavBytes.size - 44).coerceAtLeast(0) / 32).toLong()
         val startedAt = System.nanoTime()
         ambientVoiceJobs += viewModelScope.launch {
-            val result = supplyGuideClient.voiceRoutingGateway.routeWavIfCalled(wavBytes)
+            var called = false
+            val result = supplyGuideClient.voiceRoutingGateway.routeWavIfCalled(wavBytes) {
+                // "테미야 …" was heard: from here on temi is thinking, so it stands still.
+                viewModelScope.launch {
+                    if (generation != voiceRoutingGeneration) return@launch
+                    called = true
+                    voiceInput.value = VoiceInputUiState(isTranscribing = true, status = "테미야 호출을 듣고 생각하는 중입니다…")
+                    holdStillWhileThinking("call_word")
+                }
+            }
             val totalMs = (System.nanoTime() - startedAt) / 1_000_000
             if (generation != voiceRoutingGeneration) { onDone(false); return@launch }
             val error = result.exceptionOrNull()
@@ -522,8 +532,13 @@ class DeliveryViewModel(
                     voiceLog?.record("call", mapOf("id" to id, "wav" to id?.let { "$it.wav" }, "audioMs" to audioMs,
                         "transcript" to error.transcript, "totalMs" to totalMs))
                 }
-                error != null -> voiceLog?.record("ambient_error", mapOf("audioMs" to audioMs,
-                    "error" to (error.message ?: error.javaClass.simpleName), "totalMs" to totalMs))
+                error != null -> {
+                    voiceLog?.record("ambient_error", mapOf("audioMs" to audioMs,
+                        "error" to (error.message ?: error.javaClass.simpleName), "totalMs" to totalMs))
+                    if (called) voiceInput.value = VoiceInputUiState(
+                        error = error.message ?: "LLM이 음성 처리 경로를 결정하지 못했습니다.",
+                    )
+                }
                 else -> {
                     val route = result.getOrThrow()
                     voiceRoutingGeneration++ // other overheard clips still being checked are now stale
@@ -534,6 +549,20 @@ class DeliveryViewModel(
             }
             onDone(error is kr.hs.gwangyang.temidelivery.aiguide.CalledWithoutCommandException)
         }
+    }
+
+    /**
+     * temi stands still while it works out an answer: a follow or a voice-started trip stops here,
+     * and patrol and person-follow already yield while a voice turn is busy. A delivery mission is
+     * left alone, because stopping its goTo would fail the mission ("멈춰" stops it on purpose).
+     */
+    private fun holdStillWhileThinking(calledBy: String) {
+        if (coordinator.state.value.phase.isMissionBusy()) return
+        val error = runCatching { robotGateway.stopMovement() }.exceptionOrNull()
+        voiceLog?.record("think_stop", mapOf(
+            "calledBy" to calledBy,
+            "error" to error?.let { it.message ?: it.javaClass.simpleName },
+        ))
     }
 
     private fun logVoice(
@@ -562,7 +591,8 @@ class DeliveryViewModel(
         ))
     }
 
-    fun routeVoice(wavBytes: ByteArray) {
+    /** @param calledBy "button", or "wake_word" when Porcupine heard "테미야" and [wavBytes] is the command after it. */
+    fun routeVoice(wavBytes: ByteArray, calledBy: String = "button") {
         ambientVoiceJobs.forEach { it.cancel() }
         ambientVoiceJobs.clear()
         voiceRoutingJob?.cancel()
@@ -582,6 +612,7 @@ class DeliveryViewModel(
             isTranscribing = true,
             status = "LLM이 원음을 듣고 처리 경로를 판단하는 중입니다…",
         )
+        holdStillWhileThinking(calledBy)
         val recordingId = voiceLog?.saveRecording(wavBytes)
         val audioMs = ((wavBytes.size - 44).coerceAtLeast(0) / 32).toLong() // 16 kHz mono PCM16
         val startedAt = System.nanoTime()
@@ -597,7 +628,7 @@ class DeliveryViewModel(
                     )
                 },
             )
-            logVoice(recordingId, audioMs, totalMs, result, superseded, calledBy = "button")
+            logVoice(recordingId, audioMs, totalMs, result, superseded, calledBy = calledBy)
         }
     }
 
@@ -619,6 +650,11 @@ class DeliveryViewModel(
     fun saveFeatureSettings(settings: FeatureSettings): Result<Unit> {
         val validation = basketClient.validate(settings)
         if (validation.isFailure) return validation
+        if (settings.rangeGuardEnabled && !settings.basketIntegrationEnabled) {
+            return Result.failure(
+                IllegalStateException("초음파 장애물 감지는 ESP32/Arduino 바구니 연동을 켜야 쓸 수 있어요."),
+            )
+        }
         val currentSettings = featureSettingsStore.current()
         val basketSettingsChanged = !currentSettings.hasSameBasketSettings(settings)
         if (basketSettingsChanged && basketAction.value.isLoading) {
@@ -705,6 +741,32 @@ class DeliveryViewModel(
             }
             basketSafetyStopRequested = false
             "Arduino 바구니를 안전 잠금 상태로 전환했습니다."
+        }
+    }
+
+    /**
+     * Opens the basket from the screen without a delivery (replaces the serial "u"/BOOT path).
+     * The firmware checks [password] and keeps the basket open until [requestBasketManualLock].
+     */
+    fun requestBasketManualUnlock(password: String) {
+        val activeClient = basketClient.current()
+        if (!activeClient.enabled || basketAction.value.isLoading) return
+        if (password.isEmpty()) {
+            basketAction.value = BasketActionState(error = "바구니 비밀번호를 입력해 주세요.")
+            return
+        }
+        launchBasketAction("비밀번호를 확인하고 바구니를 여는 중입니다…") {
+            activeClient.gateway.manualUnlock(password).getOrThrow()
+            "바구니가 열렸습니다. 다 쓰면 '바구니 잠그기'를 눌러 주세요."
+        }
+    }
+
+    fun requestBasketManualLock() {
+        val activeClient = basketClient.current()
+        if (!activeClient.enabled || basketAction.value.isLoading) return
+        launchBasketAction("바구니를 잠그는 중입니다…") {
+            activeClient.gateway.manualLock().getOrThrow()
+            "바구니를 잠갔습니다."
         }
     }
 

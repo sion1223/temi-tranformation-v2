@@ -17,9 +17,9 @@ class BasketMissionControllerTest {
         val controller = BasketMissionController(gateway) { "mission-001" }
 
         assertTrue(controller.prepare(first).isSuccess)
-        assertTrue(controller.unlock(first).isSuccess)
+        assertTrue(controller.unlock(first, "open-sesame").isSuccess)
         assertTrue(controller.completePickup(first, second).isSuccess)
-        assertTrue(controller.unlock(second).isSuccess)
+        assertTrue(controller.unlock(second, "open-sesame").isSuccess)
         assertTrue(controller.completePickup(second, null).isSuccess)
 
         assertEquals(3, gateway.refreshCalls)
@@ -43,8 +43,8 @@ class BasketMissionControllerTest {
         val controller = BasketMissionController(gateway) { "mission-001" }
         controller.prepare(first).getOrThrow()
 
-        assertTrue(controller.unlock(first).isSuccess)
-        assertTrue(controller.unlock(first).isSuccess)
+        assertTrue(controller.unlock(first, "open-sesame").isSuccess)
+        assertTrue(controller.unlock(first, "open-sesame").isSuccess)
 
         assertEquals(2, gateway.refreshCalls)
         assertEquals(
@@ -73,7 +73,7 @@ class BasketMissionControllerTest {
         val gateway = FakeBasketGateway()
         val controller = BasketMissionController(gateway) { "mission-001" }
         controller.prepare(first).getOrThrow()
-        controller.unlock(first).getOrThrow()
+        controller.unlock(first, "open-sesame").getOrThrow()
         gateway.setDoor(BasketDoorState.OPEN)
 
         assertFalse(controller.completePickup(first, second).isSuccess)
@@ -120,8 +120,8 @@ class BasketMissionControllerTest {
         val controller = BasketMissionController(gateway) { "mission-001" }
         controller.prepare(first).getOrThrow()
 
-        assertFalse(controller.unlock(first).isSuccess)
-        assertTrue(controller.unlock(first).isSuccess)
+        assertFalse(controller.unlock(first, "open-sesame").isSuccess)
+        assertTrue(controller.unlock(first, "open-sesame").isSuccess)
 
         assertTrue(controller.isCurrentStopUnlocked)
         assertEquals(
@@ -136,7 +136,7 @@ class BasketMissionControllerTest {
         val gateway = LostResponseGateway(fake, loseLockResponse = true)
         val controller = BasketMissionController(gateway) { "mission-001" }
         controller.prepare(first).getOrThrow()
-        controller.unlock(first).getOrThrow()
+        controller.unlock(first, "open-sesame").getOrThrow()
 
         assertFalse(controller.completePickup(first, second).isSuccess)
         assertTrue(controller.completePickup(first, second).isSuccess)

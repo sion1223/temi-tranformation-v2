@@ -5,6 +5,7 @@ R4는 폐기했다. **R3의 단일 A4 적재판·로드셀·잠금·수동 수�
 ![상승 상태](drawings/01_raised.png)
 
 - [편집 모델 및 동작 애니메이션](smart_lock_box_r3_lift.blend): 108프레임에서 열림·상승. 1프레임은 닫힘.
+- **[위탁 출력용 ZIP](r3_lift_supplier_print.zip)** · [업체 전달서](print_ready_supplier/업체전달서.html) · [출력 파일 설명](print_ready_supplier/README.md): 회로·구매품을 제외한 일체형 케이스, 덮개, 정비 패널, 보호판 4종. 최대 255 × 324 × 108 mm, 분할·축소 없는 실치수 STL. 적재판·승강 금속 기구와 얇은 가드는 별도 가공한다.
 - [공유용 GLB](smart_lock_box_r3_lift.glb): 미터 단위, 개폐·승강 통합 애니메이션.
 - **[주문 부품리스트와 구매 링크](PURCHASE_LIST.md)** · [엑셀에서 열 수 있는 CSV](BOM.csv)
 - [실제 모델의 내부 구동부](drawings/03_internal_drive.png) · [하강 기구](drawings/04_mechanism_down.png) · [상승 기구](drawings/05_mechanism_up.png)
@@ -48,5 +49,7 @@ blender -b --python basket/smart_lock_box_r3_lift/render_lift.py
 python basket/smart_lock_box_r3_lift/make_bom.py
 python basket/smart_lock_box_r3_lift/package_review.py
 ```
+
+위탁 출력본 재생성은 `prepare_supplier_print.py` → `render_supplier_print.py` → `validate_supplier_print.py` 순서로 Blender의 `--background --python-exit-code 1 --python` 옵션을 사용한다. Blender 4.5.3 Python에 numpy, trimesh 4.7.4, manifold3d 3.2.1, networkx 3.5가 필요하다. 원본 `.blend`를 읽어 별도 `print_ready_supplier/`와 `r3_lift_supplier_print.zip`을 만들며, 원본 모델은 수정하지 않는다.
 
 R3는 Blender5.2 저장본이고 이번 재생성은4.5.3 LTS를 사용했다. 읽을 때 버전 경고가 발생하므로 재사용 메시 외곽을 R3 inventory와 대조했으며 결과는 `validation/source_import.json`에 기록했다. R3 원본 SHA-256은 `parameters.json`에 남겼다. R4 이력은 Git의 마지막 R4 커밋 `fa6051f`에 보존되며 현재 설계·부품에는 사용하지 않는다.

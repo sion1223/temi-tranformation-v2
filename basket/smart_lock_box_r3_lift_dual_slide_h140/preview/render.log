@@ -1,0 +1,733 @@
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\r3_lift_dual_internal_slide.blend"
+Fra:1 Mem:64.32M (Peak 64.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | R3_cell_loaded_M6
+Fra:1 Mem:64.32M (Peak 64.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_84_140
+Fra:1 Mem:64.32M (Peak 64.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_84_270
+Fra:1 Mem:64.59M (Peak 64.59M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:64.60M (Peak 64.60M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_194_140
+Fra:1 Mem:64.60M (Peak 64.60M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_rear
+Fra:1 Mem:64.62M (Peak 64.62M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:64.63M (Peak 64.63M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_pedestal
+Fra:1 Mem:64.70M (Peak 64.70M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_80_44
+Fra:1 Mem:64.73M (Peak 64.73M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_80_284
+Fra:1 Mem:64.74M (Peak 64.74M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:64.77M (Peak 64.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_198_44
+Fra:1 Mem:64.81M (Peak 64.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_198_284
+Fra:1 Mem:64.84M (Peak 64.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_140_-10
+Fra:1 Mem:64.87M (Peak 64.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_140_10
+Fra:1 Mem:64.87M (Peak 64.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_84_270
+Fra:1 Mem:64.91M (Peak 64.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_-10
+Fra:1 Mem:64.93M (Peak 64.93M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_10
+Fra:1 Mem:64.93M (Peak 64.93M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_194_140
+Fra:1 Mem:64.95M (Peak 64.95M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_140_-10
+Fra:1 Mem:64.96M (Peak 64.96M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_140_10
+Fra:1 Mem:64.95M (Peak 64.96M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_-10
+Fra:1 Mem:64.96M (Peak 64.96M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_10
+Fra:1 Mem:64.98M (Peak 64.98M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_100_250
+Fra:1 Mem:64.99M (Peak 64.99M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_178_250
+Fra:1 Mem:65.02M (Peak 65.02M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_limit_flag_58
+Fra:1 Mem:65.04M (Peak 65.04M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_flag_bridge_210
+Fra:1 Mem:65.08M (Peak 65.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slide_spacer_100
+Fra:1 Mem:65.12M (Peak 65.12M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_100
+Fra:1 Mem:65.14M (Peak 65.14M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_110
+Fra:1 Mem:65.16M (Peak 65.16M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_250
+Fra:1 Mem:65.18M (Peak 65.18M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slide_spacer_178
+Fra:1 Mem:65.19M (Peak 65.19M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_178
+Fra:1 Mem:65.21M (Peak 65.21M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_110
+Fra:1 Mem:65.26M (Peak 65.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_D_SHAFT
+Fra:1 Mem:65.31M (Peak 65.31M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_250
+Fra:1 Mem:65.35M (Peak 65.35M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_crossbar
+Fra:1 Mem:65.39M (Peak 65.39M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_output_link
+Fra:1 Mem:65.40M (Peak 65.40M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_link_clevis
+Fra:1 Mem:65.43M (Peak 65.43M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_29
+Fra:1 Mem:65.45M (Peak 65.45M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_229
+Fra:1 Mem:65.46M (Peak 65.46M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_37_185
+Fra:1 Mem:65.50M (Peak 65.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_37_300
+Fra:1 Mem:65.49M (Peak 65.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_224_300
+Fra:1 Mem:65.50M (Peak 65.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_M6_123.25
+Fra:1 Mem:65.50M (Peak 65.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_M6_138.25
+Fra:1 Mem:65.53M (Peak 65.53M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_84_140
+Fra:1 Mem:65.57M (Peak 65.57M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_84_270
+Fra:1 Mem:65.58M (Peak 65.58M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_194_140
+Fra:1 Mem:65.59M (Peak 65.59M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_194_270
+Fra:1 Mem:65.62M (Peak 65.62M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_194_270
+Fra:1 Mem:65.64M (Peak 65.64M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_100
+Fra:1 Mem:65.66M (Peak 65.66M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_100_110
+Fra:1 Mem:65.72M (Peak 65.72M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_100_250
+Fra:1 Mem:65.74M (Peak 65.74M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_100_250
+Fra:1 Mem:65.75M (Peak 65.75M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_178
+Fra:1 Mem:65.76M (Peak 65.76M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_178_110
+Fra:1 Mem:65.78M (Peak 65.78M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_178_250
+Fra:1 Mem:65.78M (Peak 65.78M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_178_250
+Fra:1 Mem:65.79M (Peak 65.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rear_eye
+Fra:1 Mem:65.80M (Peak 65.80M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rod
+Fra:1 Mem:65.81M (Peak 65.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rod_eye
+Fra:1 Mem:65.85M (Peak 65.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_M3_pin_205
+Fra:1 Mem:65.87M (Peak 65.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_left
+Fra:1 Mem:65.91M (Peak 65.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_front
+Fra:1 Mem:65.92M (Peak 65.92M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_rear
+Fra:1 Mem:65.93M (Peak 65.93M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_CASE
+Fra:1 Mem:65.95M (Peak 65.95M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_GUARD_DECK
+Fra:1 Mem:65.99M (Peak 65.99M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:1 Mem:66.91M (Peak 66.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_POLOLU_3046
+Fra:1 Mem:66.91M (Peak 66.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:1 Mem:66.91M (Peak 66.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_SHAFT_BUSHING
+Fra:1 Mem:67.00M (Peak 67.00M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:1 Mem:67.62M (Peak 67.62M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_OUTPUT_STEEL_SHAFT
+Fra:1 Mem:67.77M (Peak 67.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_INPUT_MITER_ENVELOPE
+Fra:1 Mem:68.43M (Peak 68.43M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:68.52M (Peak 68.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:1 Mem:69.35M (Peak 69.35M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_20
+Fra:1 Mem:69.54M (Peak 69.54M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_19
+Fra:1 Mem:69.49M (Peak 69.54M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_18
+Fra:1 Mem:69.79M (Peak 69.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_17
+Fra:1 Mem:69.80M (Peak 69.80M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_DRIVE_WHEEL
+Fra:1 Mem:69.80M (Peak 69.80M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_16
+Fra:1 Mem:69.89M (Peak 69.89M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_15
+Fra:1 Mem:69.90M (Peak 69.90M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_14
+Fra:1 Mem:70.06M (Peak 70.06M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_13
+Fra:1 Mem:70.13M (Peak 70.13M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_12
+Fra:1 Mem:70.27M (Peak 70.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_11
+Fra:1 Mem:70.27M (Peak 70.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_10
+Fra:1 Mem:70.28M (Peak 70.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_09
+Fra:1 Mem:70.29M (Peak 70.29M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_08
+Fra:1 Mem:70.34M (Peak 70.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_07
+Fra:1 Mem:70.35M (Peak 70.35M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_06
+Fra:1 Mem:70.39M (Peak 70.39M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_05
+Fra:1 Mem:70.44M (Peak 70.44M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_04
+Fra:1 Mem:70.49M (Peak 70.49M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_03
+Fra:1 Mem:70.55M (Peak 70.55M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_DRIVE_COVER
+Fra:1 Mem:70.57M (Peak 70.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_02
+Fra:1 Mem:70.63M (Peak 70.63M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_01
+Fra:1 Mem:70.70M (Peak 70.70M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_00
+Fra:1 Mem:70.74M (Peak 70.74M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_BRASS_REDUCER
+Fra:1 Mem:70.83M (Peak 70.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_00
+Fra:1 Mem:71.05M (Peak 71.05M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_01
+Fra:1 Mem:71.05M (Peak 71.05M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_02
+Fra:1 Mem:71.16M (Peak 71.16M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_D_SHAFT
+Fra:1 Mem:71.18M (Peak 71.18M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_POLOLU_3046
+Fra:1 Mem:71.18M (Peak 71.18M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_SHAFT_BUSHING
+Fra:1 Mem:71.23M (Peak 71.23M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:1 Mem:71.30M (Peak 71.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_STEEL_SHAFT
+Fra:1 Mem:71.33M (Peak 71.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:1 Mem:71.38M (Peak 71.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_INPUT_MITER_ENVELOPE
+Fra:1 Mem:71.38M (Peak 71.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:1 Mem:71.48M (Peak 71.48M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_07
+Fra:1 Mem:71.57M (Peak 71.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_08
+Fra:1 Mem:71.57M (Peak 71.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:1 Mem:71.55M (Peak 71.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_10
+Fra:1 Mem:71.51M (Peak 71.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:71.55M (Peak 71.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_11
+Fra:1 Mem:71.59M (Peak 71.59M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_12
+Fra:1 Mem:71.61M (Peak 71.61M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_13
+Fra:1 Mem:71.62M (Peak 71.62M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_14
+Fra:1 Mem:71.62M (Peak 71.62M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:1 Mem:71.63M (Peak 71.63M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_19
+Fra:1 Mem:71.64M (Peak 71.64M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:1 Mem:71.89M (Peak 71.89M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Initializing
+Fra:1 Mem:52.28M (Peak 71.89M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Waiting for render to start
+Fra:1 Mem:52.28M (Peak 71.89M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene
+Fra:1 Mem:52.28M (Peak 71.89M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Shaders
+Fra:1 Mem:52.28M (Peak 71.89M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:52.37M (Peak 71.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Procedurals
+Fra:1 Mem:52.37M (Peak 71.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Background
+Fra:1 Mem:52.37M (Peak 71.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera
+Fra:1 Mem:52.37M (Peak 71.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:52.37M (Peak 71.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects
+Fra:1 Mem:52.37M (Peak 71.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:52.44M (Peak 71.89M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems
+Fra:1 Mem:52.44M (Peak 71.89M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:52.44M (Peak 71.89M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes
+Fra:1 Mem:52.44M (Peak 71.89M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:52.44M (Peak 71.89M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:53.00M (Peak 71.89M) | Time:00:00.06 | Mem:0.08M, Peak:0.08M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.06 | Mem:0.60M, Peak:0.60M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P10_drive_wheel_cover_template 6/5 | Building BVH
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.06 | Mem:0.60M, Peak:0.60M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P08_guide_roller_template 4/5 | Building BVH
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.06 | Mem:0.60M, Peak:0.60M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 5/5 | Building BVH
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.06 | Mem:1.23M, Peak:1.23M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 5/5 | Building BVH 0%
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.07 | Mem:1.98M, Peak:2.23M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.07 | Mem:1.98M, Peak:2.23M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.07 | Mem:6.83M, Peak:9.02M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:52.97M (Peak 71.89M) | Time:00:00.07 | Mem:6.83M, Peak:9.02M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.07 | Mem:6.83M, Peak:9.02M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.07 | Mem:9.28M, Peak:9.28M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects Flags
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.29M, Peak:9.29M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.29M, Peak:9.29M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Images
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.29M, Peak:9.29M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera Volume
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.29M, Peak:9.29M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Integrator
+Fra:1 Mem:55.43M (Peak 71.89M) | Time:00:00.08 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Film
+Fra:1 Mem:55.44M (Peak 71.89M) | Time:00:00.08 | Mem:9.29M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:55.44M (Peak 71.89M) | Time:00:00.08 | Mem:9.38M, Peak:9.38M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Baking
+Fra:1 Mem:55.44M (Peak 71.89M) | Time:00:00.08 | Mem:9.38M, Peak:9.38M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:55.45M (Peak 71.89M) | Time:00:00.08 | Mem:9.38M, Peak:9.38M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:55.45M (Peak 71.89M) | Time:00:00.08 | Mem:9.38M, Peak:9.38M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 0/12
+Fra:1 Mem:167.15M (Peak 167.15M) | Time:00:00.43 | Remaining:00:03.89 | Mem:120.99M, Peak:120.99M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 1/12
+Fra:1 Mem:214.15M (Peak 284.65M) | Time:00:09.32 | Mem:120.99M, Peak:120.99M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 12/12
+Fra:1 Mem:214.15M (Peak 284.65M) | Time:00:09.32 | Mem:120.99M, Peak:120.99M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\print_ready\preview\01_closed.png'
+Time: 00:09.69 (Saving: 00:00.36)
+
+RENDERED 01_closed.png
+Fra:108 Mem:68.25M (Peak 68.25M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | R3_cell_loaded_M6
+Fra:108 Mem:68.25M (Peak 68.25M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_84_140
+Fra:108 Mem:68.29M (Peak 68.29M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_84_270
+Fra:108 Mem:68.32M (Peak 68.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_194_270
+Fra:108 Mem:68.36M (Peak 68.36M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_194_140
+Fra:108 Mem:68.37M (Peak 68.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_side_186
+Fra:108 Mem:68.39M (Peak 68.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_front
+Fra:108 Mem:68.42M (Peak 68.43M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_rear
+Fra:108 Mem:68.44M (Peak 68.44M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_80_44
+Fra:108 Mem:68.46M (Peak 68.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_80_284
+Fra:108 Mem:68.47M (Peak 68.47M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_198_284
+Fra:108 Mem:68.48M (Peak 68.48M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_84_140
+Fra:108 Mem:68.48M (Peak 68.48M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_140_-10
+Fra:108 Mem:68.51M (Peak 68.51M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_84_270
+Fra:108 Mem:68.52M (Peak 68.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_-10
+Fra:108 Mem:68.54M (Peak 68.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_10
+Fra:108 Mem:68.54M (Peak 68.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_194_140
+Fra:108 Mem:68.56M (Peak 68.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_140_-10
+Fra:108 Mem:68.56M (Peak 68.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_194_270
+Fra:108 Mem:68.56M (Peak 68.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_-10
+Fra:108 Mem:68.58M (Peak 68.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_10
+Fra:108 Mem:68.58M (Peak 68.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_100_110
+Fra:108 Mem:68.58M (Peak 68.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_100_250
+Fra:108 Mem:68.58M (Peak 68.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_178_110
+Fra:108 Mem:68.58M (Peak 68.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_178_250
+Fra:108 Mem:68.59M (Peak 68.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_limit_flag_58
+Fra:108 Mem:68.59M (Peak 68.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_flag_bridge_58
+Fra:108 Mem:68.61M (Peak 68.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_limit_flag_210
+Fra:108 Mem:68.61M (Peak 68.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slide_spacer_100
+Fra:108 Mem:68.61M (Peak 68.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_100
+Fra:108 Mem:68.61M (Peak 68.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_110
+Fra:108 Mem:68.67M (Peak 68.67M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_250
+Fra:108 Mem:68.68M (Peak 68.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slide_spacer_178
+Fra:108 Mem:68.71M (Peak 68.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_178
+Fra:108 Mem:68.71M (Peak 68.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_110
+Fra:108 Mem:68.75M (Peak 68.75M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_crossbar
+Fra:108 Mem:68.77M (Peak 68.77M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_250
+Fra:108 Mem:68.78M (Peak 68.78M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_29
+Fra:108 Mem:68.79M (Peak 68.79M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_229
+Fra:108 Mem:68.79M (Peak 68.79M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_37_185
+Fra:108 Mem:68.83M (Peak 68.83M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_224_185
+Fra:108 Mem:68.83M (Peak 68.83M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_224_300
+Fra:108 Mem:68.84M (Peak 68.84M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_M6_138.25
+Fra:108 Mem:68.84M (Peak 68.84M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_84_140
+Fra:108 Mem:68.85M (Peak 68.85M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_84_140
+Fra:108 Mem:68.86M (Peak 68.86M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_84_270
+Fra:108 Mem:68.86M (Peak 68.86M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_84_270
+Fra:108 Mem:68.87M (Peak 68.87M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_194_140
+Fra:108 Mem:68.89M (Peak 68.89M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_194_140
+Fra:108 Mem:68.89M (Peak 68.89M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_194_270
+Fra:108 Mem:68.90M (Peak 68.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7_200_rail_100
+Fra:108 Mem:68.97M (Peak 68.97M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_100
+Fra:108 Mem:68.99M (Peak 68.99M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_100_110
+Fra:108 Mem:68.99M (Peak 68.99M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_100_250
+Fra:108 Mem:69.00M (Peak 69.00M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_100_250
+Fra:108 Mem:69.02M (Peak 69.02M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7_200_rail_178
+Fra:108 Mem:69.02M (Peak 69.02M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_178
+Fra:108 Mem:69.04M (Peak 69.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_178_110
+Fra:108 Mem:69.04M (Peak 69.05M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_178_250
+Fra:108 Mem:69.10M (Peak 69.10M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_178_250
+Fra:108 Mem:69.11M (Peak 69.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_BODY
+Fra:108 Mem:69.12M (Peak 69.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rear_eye
+Fra:108 Mem:69.12M (Peak 69.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rod_eye
+Fra:108 Mem:69.13M (Peak 69.13M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_M3_pin_205
+Fra:108 Mem:69.14M (Peak 69.14M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_M3_pin_248
+Fra:108 Mem:69.15M (Peak 69.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_right
+Fra:108 Mem:69.16M (Peak 69.16M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_rear
+Fra:108 Mem:69.17M (Peak 69.17M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_CASE
+Fra:108 Mem:69.50M (Peak 69.50M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_SERVICE_PANEL
+Fra:108 Mem:69.58M (Peak 69.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_GUARD_DECK
+Fra:108 Mem:69.87M (Peak 69.87M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:108 Mem:70.11M (Peak 70.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:108 Mem:70.11M (Peak 70.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:108 Mem:70.32M (Peak 70.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:108 Mem:70.53M (Peak 70.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_DRIVE_WHEEL
+Fra:108 Mem:70.54M (Peak 70.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_DRIVE_COVER
+Fra:108 Mem:70.60M (Peak 70.60M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_01
+Fra:108 Mem:70.61M (Peak 70.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_02
+Fra:108 Mem:70.90M (Peak 70.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:108 Mem:70.90M (Peak 70.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:108 Mem:70.99M (Peak 70.99M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_05
+Fra:108 Mem:70.99M (Peak 70.99M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:108 Mem:71.26M (Peak 71.26M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_07
+Fra:108 Mem:71.32M (Peak 71.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_08
+Fra:108 Mem:71.43M (Peak 71.43M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:108 Mem:71.45M (Peak 71.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_10
+Fra:108 Mem:71.45M (Peak 71.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_11
+Fra:108 Mem:71.46M (Peak 71.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:108 Mem:71.46M (Peak 71.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_16
+Fra:108 Mem:71.46M (Peak 71.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:108 Mem:71.47M (Peak 71.47M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_19
+Fra:108 Mem:71.47M (Peak 71.47M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:108 Mem:71.47M (Peak 71.47M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_MITER_ENVELOPE
+Fra:108 Mem:71.48M (Peak 71.48M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_INPUT_MITER_ENVELOPE
+Fra:108 Mem:71.52M (Peak 71.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_STEEL_SHAFT
+Fra:108 Mem:71.53M (Peak 71.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_SHAFT_BUSHING
+Fra:108 Mem:71.54M (Peak 71.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_POLOLU_3046
+Fra:108 Mem:71.54M (Peak 71.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_D_SHAFT
+Fra:108 Mem:71.54M (Peak 71.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_00
+Fra:108 Mem:71.58M (Peak 71.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_01
+Fra:108 Mem:71.61M (Peak 71.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_02
+Fra:108 Mem:71.61M (Peak 71.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_03
+Fra:108 Mem:71.61M (Peak 71.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_05
+Fra:108 Mem:71.62M (Peak 71.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_06
+Fra:108 Mem:71.62M (Peak 71.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_07
+Fra:108 Mem:71.63M (Peak 71.63M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_08
+Fra:108 Mem:71.64M (Peak 71.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_09
+Fra:108 Mem:71.64M (Peak 71.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_10
+Fra:108 Mem:71.67M (Peak 71.67M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_11
+Fra:108 Mem:71.67M (Peak 71.67M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_12
+Fra:108 Mem:71.68M (Peak 71.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_14
+Fra:108 Mem:71.69M (Peak 71.69M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_16
+Fra:108 Mem:71.70M (Peak 71.70M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_17
+Fra:108 Mem:71.70M (Peak 71.70M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_19
+Fra:108 Mem:71.71M (Peak 71.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_20
+Fra:108 Mem:71.72M (Peak 71.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_INPUT_MITER_ENVELOPE
+Fra:108 Mem:71.72M (Peak 71.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_OUTPUT_STEEL_SHAFT
+Fra:108 Mem:71.72M (Peak 71.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_BRASS_REDUCER
+Fra:108 Mem:71.72M (Peak 71.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_SHAFT_BUSHING
+Fra:108 Mem:71.74M (Peak 71.74M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_POLOLU_3046
+Fra:108 Mem:71.74M (Peak 71.74M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_D_SHAFT
+Fra:108 Mem:71.89M (Peak 71.89M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Initializing
+Fra:108 Mem:52.28M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Waiting for render to start
+Fra:108 Mem:52.28M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene
+Fra:108 Mem:52.28M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Shaders
+Fra:108 Mem:52.28M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:108 Mem:52.37M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Procedurals
+Fra:108 Mem:52.37M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Background
+Fra:108 Mem:52.37M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera
+Fra:108 Mem:52.37M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes Flags
+Fra:108 Mem:52.37M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects
+Fra:108 Mem:52.37M (Peak 71.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:108 Mem:52.44M (Peak 71.89M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems
+Fra:108 Mem:52.44M (Peak 71.89M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:108 Mem:52.44M (Peak 71.89M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes
+Fra:108 Mem:52.44M (Peak 71.89M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:108 Mem:52.44M (Peak 71.89M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing attributes
+Fra:108 Mem:53.00M (Peak 71.89M) | Time:00:00.02 | Mem:0.08M, Peak:0.08M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.02 | Mem:0.60M, Peak:0.60M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P10_drive_wheel_cover_template 6/5 | Building BVH
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.02 | Mem:0.66M, Peak:0.66M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P10_drive_wheel_cover_template 6/5 | Building BVH 0%
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.02 | Mem:0.66M, Peak:0.66M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P07_leading_slat_template 2/5 | Building BVH
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.02 | Mem:0.66M, Peak:0.66M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P06_hinged_slat_template 3/5 | Building BVH
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.02 | Mem:0.66M, Peak:0.66M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 5/5 | Building BVH
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.02 | Mem:1.98M, Peak:2.36M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.02 | Mem:1.98M, Peak:2.36M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building BVH
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.03 | Mem:6.83M, Peak:9.02M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:108 Mem:52.97M (Peak 71.89M) | Time:00:00.03 | Mem:6.83M, Peak:9.02M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing normals
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:6.83M, Peak:9.02M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.28M, Peak:9.28M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects Flags
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.28M, Peak:9.28M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Primitive Offsets
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.29M, Peak:9.29M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Images
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.29M, Peak:9.29M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera Volume
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.29M, Peak:9.29M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights | Computing tree
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Integrator
+Fra:108 Mem:55.43M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Film
+Fra:108 Mem:55.44M (Peak 71.89M) | Time:00:00.03 | Mem:9.29M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:55.44M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Baking
+Fra:108 Mem:55.44M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Device | Writing constant memory
+Fra:108 Mem:55.45M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:108 Mem:55.45M (Peak 71.89M) | Time:00:00.03 | Mem:9.37M, Peak:9.37M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 0/12
+Fra:108 Mem:167.15M (Peak 167.15M) | Time:00:00.33 | Remaining:00:03.30 | Mem:120.99M, Peak:120.99M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 1/12
+Fra:108 Mem:214.15M (Peak 284.65M) | Time:00:08.67 | Mem:120.99M, Peak:120.99M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 12/12
+Fra:108 Mem:214.15M (Peak 284.65M) | Time:00:08.67 | Mem:120.99M, Peak:120.99M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\print_ready\preview\02_open_lift_up.png'
+Time: 00:08.85 (Saving: 00:00.16)
+
+RENDERED 02_open_lift_up.png
+Fra:1 Mem:68.59M (Peak 68.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | R3_cell_loaded_M6
+Fra:1 Mem:68.59M (Peak 68.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | R3_single_weighing_tray
+Fra:1 Mem:68.60M (Peak 68.60M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_194_140
+Fra:1 Mem:68.64M (Peak 68.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_194_270
+Fra:1 Mem:68.66M (Peak 68.66M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_fixed_mount
+Fra:1 Mem:68.69M (Peak 68.69M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_side_76
+Fra:1 Mem:68.71M (Peak 68.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_side_186
+Fra:1 Mem:68.73M (Peak 68.73M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_front
+Fra:1 Mem:68.77M (Peak 68.77M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_pedestal
+Fra:1 Mem:68.80M (Peak 68.80M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_80_44
+Fra:1 Mem:68.83M (Peak 68.83M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_80_284
+Fra:1 Mem:68.85M (Peak 68.85M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_198_284
+Fra:1 Mem:68.85M (Peak 68.85M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_140_-10
+Fra:1 Mem:68.86M (Peak 68.86M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_140_10
+Fra:1 Mem:68.87M (Peak 68.87M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_84_270
+Fra:1 Mem:68.87M (Peak 68.87M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_-10
+Fra:1 Mem:68.88M (Peak 68.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_10
+Fra:1 Mem:68.88M (Peak 68.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_194_140
+Fra:1 Mem:68.89M (Peak 68.89M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_140_-10
+Fra:1 Mem:68.90M (Peak 68.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_194_270
+Fra:1 Mem:68.90M (Peak 68.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_-10
+Fra:1 Mem:68.91M (Peak 68.91M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_10
+Fra:1 Mem:68.91M (Peak 68.91M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_100_110
+Fra:1 Mem:68.91M (Peak 68.91M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_178_110
+Fra:1 Mem:68.93M (Peak 68.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_178_250
+Fra:1 Mem:68.93M (Peak 68.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_limit_flag_58
+Fra:1 Mem:68.94M (Peak 68.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_flag_bridge_58
+Fra:1 Mem:68.94M (Peak 68.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_limit_flag_210
+Fra:1 Mem:68.95M (Peak 68.95M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_flag_bridge_210
+Fra:1 Mem:68.95M (Peak 68.95M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slide_spacer_100
+Fra:1 Mem:68.97M (Peak 68.97M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_100
+Fra:1 Mem:68.97M (Peak 68.97M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_110
+Fra:1 Mem:68.99M (Peak 68.99M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_250
+Fra:1 Mem:69.03M (Peak 69.03M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_178
+Fra:1 Mem:69.04M (Peak 69.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_110
+Fra:1 Mem:69.06M (Peak 69.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_250
+Fra:1 Mem:69.06M (Peak 69.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_crossbar
+Fra:1 Mem:69.09M (Peak 69.09M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_output_link
+Fra:1 Mem:69.09M (Peak 69.09M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_29
+Fra:1 Mem:69.10M (Peak 69.10M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_229
+Fra:1 Mem:69.11M (Peak 69.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_37_185
+Fra:1 Mem:69.11M (Peak 69.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_37_300
+Fra:1 Mem:69.13M (Peak 69.13M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_224_185
+Fra:1 Mem:69.15M (Peak 69.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_224_300
+Fra:1 Mem:69.15M (Peak 69.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_M6_123.25
+Fra:1 Mem:69.15M (Peak 69.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_84_140
+Fra:1 Mem:69.16M (Peak 69.16M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_84_140
+Fra:1 Mem:69.18M (Peak 69.18M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_84_270
+Fra:1 Mem:69.19M (Peak 69.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_194_140
+Fra:1 Mem:69.20M (Peak 69.20M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_194_270
+Fra:1 Mem:69.21M (Peak 69.21M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_194_270
+Fra:1 Mem:69.22M (Peak 69.22M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7_200_rail_100
+Fra:1 Mem:69.22M (Peak 69.22M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_100
+Fra:1 Mem:69.29M (Peak 69.29M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_100_110
+Fra:1 Mem:69.30M (Peak 69.30M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_100_250
+Fra:1 Mem:69.32M (Peak 69.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_100_250
+Fra:1 Mem:69.33M (Peak 69.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_178
+Fra:1 Mem:69.34M (Peak 69.34M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_178_110
+Fra:1 Mem:69.34M (Peak 69.34M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_178_250
+Fra:1 Mem:69.34M (Peak 69.34M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_178_250
+Fra:1 Mem:69.39M (Peak 69.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_BODY
+Fra:1 Mem:69.41M (Peak 69.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rod_eye
+Fra:1 Mem:69.43M (Peak 69.43M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_M3_pin_248
+Fra:1 Mem:69.49M (Peak 69.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_left
+Fra:1 Mem:69.51M (Peak 69.51M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_right
+Fra:1 Mem:69.52M (Peak 69.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_front
+Fra:1 Mem:69.52M (Peak 69.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_CASE
+Fra:1 Mem:69.52M (Peak 69.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:1 Mem:69.64M (Peak 69.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:69.64M (Peak 69.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:70.37M (Peak 70.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:1 Mem:70.50M (Peak 70.50M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_DRIVE_WHEEL
+Fra:1 Mem:70.88M (Peak 70.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:70.89M (Peak 70.89M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_01
+Fra:1 Mem:70.92M (Peak 70.92M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:1 Mem:71.09M (Peak 71.09M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:1 Mem:71.13M (Peak 71.13M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_05
+Fra:1 Mem:71.14M (Peak 71.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:1 Mem:71.14M (Peak 71.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_07
+Fra:1 Mem:71.15M (Peak 71.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_08
+Fra:1 Mem:71.15M (Peak 71.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:1 Mem:71.15M (Peak 71.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_10
+Fra:1 Mem:71.19M (Peak 71.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_12
+Fra:1 Mem:71.16M (Peak 71.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_14
+Fra:1 Mem:71.30M (Peak 71.30M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_17
+Fra:1 Mem:71.31M (Peak 71.31M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_BRASS_REDUCER
+Fra:1 Mem:71.31M (Peak 71.31M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:1 Mem:71.32M (Peak 71.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_19
+Fra:1 Mem:71.32M (Peak 71.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:1 Mem:71.33M (Peak 71.33M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:71.33M (Peak 71.33M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_STEEL_SHAFT
+Fra:1 Mem:71.41M (Peak 71.41M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_POLOLU_3046
+Fra:1 Mem:71.39M (Peak 71.41M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_D_SHAFT
+Fra:1 Mem:71.40M (Peak 71.41M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_BRASS_REDUCER
+Fra:1 Mem:71.46M (Peak 71.46M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_POLOLU_3046
+Fra:1 Mem:71.46M (Peak 71.46M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_SHAFT_BUSHING
+Fra:1 Mem:71.48M (Peak 71.48M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_OUTPUT_STEEL_SHAFT
+Fra:1 Mem:71.49M (Peak 71.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_INPUT_MITER_ENVELOPE
+Fra:1 Mem:71.53M (Peak 71.53M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:71.56M (Peak 71.56M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_00
+Fra:1 Mem:71.60M (Peak 71.60M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_20
+Fra:1 Mem:71.61M (Peak 71.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_01
+Fra:1 Mem:71.61M (Peak 71.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_19
+Fra:1 Mem:71.62M (Peak 71.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_04
+Fra:1 Mem:71.62M (Peak 71.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_18
+Fra:1 Mem:71.63M (Peak 71.63M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_06
+Fra:1 Mem:71.71M (Peak 71.71M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_08
+Fra:1 Mem:71.72M (Peak 71.72M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_09
+Fra:1 Mem:71.77M (Peak 71.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_10
+Fra:1 Mem:71.77M (Peak 71.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_11
+Fra:1 Mem:71.78M (Peak 71.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_12
+Fra:1 Mem:71.79M (Peak 71.79M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_16
+Fra:1 Mem:71.80M (Peak 71.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_15
+Fra:1 Mem:71.80M (Peak 71.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_14
+Fra:1 Mem:71.82M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Initializing
+Fra:1 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Waiting for render to start
+Fra:1 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene
+Fra:1 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Shaders
+Fra:1 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Procedurals
+Fra:1 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Background
+Fra:1 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera
+Fra:1 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects
+Fra:1 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems
+Fra:1 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes
+Fra:1 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:52.95M (Peak 71.82M) | Time:00:00.02 | Mem:0.08M, Peak:0.08M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.47M, Peak:0.47M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 5/4 | Building BVH
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.70M, Peak:0.70M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 5/4 | Building BVH 0%
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.70M, Peak:0.70M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P08_guide_roller_template 4/4 | Building BVH
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.70M, Peak:0.70M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P07_leading_slat_template 2/4 | Building BVH
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:1.73M, Peak:2.13M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:1.73M, Peak:2.13M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.03 | Mem:5.19M, Peak:6.75M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:52.93M (Peak 71.82M) | Time:00:00.03 | Mem:5.19M, Peak:6.75M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:5.19M, Peak:6.75M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.05M, Peak:7.05M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects Flags
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.05M, Peak:7.05M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.06M, Peak:7.06M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Images
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.06M, Peak:7.06M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera Volume
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.06M, Peak:7.06M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Integrator
+Fra:1 Mem:54.79M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Film
+Fra:1 Mem:54.80M (Peak 71.82M) | Time:00:00.03 | Mem:7.06M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:54.80M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Baking
+Fra:1 Mem:54.80M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:54.80M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:54.80M (Peak 71.82M) | Time:00:00.03 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 0/12
+Fra:1 Mem:166.51M (Peak 166.51M) | Time:00:00.49 | Remaining:00:05.09 | Mem:118.76M, Peak:118.76M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 1/12
+Fra:1 Mem:213.51M (Peak 284.01M) | Time:00:12.04 | Mem:118.76M, Peak:118.76M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 12/12
+Fra:1 Mem:213.51M (Peak 284.01M) | Time:00:12.04 | Mem:118.76M, Peak:118.76M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\print_ready\preview\03_cutaway_closed.png'
+Time: 00:12.21 (Saving: 00:00.16)
+
+RENDERED 03_cutaway_closed.png
+Fra:108 Mem:69.06M (Peak 69.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | R3_cell_loaded_M6
+Fra:108 Mem:69.06M (Peak 69.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | R3_cell_loaded_M6.001
+Fra:108 Mem:69.07M (Peak 69.07M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | R3_cell_loaded_spacer
+Fra:108 Mem:69.08M (Peak 69.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_84_140
+Fra:108 Mem:69.13M (Peak 69.13M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_84_270
+Fra:108 Mem:69.16M (Peak 69.16M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_shaft_socket_194_270
+Fra:108 Mem:69.19M (Peak 69.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_side_186
+Fra:108 Mem:69.22M (Peak 69.22M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cradle_rear
+Fra:108 Mem:69.23M (Peak 69.23M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_pedestal
+Fra:108 Mem:69.25M (Peak 69.25M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_80_44
+Fra:108 Mem:69.25M (Peak 69.25M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_198_44
+Fra:108 Mem:69.29M (Peak 69.29M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_overload_stop_198_284
+Fra:108 Mem:69.29M (Peak 69.29M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_84_140
+Fra:108 Mem:69.32M (Peak 69.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_140_-10
+Fra:108 Mem:69.32M (Peak 69.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_140_10
+Fra:108 Mem:69.32M (Peak 69.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_-10
+Fra:108 Mem:69.33M (Peak 69.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_84_270_10
+Fra:108 Mem:69.34M (Peak 69.34M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bearing_holder_194_140
+Fra:108 Mem:69.36M (Peak 69.36M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_140_-10
+Fra:108 Mem:69.36M (Peak 69.36M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_-10
+Fra:108 Mem:69.37M (Peak 69.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_bushing_tab_194_270_10
+Fra:108 Mem:69.37M (Peak 69.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_100_110
+Fra:108 Mem:69.37M (Peak 69.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_178_110
+Fra:108 Mem:69.37M (Peak 69.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_bracket_178_250
+Fra:108 Mem:69.39M (Peak 69.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_limit_flag_58
+Fra:108 Mem:69.40M (Peak 69.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_flag_bridge_58
+Fra:108 Mem:69.40M (Peak 69.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_flag_bridge_210
+Fra:108 Mem:69.41M (Peak 69.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slide_spacer_100
+Fra:108 Mem:69.44M (Peak 69.44M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_100
+Fra:108 Mem:69.44M (Peak 69.44M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_110
+Fra:108 Mem:69.45M (Peak 69.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_100_250
+Fra:108 Mem:69.45M (Peak 69.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slide_spacer_178
+Fra:108 Mem:69.45M (Peak 69.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_bar_178
+Fra:108 Mem:69.49M (Peak 69.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_110
+Fra:108 Mem:69.49M (Peak 69.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_POM_ramp_178_250
+Fra:108 Mem:69.52M (Peak 69.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_slider_crossbar
+Fra:108 Mem:69.53M (Peak 69.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_output_link
+Fra:108 Mem:69.53M (Peak 69.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_29
+Fra:108 Mem:69.53M (Peak 69.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_panel_M3_229
+Fra:108 Mem:69.58M (Peak 69.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_37_185
+Fra:108 Mem:69.60M (Peak 69.60M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_37_300
+Fra:108 Mem:69.60M (Peak 69.60M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_deck_M3_224_300
+Fra:108 Mem:69.62M (Peak 69.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_M6_123.25
+Fra:108 Mem:69.65M (Peak 69.65M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_cell_fixed_M6_138.25
+Fra:108 Mem:69.65M (Peak 69.65M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_84_140
+Fra:108 Mem:69.65M (Peak 69.65M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_84_140
+Fra:108 Mem:69.66M (Peak 69.66M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_84_270
+Fra:108 Mem:69.67M (Peak 69.67M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_84_270
+Fra:108 Mem:69.68M (Peak 69.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_194_140
+Fra:108 Mem:69.68M (Peak 69.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_6mm_shaft_194_270
+Fra:108 Mem:69.69M (Peak 69.69M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_LM6UU_194_270
+Fra:108 Mem:69.70M (Peak 69.70M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7_200_rail_100
+Fra:108 Mem:69.71M (Peak 69.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_100
+Fra:108 Mem:69.72M (Peak 69.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_100_110
+Fra:108 Mem:69.72M (Peak 69.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_100_250
+Fra:108 Mem:69.74M (Peak 69.74M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7_200_rail_178
+Fra:108 Mem:69.86M (Peak 69.86M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_MGN7C_178
+Fra:108 Mem:69.88M (Peak 69.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_178_110
+Fra:108 Mem:69.89M (Peak 69.89M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_178_110
+Fra:108 Mem:69.90M (Peak 69.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_623ZZ_178_250
+Fra:108 Mem:69.91M (Peak 69.91M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_roller_shoulder_M3_178_250
+Fra:108 Mem:69.92M (Peak 69.92M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_BODY
+Fra:108 Mem:69.93M (Peak 69.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rear_eye
+Fra:108 Mem:69.93M (Peak 69.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_rod
+Fra:108 Mem:69.94M (Peak 69.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_PQ12_M3_pin_248
+Fra:108 Mem:69.94M (Peak 69.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_left
+Fra:108 Mem:69.96M (Peak 69.96M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_right
+Fra:108 Mem:69.97M (Peak 69.97M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | L_moving_skirt_front
+Fra:108 Mem:69.97M (Peak 69.97M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:108 Mem:70.11M (Peak 70.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:108 Mem:70.52M (Peak 70.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:108 Mem:71.02M (Peak 71.02M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:108 Mem:71.04M (Peak 71.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_DRIVE_WHEEL
+Fra:108 Mem:71.34M (Peak 71.34M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_00
+Fra:108 Mem:71.35M (Peak 71.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_01
+Fra:108 Mem:71.35M (Peak 71.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_02
+Fra:108 Mem:71.36M (Peak 71.36M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:108 Mem:71.36M (Peak 71.36M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:108 Mem:71.36M (Peak 71.36M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_05
+Fra:108 Mem:71.36M (Peak 71.36M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_08
+Fra:108 Mem:71.37M (Peak 71.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:108 Mem:71.38M (Peak 71.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_14
+Fra:108 Mem:71.38M (Peak 71.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:108 Mem:71.39M (Peak 71.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:108 Mem:71.40M (Peak 71.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_16
+Fra:108 Mem:71.40M (Peak 71.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:108 Mem:71.41M (Peak 71.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_MITER_ENVELOPE
+Fra:108 Mem:71.41M (Peak 71.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_OUTPUT_STEEL_SHAFT
+Fra:108 Mem:71.46M (Peak 71.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_SHAFT_BUSHING
+Fra:108 Mem:71.48M (Peak 71.48M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_POLOLU_3046
+Fra:108 Mem:71.48M (Peak 71.48M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_left_MOTOR_BRASS_REDUCER
+Fra:108 Mem:71.52M (Peak 71.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_00
+Fra:108 Mem:71.53M (Peak 71.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_01
+Fra:108 Mem:71.53M (Peak 71.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_03
+Fra:108 Mem:71.54M (Peak 71.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_04
+Fra:108 Mem:71.54M (Peak 71.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_05
+Fra:108 Mem:71.59M (Peak 71.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_06
+Fra:108 Mem:71.59M (Peak 71.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_07
+Fra:108 Mem:71.60M (Peak 71.60M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_09
+Fra:108 Mem:71.60M (Peak 71.60M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_10
+Fra:108 Mem:71.61M (Peak 71.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_11
+Fra:108 Mem:71.61M (Peak 71.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_12
+Fra:108 Mem:71.62M (Peak 71.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_14
+Fra:108 Mem:71.62M (Peak 71.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_15
+Fra:108 Mem:71.62M (Peak 71.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_16
+Fra:108 Mem:71.63M (Peak 71.63M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_17
+Fra:108 Mem:71.63M (Peak 71.63M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_18
+Fra:108 Mem:71.63M (Peak 71.63M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Rim
+Fra:108 Mem:71.64M (Peak 71.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_STEEL_PIN_20
+Fra:108 Mem:71.64M (Peak 71.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Fill
+Fra:108 Mem:71.64M (Peak 71.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_OUTPUT_MITER_ENVELOPE
+Fra:108 Mem:71.68M (Peak 71.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_INPUT_MITER_ENVELOPE
+Fra:108 Mem:71.69M (Peak 71.69M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_OUTPUT_STEEL_SHAFT
+Fra:108 Mem:71.73M (Peak 71.73M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_SHAFT_BUSHING
+Fra:108 Mem:71.76M (Peak 71.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_POLOLU_3046
+Fra:108 Mem:71.76M (Peak 71.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | S_right_MOTOR_BRASS_REDUCER
+Fra:108 Mem:71.76M (Peak 71.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Synchronizing object | Key
+Fra:108 Mem:71.82M (Peak 71.82M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Initializing
+Fra:108 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Waiting for render to start
+Fra:108 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene
+Fra:108 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Shaders
+Fra:108 Mem:52.37M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:108 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Procedurals
+Fra:108 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Background
+Fra:108 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera
+Fra:108 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes Flags
+Fra:108 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects
+Fra:108 Mem:52.45M (Peak 71.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:108 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems
+Fra:108 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:108 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Meshes
+Fra:108 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:108 Mem:52.52M (Peak 71.82M) | Time:00:00.02 | Mem:0.07M, Peak:0.07M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing attributes
+Fra:108 Mem:52.95M (Peak 71.82M) | Time:00:00.02 | Mem:0.08M, Peak:0.08M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.47M, Peak:0.47M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 5/4 | Building BVH
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.70M, Peak:0.70M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 5/4 | Building BVH 0%
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.70M, Peak:0.70M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P08_guide_roller_template 4/4 | Building BVH
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:0.70M, Peak:0.70M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Geometry BVH P07_leading_slat_template 2/4 | Building BVH
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:1.73M, Peak:2.22M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:1.73M, Peak:2.22M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Building BVH
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:5.19M, Peak:6.75M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:108 Mem:52.93M (Peak 71.82M) | Time:00:00.02 | Mem:5.19M, Peak:6.75M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Computing normals
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:5.19M, Peak:6.75M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.05M, Peak:7.05M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Objects Flags
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.05M, Peak:7.05M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Primitive Offsets
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.05M, Peak:7.05M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Images
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.05M, Peak:7.05M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Camera Volume
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.05M, Peak:7.05M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lights | Computing tree
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Integrator
+Fra:108 Mem:54.79M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Film
+Fra:108 Mem:54.80M (Peak 71.82M) | Time:00:00.02 | Mem:7.06M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:54.80M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Baking
+Fra:108 Mem:54.80M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Updating Device | Writing constant memory
+Fra:108 Mem:54.80M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:108 Mem:54.80M (Peak 71.82M) | Time:00:00.02 | Mem:7.14M, Peak:7.14M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 0/12
+Fra:108 Mem:166.51M (Peak 166.51M) | Time:00:00.58 | Remaining:00:06.09 | Mem:118.76M, Peak:118.76M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 1/12
+Fra:108 Mem:213.51M (Peak 284.01M) | Time:00:15.08 | Mem:118.76M, Peak:118.76M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Sample 12/12
+Fra:108 Mem:213.51M (Peak 284.01M) | Time:00:15.08 | Mem:118.76M, Peak:118.76M | R3_LIFT_INTERNAL_DUAL_SHUTTERS, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\print_ready\preview\04_cutaway_stored.png'
+Time: 00:15.24 (Saving: 00:00.15)
+
+RENDERED 04_cutaway_stored.png
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\001.png'
+Time: 00:01.66 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\016.png'
+Time: 00:00.22 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\024.png'
+Time: 00:00.22 (Saving: 00:00.05)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\032.png'
+Time: 00:00.21 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\040.png'
+Time: 00:00.20 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\048.png'
+Time: 00:00.20 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\056.png'
+Time: 00:00.19 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\064.png'
+Time: 00:00.20 (Saving: 00:00.05)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\072.png'
+Time: 00:00.19 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\090.png'
+Time: 00:00.19 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\108.png'
+Time: 00:00.19 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\132.png'
+Time: 00:00.20 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\150.png'
+Time: 00:00.19 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\168.png'
+Time: 00:00.19 (Saving: 00:00.05)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\192.png'
+Time: 00:00.19 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\200.png'
+Time: 00:00.19 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\208.png'
+Time: 00:00.20 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\216.png'
+Time: 00:00.21 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\224.png'
+Time: 00:00.22 (Saving: 00:00.05)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\232.png'
+Time: 00:00.21 (Saving: 00:00.04)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift_dual_slide_h140\preview\animation_frames\240.png'
+Time: 00:00.21 (Saving: 00:00.04)
+
+PREVIEWS_COMPLETE
+
+Blender quit

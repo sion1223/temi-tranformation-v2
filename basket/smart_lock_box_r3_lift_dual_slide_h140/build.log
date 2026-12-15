@@ -1,0 +1,17 @@
+EXPORTED P01 1 [255.0, 324.0, 140.0]
+EXPORTED P02 1 [215.0, 57.5, 19.0]
+EXPORTED P03 1 [202.0, 292.0, 3.0]
+EXPORTED P04 1 [248.7, 133.85, 13.5]
+EXPORTED P05 1 [255.0, 133.85, 2.0]
+EXPORTED P06 38 [9.8, 304.0, 5.3]
+EXPORTED P07 2 [10.0, 304.0, 5.3]
+EXPORTED P08 84 [3.4, 3.4, 2.5]
+EXPORTED P09 2 [24.689, 24.689, 3.5]
+EXPORTED P10 2 [34.0, 34.0, 1.5]
+Info: Saved as "r3_lift_dual_internal_slide.blend"
+Info: Saved as "printed_parts_only.blend"
+BUILD_COMPLETE 10 STL types 133 printed pieces
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_lift\smart_lock_box_r3_lift.blend"
+
+Blender quit

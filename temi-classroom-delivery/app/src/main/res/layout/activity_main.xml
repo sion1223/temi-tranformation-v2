@@ -288,6 +288,13 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/setting_auto_roam" />
 
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchFollowPerson"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/setting_follow_person" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -342,6 +349,28 @@
                     android:importantForAutofill="no"
                     android:inputType="textPassword" />
             </LinearLayout>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchRangeGuard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/setting_range_guard" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchFrontSonarOnScreen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/setting_front_sonar_on_screen" />
+
+            <TextView
+                android:id="@+id/tvRangeStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/range_status_off"
+                android:textColor="@color/text_secondary" />
 
             <Button
                 android:id="@+id/btnSaveFeatureSettings"
@@ -632,6 +661,22 @@
                 android:text="@string/basket_unlock"
                 android:textSize="15sp"
                 android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnBasketManualOpen"
+                android:layout_width="wrap_content"
+                android:layout_height="54dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/basket_manual_open"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnBasketManualLock"
+                android:layout_width="wrap_content"
+                android:layout_height="54dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/basket_manual_lock"
+                android:textSize="15sp" />
 
             <Button
                 android:id="@+id/btnBasketSafeLock"

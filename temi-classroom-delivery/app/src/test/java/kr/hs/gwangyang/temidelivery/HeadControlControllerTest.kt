@@ -253,4 +253,61 @@ class HeadControlControllerTest {
         f.tickAt(15_000)
         assertEquals(1, f.tiltCount())
     }
+    @Test fun `navigation does not move the screen unless the front sensor is on it`() {
+        val f = Fixture()
+        f.robot.data = f.robot.data.copy(angle = 20)
+        f.controller.setNavigating(true)
+        f.tickAt(5_000)
+        assertEquals(0, f.tiltCount())
+    }
+
+    @Test fun `screen is held level while navigating with the front sensor on it`() {
+        val f = Fixture(FeatureSettings(frontSonarOnScreen = true))
+        f.robot.data = f.robot.data.copy(angle = 20)
+        // None of these may keep a new trip from looking ahead.
+        f.controller.pauseAfterStop()
+        f.controller.setForeground(false)
+        f.controller.setPaused(HEAD_PAUSE_HOME_BASE, true)
+        f.controller.setPaused(HEAD_PAUSE_PERSON_CAMERA, true)
+
+        f.controller.setNavigating(true)
+
+        assertEquals(listOf("tilt:0"), f.robot.commands)
+        assertFalse(f.settings.headAngleHoldEnabled)
+        f.robot.data = f.robot.data.copy(angle = 1)
+        f.tickAt(1_000)
+        assertTrue(f.controller.state.value.status.contains("0° 고정"))
+
+        f.controller.setNavigating(false)
+        f.robot.data = f.robot.data.copy(angle = 20)
+        f.tickAt(10_000)
+        assertEquals(1, f.tiltCount())
+    }
+
+    @Test fun `level hold waits during emergency stop and when the robot is lifted`() {
+        val f = Fixture(FeatureSettings(frontSonarOnScreen = true))
+        f.robot.data = f.robot.data.copy(angle = 20)
+        f.emergency = true
+        f.controller.setNavigating(true)
+        f.emergency = false
+        f.controller.setPaused("로봇 들림", true)
+        f.tickAt(5_000)
+        assertEquals(0, f.tiltCount())
+        f.controller.setPaused("로봇 들림", false)
+        f.tickAt(6_000)
+        assertEquals(1, f.tiltCount())
+    }
+
+    @Test fun `level hold gives up after repeated misses and retries on the next trip`() {
+        val f = Fixture(FeatureSettings(frontSonarOnScreen = true))
+        f.robot.data = f.robot.data.copy(angle = 20)
+        f.controller.setNavigating(true)
+        for (t in 1..20) f.tickAt(t * 1_000L)
+        assertEquals(4, f.tiltCount())
+        assertTrue(f.controller.state.value.status.contains("맞추지 못해"))
+
+        f.controller.setNavigating(false)
+        f.controller.setNavigating(true)
+        assertEquals(5, f.tiltCount())
+    }
 }

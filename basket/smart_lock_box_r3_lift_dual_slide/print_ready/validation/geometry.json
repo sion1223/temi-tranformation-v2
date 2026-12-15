@@ -1,0 +1,2366 @@
+{
+  "pass": true,
+  "stl_types": 10,
+  "printed_piece_count": 145,
+  "animation_frames_checked": 240,
+  "solid_collision_frames_checked": [
+    1,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    90,
+    108,
+    132,
+    150,
+    168,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240
+  ],
+  "solid_intersection_threshold_mm3": 0.01,
+  "source_sha256_unchanged": true,
+  "original_lift_poses_preserved": 20,
+  "max_hinge_pitch_error_mm": 1.2523315717771766e-13,
+  "minimum_drive_rollers_engaged": 3,
+  "minimum_shutter_z_mm": 29.92789602279663,
+  "errors": [],
+  "unexpected_solid_intersections": {},
+  "samples": [
+    {
+      "frame": 1,
+      "side": "left",
+      "feed_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.49999941662196,
+          139.88260793685933
+        ],
+        [
+          130.45003332776588,
+          312.5000001835878,
+          166.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 1,
+      "side": "right",
+      "feed_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          131.0499939918518,
+          11.5,
+          139.88260793685913
+        ],
+        [
+          252.49111075897255,
+          312.5,
+          166.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 44,
+      "side": "left",
+      "feed_mm": 55.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.4999994212194,
+          84.87162923812885
+        ],
+        [
+          75.45002569837135,
+          312.5000001835878,
+          166.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 44,
+      "side": "right",
+      "feed_mm": 55.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          186.0499939918518,
+          11.5,
+          84.87162923812866
+        ],
+        [
+          252.49111075897255,
+          312.5,
+          166.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 72,
+      "side": "left",
+      "feed_mm": 110.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.499999429490629,
+          29.92789602279682
+        ],
+        [
+          20.469880506872194,
+          312.50000003915636,
+          165.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 72,
+      "side": "right",
+      "feed_mm": 110.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          241.03015104666193,
+          11.5,
+          29.92789602279663
+        ],
+        [
+          252.49111075897255,
+          312.5,
+          165.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 108,
+      "side": "left",
+      "feed_mm": 110.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.499999429490629,
+          29.92789602279682
+        ],
+        [
+          20.469880506872194,
+          312.50000003915636,
+          165.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 108,
+      "side": "right",
+      "feed_mm": 110.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          241.03015104666193,
+          11.5,
+          29.92789602279663
+        ],
+        [
+          252.49111075897255,
+          312.5,
+          165.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 168,
+      "side": "left",
+      "feed_mm": 110.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.499999429490629,
+          29.92789602279682
+        ],
+        [
+          20.469880506872194,
+          312.50000003915636,
+          165.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 168,
+      "side": "right",
+      "feed_mm": 110.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          241.03015104666193,
+          11.5,
+          29.92789602279663
+        ],
+        [
+          252.49111075897255,
+          312.5,
+          165.56979889761175
+        ]
+      ]
+    },
+    {
+      "frame": 216,
+      "side": "left",
+      "feed_mm": 55.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.4999994212194,
+          84.87162923812885
+        ],
+        [
+          75.45002569837135,
+          312.5000001835878,
+          166.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 216,
+      "side": "right",
+      "feed_mm": 55.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          186.0499939918518,
+          11.5,
+          84.87162923812866
+        ],
+        [
+          252.49111075897255,
+          312.5,
+          166.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 240,
+      "side": "left",
+      "feed_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          9.008890699376787,
+          11.49999941662196,
+          139.88260793685933
+        ],
+        [
+          130.45003332776588,
+          312.5000001835878,
+          166.40000009536743
+        ]
+      ]
+    },
+    {
+      "frame": 240,
+      "side": "right",
+      "feed_mm": 0.0,
+      "engaged_rollers": 3,
+      "bounds_mm": [
+        [
+          131.0499939918518,
+          11.5,
+          139.88260793685913
+        ],
+        [
+          252.49111075897255,
+          312.5,
+          166.40000009536743
+        ]
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "name": "R3_cell_loaded_M6",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "R3_cell_loaded_M6.001",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "R3_single_weighing_tray",
+      "kind": "sheet_fabrication",
+      "print_id": null,
+      "vertices": 268,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "R3_L6D_3kg_envelope",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 274,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "R3_cell_loaded_spacer",
+      "kind": "metal_fabrication",
+      "print_id": null,
+      "vertices": 136,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_shaft_socket_84_140",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 350,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_shaft_socket_84_270",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 350,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_shaft_socket_194_140",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 350,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_shaft_socket_194_270",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 350,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_fixed_mount",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 212,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_cradle_side_76",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 138,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_cradle_side_186",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 138,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_cradle_front",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 140,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_cradle_rear",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_cell_fixed_pedestal",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 138,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_overload_stop_80_44",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_overload_stop_80_284",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_overload_stop_198_44",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_overload_stop_198_284",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bearing_holder_84_140",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_84_140_-10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_84_140_10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bearing_holder_84_270",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_84_270_-10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_84_270_10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bearing_holder_194_140",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_194_140_-10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_194_140_10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bearing_holder_194_270",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_194_270_-10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_bushing_tab_194_270_10",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_bracket_100_110",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 72,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_bracket_100_250",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 72,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_bracket_178_110",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 72,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_bracket_178_250",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 72,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_limit_flag_58",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_flag_bridge_58",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_limit_flag_210",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_flag_bridge_210",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_slide_spacer_100",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 271,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_slider_bar_100",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 536,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_POM_ramp_100_110",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 136,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_POM_ramp_100_250",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 136,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_slide_spacer_178",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 271,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_slider_bar_178",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 536,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_POM_ramp_178_110",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 136,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_POM_ramp_178_250",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 136,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_slider_crossbar",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 136,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_output_link",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 72,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_link_clevis",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 144,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_panel_M3_29",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_panel_M3_229",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_deck_M3_37_185",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_deck_M3_37_300",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_deck_M3_224_185",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_deck_M3_224_300",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_cell_fixed_M6_123.25",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_cell_fixed_M6_138.25",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_6mm_shaft_84_140",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_LM6UU_84_140",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_6mm_shaft_84_270",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_LM6UU_84_270",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_6mm_shaft_194_140",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_LM6UU_194_140",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_6mm_shaft_194_270",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_LM6UU_194_270",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_MGN7_200_rail_100",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 860,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_MGN7C_100",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_623ZZ_100_110",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_shoulder_M3_100_110",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_623ZZ_100_250",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_shoulder_M3_100_250",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_MGN7_200_rail_178",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 860,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_MGN7C_178",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_623ZZ_178_110",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_shoulder_M3_178_110",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_623ZZ_178_250",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_roller_shoulder_M3_178_250",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_BODY",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_rear_eye",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_rod",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_rod_eye",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 128,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_M3_pin_205",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_PQ12_M3_pin_248",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 64,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_moving_skirt_left",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_moving_skirt_right",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 16,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_moving_skirt_front",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "L_moving_skirt_rear",
+      "kind": "custom",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_CASE",
+      "kind": "print",
+      "print_id": "P01",
+      "vertices": 8635,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_SERVICE_PANEL",
+      "kind": "print",
+      "print_id": "P02",
+      "vertices": 224,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_GUARD_DECK",
+      "kind": "print",
+      "print_id": "P03",
+      "vertices": 784,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_FRONT_RETAINER",
+      "kind": "print",
+      "print_id": "P04",
+      "vertices": 3120,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_REAR_RETAINER",
+      "kind": "print",
+      "print_id": "P05",
+      "vertices": 1839,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_00",
+      "kind": "print",
+      "print_id": "P07",
+      "vertices": 2657,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_01",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_02",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_03",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_04",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_05",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_06",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_07",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_08",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_09",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_10",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_11",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_12",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_13",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_14",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_15",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_16",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_17",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_18",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_19",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_20",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_LEFT_SLAT_21",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_00",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_00",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_01",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_01",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_02",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_02",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_03",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_03",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_04",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_04",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_05",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_05",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_06",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_06",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_07",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_07",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_08",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_08",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_09",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_09",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_10",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_10",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_11",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_11",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_12",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_12",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_13",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_13",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_14",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_14",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_15",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_15",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_16",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_16",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_17",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_17",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_18",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_18",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_19",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_19",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_20",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_20",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_21",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_21",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_front_ROLLER_22",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_rear_ROLLER_22",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_DRIVE_WHEEL",
+      "kind": "print",
+      "print_id": "P09",
+      "vertices": 3538,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_DRIVE_COVER",
+      "kind": "print",
+      "print_id": "P10",
+      "vertices": 896,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_00",
+      "kind": "print",
+      "print_id": "P07",
+      "vertices": 2657,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_01",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_02",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_03",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_04",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_05",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_06",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_07",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_08",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_09",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_10",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_11",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_12",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_13",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_14",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_15",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_16",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_17",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_18",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_19",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_20",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_RIGHT_SLAT_21",
+      "kind": "print",
+      "print_id": "P06",
+      "vertices": 2632,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_00",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_00",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_01",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_01",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_02",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_02",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_03",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_03",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_04",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_04",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_05",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_05",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_06",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_06",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_07",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_07",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_08",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_08",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_09",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_09",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_10",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_10",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_11",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_11",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_12",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_12",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_13",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_13",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_14",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_14",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_15",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_15",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_16",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_16",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_17",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_17",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_18",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_18",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_19",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_19",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_20",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_20",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_21",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_21",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_front_ROLLER_22",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_rear_ROLLER_22",
+      "kind": "print",
+      "print_id": "P08",
+      "vertices": 192,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_DRIVE_WHEEL",
+      "kind": "print",
+      "print_id": "P09",
+      "vertices": 3538,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_DRIVE_COVER",
+      "kind": "print",
+      "print_id": "P10",
+      "vertices": 896,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_00",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_01",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_02",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_03",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_04",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_05",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_06",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_07",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_08",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_09",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_10",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_11",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_12",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_13",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_14",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_15",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_16",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_17",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_18",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_19",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_20",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_21",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_STEEL_PIN_22",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_MOTOR_POLOLU_3046",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_left_MOTOR_D_SHAFT",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 74,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_00",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_01",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_02",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_03",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_04",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_05",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_06",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_07",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_08",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_09",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_10",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_11",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_12",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_13",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_14",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_15",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_16",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_17",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_18",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_19",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_20",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_21",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_STEEL_PIN_22",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 48,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_MOTOR_POLOLU_3046",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 8,
+      "watertight_for_solid_check": true
+    },
+    {
+      "name": "S_right_MOTOR_D_SHAFT",
+      "kind": "purchased_envelope",
+      "print_id": null,
+      "vertices": 74,
+      "watertight_for_solid_check": true
+    }
+  ],
+  "physical_tested": false,
+  "scope": "STL topology and nominal rigid geometry at sampled poses. Excludes print tolerance, flex, wear, friction, motor torque, fastener protrusion, wiring and powered controller validation. Inherited R3 lift contacts are not requalified."
+}

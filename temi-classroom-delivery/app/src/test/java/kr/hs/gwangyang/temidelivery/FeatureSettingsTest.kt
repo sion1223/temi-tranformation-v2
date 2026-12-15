@@ -20,18 +20,19 @@ class FeatureSettingsTest {
         assertFalse(settings.basketIntegrationEnabled)
         assertEquals("http://192.168.105.177", settings.basketBaseUrl)
         assertEquals("basket-01", settings.basketDeviceId)
-        assertEquals(VoiceActivationMode.TEMI_WAKE_WORD, settings.voiceActivationMode)
+        assertEquals(VoiceActivationMode.TAP_TO_TALK, settings.voiceActivationMode)
+        assertTrue(settings.followPersonEnabled)
         assertEquals(20_000L, MAX_VOICE_RECORDING_MILLIS)
     }
 
     @Test
-    fun `unknown persisted voice mode safely falls back to temi built in ASR`() {
+    fun `unknown or retired voice mode falls back to tapping the screen`() {
         assertEquals(
-            VoiceActivationMode.TEMI_WAKE_WORD,
+            VoiceActivationMode.TAP_TO_TALK,
             VoiceActivationMode.fromStoredValue("future-mode"),
         )
         assertEquals(
-            VoiceActivationMode.TEMI_WAKE_WORD,
+            VoiceActivationMode.TAP_TO_TALK,
             VoiceActivationMode.fromStoredValue("TEMI_WAKE_WORD"),
         )
     }

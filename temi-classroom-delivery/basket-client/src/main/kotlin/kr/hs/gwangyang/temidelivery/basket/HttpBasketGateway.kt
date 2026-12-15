@@ -90,6 +90,7 @@ class HttpBasketGateway(
                 .put("missionId", request.missionId.trim())
                 .put("stopId", request.stopId.trim())
                 .put("expectedQuantity", request.expectedQuantity)
+                .put("password", request.password)
                 .apply {
                     request.expectedWeightGrams?.let { put("expectedWeightGrams", it) }
                     request.weightToleranceGrams?.let { put("weightToleranceGrams", it) }
@@ -113,6 +114,21 @@ class HttpBasketGateway(
             fields = JSONObject().put("reason", reason.trim()),
         )
     }
+
+    override suspend fun manualUnlock(password: String): Result<Unit> {
+        if (password.isEmpty() || password.length > MAX_UNLOCK_PASSWORD_LENGTH) {
+            return Result.failure(BasketSafetyException("바구니 비밀번호를 입력해 주세요."))
+        }
+        return executeCommand(
+            command = BasketCommandType.MANUAL_UNLOCK,
+            fields = JSONObject().put("password", password),
+        )
+    }
+
+    override suspend fun manualLock(): Result<Unit> = executeCommand(
+        command = BasketCommandType.MANUAL_LOCK,
+        fields = JSONObject(),
+    )
 
     private suspend fun ensureFreshAndSafeForUnlock(): Result<Unit> {
         val state = _connectionState.value
@@ -195,7 +211,9 @@ class HttpBasketGateway(
                 }
             }
 
-            BasketCommandType.UNLOCK -> {
+            BasketCommandType.UNLOCK,
+            BasketCommandType.MANUAL_UNLOCK,
+            -> {
                 if (snapshot.lock != BasketLockState.UNLOCKED) {
                     throw BasketSafetyException("바구니 잠금 해제 결과를 확인할 수 없습니다.")
                 }
@@ -206,6 +224,13 @@ class HttpBasketGateway(
             -> {
                 if (snapshot.lock != BasketLockState.LOCKED || snapshot.door != BasketDoorState.CLOSED) {
                     throw BasketSafetyException("바구니 안전 잠금 결과를 확인할 수 없습니다.")
+                }
+            }
+
+            // No door sensor is required here: releasing the coil is safe whatever the door does.
+            BasketCommandType.MANUAL_LOCK -> {
+                if (snapshot.lock != BasketLockState.LOCKED) {
+                    throw BasketSafetyException("바구니 잠금 결과를 확인할 수 없습니다.")
                 }
             }
         }

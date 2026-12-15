@@ -1,0 +1,1984 @@
+{
+  "pass": true,
+  "source": "smart_lock_box_r3_lift.blend",
+  "source_sha256": "64c4689a288e5784c27f0e71198b5a67b05f5a5f06daa22c4e801a173175f1a4",
+  "software": {
+    "blender": "4.5.3 LTS",
+    "trimesh": "4.7.4",
+    "manifold3d": "3.2.1"
+  },
+  "unit": "mm",
+  "scale": 1,
+  "split_for_printer_bed": false,
+  "stl_file_count": 4,
+  "quantity_total": 4,
+  "source_object_count": 30,
+  "parts": [
+    {
+      "id": "P01",
+      "file": "P01_enclosure.stl",
+      "name_ko": "일체형 케이스",
+      "quantity": 1,
+      "sources": [
+        "R3_base_255x324",
+        "R3_right_wall",
+        "셸_격납슬롯내벽",
+        "L_front_wall",
+        "L_rear_wall",
+        "L_right_lower_extension",
+        "L_right_top_seal",
+        "L_left_outer_wall",
+        "L_slot_inner_extension",
+        "L_guide_lower_support_6",
+        "L_guide_lower_support_312",
+        "L_deck_post_37_185",
+        "L_deck_post_37_300",
+        "L_deck_post_224_185",
+        "L_deck_post_224_300",
+        "L_limit_switch_backplate_58",
+        "L_limit_switch_foot_58",
+        "L_limit_switch_backplate_210",
+        "L_limit_switch_foot_210",
+        "L_switch_mount_latch_retracted",
+        "L_switch_mount_latch_extended",
+        "L_switch_mount_panel",
+        "L_switch_mount_deck",
+        "L_switch_mount_closed",
+        "L_switch_mount_stowed"
+      ],
+      "dimensions_mm": [
+        255.0,
+        324.0,
+        108.0
+      ],
+      "assembly_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          255.0,
+          324.0,
+          108.0
+        ]
+      ],
+      "volume_mm3": 1406253.646,
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0.0,
+      "split": false,
+      "scale": 1.0,
+      "sha256": "f3c267c6567dd2ada39b16a9555628081d101321aae7528185be8b5b1b11fa15",
+      "material_candidate": "PETG / ASA; 업체 공정과 재료로 최종 확인",
+      "print_to_assembly_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          255.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          324.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "file": "P02_lid.stl",
+      "name_ko": "수동 격납 덮개",
+      "quantity": 1,
+      "sources": [
+        "도어_본체"
+      ],
+      "dimensions_mm": [
+        246.0,
+        299.0,
+        8.0
+      ],
+      "assembly_bounds_mm": [
+        [
+          5.0,
+          12.5,
+          100.0
+        ],
+        [
+          251.0,
+          311.5,
+          108.0
+        ]
+      ],
+      "volume_mm3": 585859.408,
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0.0,
+      "split": false,
+      "scale": 1.0,
+      "sha256": "5b7cca84c805882f05284ca683a27b4519a9adb9c71041c2c2889b66765c789c",
+      "material_candidate": "PETG / ASA; 업체 공정과 재료로 최종 확인",
+      "print_to_assembly_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          251.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          12.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          108.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "file": "P03_service_panel.stl",
+      "name_ko": "전면 정비 패널",
+      "quantity": 1,
+      "sources": [
+        "L_captive_service_panel",
+        "L_panel_internal_ear_29",
+        "L_panel_internal_ear_229"
+      ],
+      "dimensions_mm": [
+        215.0,
+        57.5,
+        19.0
+      ],
+      "assembly_bounds_mm": [
+        [
+          25.5,
+          1.0,
+          8.5
+        ],
+        [
+          240.5,
+          20.0,
+          66.0
+        ]
+      ],
+      "volume_mm3": 49812.335,
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0.0,
+      "split": false,
+      "scale": 1.0,
+      "sha256": "6d92d8cf6db1f9eeaae31bd360ffada183a59bc5ce48bb1afb6ae052690047d5",
+      "material_candidate": "PETG / ASA; 업체 공정과 재료로 최종 확인",
+      "print_to_assembly_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          240.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          8.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "file": "P04_guard_deck.stl",
+      "name_ko": "고정 보호판",
+      "quantity": 1,
+      "sources": [
+        "L_fixed_guard_deck"
+      ],
+      "dimensions_mm": [
+        202.0,
+        292.0,
+        3.0
+      ],
+      "assembly_bounds_mm": [
+        [
+          30.0,
+          16.0,
+          71.0
+        ],
+        [
+          232.0,
+          308.0,
+          74.0
+        ]
+      ],
+      "volume_mm3": 157334.911,
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_solids": 1,
+      "bed_contact_z_mm": 0.0,
+      "split": false,
+      "scale": 1.0,
+      "sha256": "a8c9c3bd28deda5a208b2db782a2f39026713da23c38bebe69ebc6d0927d1b00",
+      "material_candidate": "PETG / ASA; 업체 공정과 재료로 최종 확인",
+      "print_to_assembly_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          232.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          308.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          71.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "source_inventory_checks": [
+    {
+      "object": "L_captive_service_panel",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          25.5,
+          1.0,
+          8.5
+        ],
+        [
+          240.5,
+          5.0,
+          65.5
+        ]
+      ]
+    },
+    {
+      "object": "L_deck_post_224_185",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          221.0,
+          182.0,
+          6.0
+        ],
+        [
+          227.0,
+          188.0,
+          71.0
+        ]
+      ]
+    },
+    {
+      "object": "L_deck_post_224_300",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          221.0,
+          297.0,
+          6.0
+        ],
+        [
+          227.0,
+          303.0,
+          71.0
+        ]
+      ]
+    },
+    {
+      "object": "L_deck_post_37_185",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          34.0,
+          182.0,
+          6.0
+        ],
+        [
+          40.0,
+          188.0,
+          71.0
+        ]
+      ]
+    },
+    {
+      "object": "L_deck_post_37_300",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          34.0,
+          297.0,
+          6.0
+        ],
+        [
+          40.0,
+          303.0,
+          71.0
+        ]
+      ]
+    },
+    {
+      "object": "L_fixed_guard_deck",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          30.0,
+          16.0,
+          71.0
+        ],
+        [
+          232.0,
+          308.0,
+          74.0
+        ]
+      ]
+    },
+    {
+      "object": "L_front_wall",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          6.0
+        ],
+        [
+          255.0,
+          6.0,
+          108.0
+        ]
+      ]
+    },
+    {
+      "object": "L_guide_lower_support_312",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          0.0,
+          312.0,
+          6.0
+        ],
+        [
+          22.0,
+          318.0,
+          36.0
+        ]
+      ]
+    },
+    {
+      "object": "L_guide_lower_support_6",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          0.0,
+          6.0,
+          6.0
+        ],
+        [
+          22.0,
+          12.0,
+          36.0
+        ]
+      ]
+    },
+    {
+      "object": "L_left_outer_wall",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          0.0,
+          12.0,
+          6.0
+        ],
+        [
+          4.0,
+          312.0,
+          108.0
+        ]
+      ]
+    },
+    {
+      "object": "L_limit_switch_backplate_210",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          210.0,
+          203.0,
+          6.0
+        ],
+        [
+          223.0,
+          206.0,
+          72.0
+        ]
+      ]
+    },
+    {
+      "object": "L_limit_switch_backplate_58",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          58.0,
+          203.0,
+          6.0
+        ],
+        [
+          71.0,
+          206.0,
+          72.0
+        ]
+      ]
+    },
+    {
+      "object": "L_limit_switch_foot_210",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          207.0,
+          203.0,
+          6.0
+        ],
+        [
+          226.0,
+          209.0,
+          9.0
+        ]
+      ]
+    },
+    {
+      "object": "L_limit_switch_foot_58",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          55.0,
+          203.0,
+          6.0
+        ],
+        [
+          74.0,
+          209.0,
+          9.0
+        ]
+      ]
+    },
+    {
+      "object": "L_panel_internal_ear_229",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          226.0,
+          4.0,
+          60.0
+        ],
+        [
+          232.0,
+          20.0,
+          66.0
+        ]
+      ]
+    },
+    {
+      "object": "L_panel_internal_ear_29",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          26.0,
+          4.0,
+          60.0
+        ],
+        [
+          32.0,
+          20.0,
+          66.0
+        ]
+      ]
+    },
+    {
+      "object": "L_rear_wall",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          0.0,
+          318.0,
+          6.0
+        ],
+        [
+          255.0,
+          324.0,
+          108.0
+        ]
+      ]
+    },
+    {
+      "object": "L_right_lower_extension",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          243.0,
+          6.0,
+          6.0
+        ],
+        [
+          255.0,
+          318.0,
+          36.0
+        ]
+      ]
+    },
+    {
+      "object": "L_right_top_seal",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          251.5,
+          6.0,
+          100.0
+        ],
+        [
+          255.0,
+          318.0,
+          108.0
+        ]
+      ]
+    },
+    {
+      "object": "L_slot_inner_extension",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          13.5,
+          12.0,
+          6.0
+        ],
+        [
+          19.5,
+          312.0,
+          36.0
+        ]
+      ]
+    },
+    {
+      "object": "L_switch_mount_closed",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          243.10000610351562,
+          297.79998779296875,
+          89.0
+        ],
+        [
+          249.0,
+          300.79998779296875,
+          100.0
+        ]
+      ]
+    },
+    {
+      "object": "L_switch_mount_deck",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          205.0,
+          299.79998779296875,
+          6.0
+        ],
+        [
+          218.0,
+          302.79998779296875,
+          71.0
+        ]
+      ]
+    },
+    {
+      "object": "L_switch_mount_latch_extended",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          226.0,
+          35.80000305175781,
+          6.0
+        ],
+        [
+          239.0,
+          39.0,
+          54.0
+        ]
+      ]
+    },
+    {
+      "object": "L_switch_mount_latch_retracted",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          242.79998779296875,
+          86.69999694824219,
+          44.0
+        ],
+        [
+          245.0,
+          99.5,
+          54.0
+        ]
+      ]
+    },
+    {
+      "object": "L_switch_mount_panel",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          65.0,
+          12.800000190734863,
+          6.0
+        ],
+        [
+          78.0,
+          15.800000190734863,
+          62.0
+        ]
+      ]
+    },
+    {
+      "object": "L_switch_mount_stowed",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "custom",
+      "evaluated_world_bounds_mm": [
+        [
+          20.0,
+          151.8000030517578,
+          6.0
+        ],
+        [
+          33.0,
+          154.8000030517578,
+          44.0
+        ]
+      ]
+    },
+    {
+      "object": "R3_base_255x324",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "sheet_fabrication",
+      "evaluated_world_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          255.0,
+          324.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "object": "R3_right_wall",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "print",
+      "evaluated_world_bounds_mm": [
+        [
+          243.0,
+          6.0,
+          36.0
+        ],
+        [
+          255.0,
+          318.0,
+          100.0
+        ]
+      ]
+    },
+    {
+      "object": "도어_본체",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "print",
+      "evaluated_world_bounds_mm": [
+        [
+          5.0,
+          12.5,
+          100.0
+        ],
+        [
+          251.0,
+          311.5,
+          108.0
+        ]
+      ]
+    },
+    {
+      "object": "셸_격납슬롯내벽",
+      "inventory_bounds_error_mm": 0.0,
+      "kind": "print",
+      "evaluated_world_bounds_mm": [
+        [
+          13.5,
+          12.000999450683594,
+          36.0
+        ],
+        [
+          19.5,
+          311.9989929199219,
+          100.0
+        ]
+      ]
+    }
+  ],
+  "reconstruction_checks": [
+    {
+      "id": "P01",
+      "source_objects": [
+        "R3_base_255x324",
+        "R3_right_wall",
+        "셸_격납슬롯내벽",
+        "L_front_wall",
+        "L_rear_wall",
+        "L_right_lower_extension",
+        "L_right_top_seal",
+        "L_left_outer_wall",
+        "L_slot_inner_extension",
+        "L_guide_lower_support_6",
+        "L_guide_lower_support_312",
+        "L_deck_post_37_185",
+        "L_deck_post_37_300",
+        "L_deck_post_224_185",
+        "L_deck_post_224_300",
+        "L_limit_switch_backplate_58",
+        "L_limit_switch_foot_58",
+        "L_limit_switch_backplate_210",
+        "L_limit_switch_foot_210",
+        "L_switch_mount_latch_retracted",
+        "L_switch_mount_latch_extended",
+        "L_switch_mount_panel",
+        "L_switch_mount_deck",
+        "L_switch_mount_closed",
+        "L_switch_mount_stowed"
+      ],
+      "source_union_volume_mm3": 1406253.6439036122,
+      "prepared_volume_mm3": 1406253.6439036122,
+      "intentional_internal_fill_mm3": 0.0,
+      "stl_reconstruction_missing_mm3": 0.016429177323427732,
+      "stl_reconstruction_extra_mm3": 0.020138142316141125,
+      "tolerance_mm3": 14.062536439036123,
+      "connected_solids": 1
+    },
+    {
+      "id": "P02",
+      "source_objects": [
+        "도어_본체"
+      ],
+      "source_union_volume_mm3": 585835.4133057249,
+      "prepared_volume_mm3": 585859.4108820464,
+      "intentional_internal_fill_mm3": 23.997576321645997,
+      "stl_reconstruction_missing_mm3": 0.0045573364916124594,
+      "stl_reconstruction_extra_mm3": 0.0020035559580264825,
+      "tolerance_mm3": 5.858594108820465,
+      "connected_solids": 1
+    },
+    {
+      "id": "P03",
+      "source_objects": [
+        "L_captive_service_panel",
+        "L_panel_internal_ear_29",
+        "L_panel_internal_ear_229"
+      ],
+      "source_union_volume_mm3": 49812.3345615197,
+      "prepared_volume_mm3": 49812.3345615197,
+      "intentional_internal_fill_mm3": 0.0,
+      "stl_reconstruction_missing_mm3": 5.7713143700802506e-05,
+      "stl_reconstruction_extra_mm3": 3.899871133075523e-05,
+      "tolerance_mm3": 0.49812334561519706,
+      "connected_solids": 1
+    },
+    {
+      "id": "P04",
+      "source_objects": [
+        "L_fixed_guard_deck"
+      ],
+      "source_union_volume_mm3": 157334.91223473684,
+      "prepared_volume_mm3": 157334.91223473684,
+      "intentional_internal_fill_mm3": 0.0,
+      "stl_reconstruction_missing_mm3": 0.0013653379365763387,
+      "stl_reconstruction_extra_mm3": 0.00013753795065696268,
+      "tolerance_mm3": 1.5733491223473686,
+      "connected_solids": 1
+    }
+  ],
+  "print_preparation_repairs": [
+    {
+      "id": "P02",
+      "operation": "fill_inaccessible_internal_cavity",
+      "bounds_mm": [
+        [
+          7.449999809265137,
+          154.4499969482422,
+          102.4000015258789
+        ],
+        [
+          10.550000190734863,
+          157.5500030517578,
+          105.5999984741211
+        ]
+      ],
+      "added_volume_mm3": 23.997576321645987,
+      "exterior_and_open_mounting_holes": "unchanged"
+    }
+  ],
+  "removed_from_mechanical_reference": [
+    "L_DOWN_58",
+    "L_DOWN_58_lever",
+    "L_UP_58",
+    "L_UP_58_lever",
+    "L_DOWN_210",
+    "L_DOWN_210_lever",
+    "L_UP_210",
+    "L_UP_210_lever",
+    "L_latch_retracted",
+    "L_latch_retracted_lever",
+    "L_latch_extended",
+    "L_latch_extended_lever",
+    "L_panel_seated",
+    "L_panel_seated_lever",
+    "L_deck_seated",
+    "L_deck_seated_lever",
+    "L_lid_closed",
+    "L_lid_closed_lever",
+    "L_lid_stowed",
+    "L_lid_stowed_lever",
+    "L_closed_switch_lever",
+    "L_stowed_switch_lever",
+    "L_Nano",
+    "L_Nano_components",
+    "L_Nano_standoff",
+    "L_Nano_standoff.001",
+    "L_HX711",
+    "L_HX711_components",
+    "L_HX711_standoff",
+    "L_HX711_standoff.001",
+    "L_BLE",
+    "L_BLE_components",
+    "L_BLE_standoff",
+    "L_BLE_standoff.001",
+    "L_D24V10F5",
+    "L_D24V10F5_components",
+    "L_D24V10F5_standoff",
+    "L_D24V10F5_standoff.001",
+    "L_DRV8876",
+    "L_DRV8876_components",
+    "L_DRV8876_standoff",
+    "L_DRV8876_standoff.001",
+    "L_MCP23017",
+    "L_MCP23017_components",
+    "L_MCP23017_standoff",
+    "L_MCP23017_standoff.001",
+    "L_power_and_latch_board",
+    "L_power_and_latch_board_components",
+    "L_power_and_latch_board_standoff",
+    "L_power_and_latch_board_standoff.001",
+    "L_IRLZ44N",
+    "L_FUSE_MAIN",
+    "L_FUSE_MOTOR",
+    "L_12V_jack",
+    "L_motor_cable",
+    "L_power_bus",
+    "L_latch_wire",
+    "L_HX_signal",
+    "L_sensor_service_loop",
+    "L_BLE_UART",
+    "L_motor_label",
+    "L_tray_label",
+    "L_A4_reference"
+  ],
+  "non_printed_objects": [
+    {
+      "object": "도어_가이드판_앞",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "metal_fabrication"
+    },
+    {
+      "object": "도어_가이드판_뒤",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "metal_fabrication"
+    },
+    {
+      "object": "도어_숄더볼트_앞",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "도어_숄더볼트_뒤",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "잠금_5065_프레임",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "잠금_5065_코일",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "잠금_5065_플랜지",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_lock_bolt_4p3mm",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_lock_base",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "metal_fabrication"
+    },
+    {
+      "object": "R3_door_keeper",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "metal_fabrication"
+    },
+    {
+      "object": "R3_keeper_blind_M2p5",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_keeper_inside_head",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_keeper_blind_M2p5.001",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_keeper_inside_head.001",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_cell_loaded_M6",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_cell_loaded_M6.001",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_single_weighing_tray",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "sheet_fabrication"
+    },
+    {
+      "object": "R3_L6D_3kg_envelope",
+      "category": "구매 기구 부품",
+      "note": "Zemic L6D-C3-3kg-0.40B; actual beam/holes supplied by manufacturer",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "R3_cell_loaded_spacer",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "metal_fabrication"
+    },
+    {
+      "object": "L_lock_pedestal_210_48",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_lock_pedestal_210_72",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_lock_pedestal_233_48",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_lock_pedestal_233_72",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_shaft_socket_84_140",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_shaft_socket_84_270",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_shaft_socket_194_140",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_shaft_socket_194_270",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_PQ12_fixed_mount",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_cradle_side_76",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_cradle_side_186",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_cradle_front",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_cradle_rear",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_cell_fixed_pedestal",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_overload_stop_80_44",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_overload_stop_80_284",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_overload_stop_198_44",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_overload_stop_198_284",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bearing_holder_84_140",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_84_140_-10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_84_140_10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bearing_holder_84_270",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_84_270_-10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_84_270_10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bearing_holder_194_140",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_194_140_-10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_194_140_10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bearing_holder_194_270",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_194_270_-10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_bushing_tab_194_270_10",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_roller_bracket_100_110",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_roller_bracket_100_250",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_roller_bracket_178_110",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_roller_bracket_178_250",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_limit_flag_58",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_flag_bridge_58",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_limit_flag_210",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_flag_bridge_210",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_slide_spacer_100",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_slider_bar_100",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_POM_ramp_100_110",
+      "category": "POM-C 가공 램프",
+      "note": "기존 경사면·마찰 조건 유지; CNC 별도 제작",
+      "kind": "custom"
+    },
+    {
+      "object": "L_POM_ramp_100_250",
+      "category": "POM-C 가공 램프",
+      "note": "기존 경사면·마찰 조건 유지; CNC 별도 제작",
+      "kind": "custom"
+    },
+    {
+      "object": "L_slide_spacer_178",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_slider_bar_178",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_POM_ramp_178_110",
+      "category": "POM-C 가공 램프",
+      "note": "기존 경사면·마찰 조건 유지; CNC 별도 제작",
+      "kind": "custom"
+    },
+    {
+      "object": "L_POM_ramp_178_250",
+      "category": "POM-C 가공 램프",
+      "note": "기존 경사면·마찰 조건 유지; CNC 별도 제작",
+      "kind": "custom"
+    },
+    {
+      "object": "L_slider_crossbar",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_output_link",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_PQ12_link_clevis",
+      "category": "금속 가공 기구 부품",
+      "note": "원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공",
+      "kind": "custom"
+    },
+    {
+      "object": "L_panel_M3_29",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_panel_M3_229",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_deck_M3_37_185",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_deck_M3_37_300",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_deck_M3_224_185",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_deck_M3_224_300",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_cell_fixed_M6_123.25",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_cell_fixed_M6_138.25",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_6mm_shaft_84_140",
+      "category": "구매 기구 부품",
+      "note": "6 mm hardened smooth rod, cut to 68 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_LM6UU_84_140",
+      "category": "구매 기구 부품",
+      "note": "RobotDigg LM6UU 6x12x19",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_6mm_shaft_84_270",
+      "category": "구매 기구 부품",
+      "note": "6 mm hardened smooth rod, cut to 68 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_LM6UU_84_270",
+      "category": "구매 기구 부품",
+      "note": "RobotDigg LM6UU 6x12x19",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_6mm_shaft_194_140",
+      "category": "구매 기구 부품",
+      "note": "6 mm hardened smooth rod, cut to 68 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_LM6UU_194_140",
+      "category": "구매 기구 부품",
+      "note": "RobotDigg LM6UU 6x12x19",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_6mm_shaft_194_270",
+      "category": "구매 기구 부품",
+      "note": "6 mm hardened smooth rod, cut to 68 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_LM6UU_194_270",
+      "category": "구매 기구 부품",
+      "note": "RobotDigg LM6UU 6x12x19",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_MGN7_200_rail_100",
+      "category": "구매 기구 부품",
+      "note": "RobotDigg SS_MGN7-200L with MGN7C",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_MGN7C_100",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_623ZZ_100_110",
+      "category": "구매 기구 부품",
+      "note": "623ZZ 3x10x4 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_roller_shoulder_M3_100_110",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_623ZZ_100_250",
+      "category": "구매 기구 부품",
+      "note": "623ZZ 3x10x4 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_roller_shoulder_M3_100_250",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_MGN7_200_rail_178",
+      "category": "구매 기구 부품",
+      "note": "RobotDigg SS_MGN7-200L with MGN7C",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_MGN7C_178",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_623ZZ_178_110",
+      "category": "구매 기구 부품",
+      "note": "623ZZ 3x10x4 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_roller_shoulder_M3_178_110",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_623ZZ_178_250",
+      "category": "구매 기구 부품",
+      "note": "623ZZ 3x10x4 mm",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_roller_shoulder_M3_178_250",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_PQ12_BODY",
+      "category": "구매 기구 부품",
+      "note": "Actuonix PQ12-100-12-S",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_PQ12_rear_eye",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_PQ12_rod",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_PQ12_rod_eye",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_PQ12_M3_pin_205",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_PQ12_M3_pin_248",
+      "category": "구매 기구 부품",
+      "note": "모터·축·베어링·잠금장치·나사 등 구매품",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_DOWN_58",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_DOWN_58_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_UP_58",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_UP_58_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_DOWN_210",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_DOWN_210_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_UP_210",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_UP_210_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_latch_retracted",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_latch_retracted_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_latch_extended",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_latch_extended_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_panel_seated",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_panel_seated_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_deck_seated",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_deck_seated_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_lid_closed",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_lid_closed_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_lid_stowed",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_lid_stowed_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_closed_switch_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_stowed_switch_lever",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_Nano",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_Nano_components",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_Nano_standoff",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_Nano_standoff.001",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_HX711",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_HX711_components",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_HX711_standoff",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_HX711_standoff.001",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_BLE",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_BLE_components",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_BLE_standoff",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_BLE_standoff.001",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_D24V10F5",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_D24V10F5_components",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_D24V10F5_standoff",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_D24V10F5_standoff.001",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_DRV8876",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_DRV8876_components",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_DRV8876_standoff",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_DRV8876_standoff.001",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_MCP23017",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_MCP23017_components",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_MCP23017_standoff",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_MCP23017_standoff.001",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_power_and_latch_board",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_power_and_latch_board_components",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_power_and_latch_board_standoff",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_power_and_latch_board_standoff.001",
+      "category": "기판 스페이서",
+      "note": "나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음",
+      "kind": "custom"
+    },
+    {
+      "object": "L_IRLZ44N",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_FUSE_MAIN",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_FUSE_MOTOR",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_12V_jack",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "purchased_envelope"
+    },
+    {
+      "object": "L_motor_cable",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_power_bus",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_latch_wire",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_HX_signal",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_sensor_service_loop",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_BLE_UART",
+      "category": "전자부품·스위치·배선",
+      "note": "구매 또는 전장 조립; 출력하지 않음",
+      "kind": "wire_route"
+    },
+    {
+      "object": "L_moving_skirt_left",
+      "category": "0.8 mm PC/PET 판재",
+      "note": "판재 절단; 무게를 재는 적재판에만 부착",
+      "kind": "custom"
+    },
+    {
+      "object": "L_moving_skirt_right",
+      "category": "0.8 mm PC/PET 판재",
+      "note": "판재 절단; 무게를 재는 적재판에만 부착",
+      "kind": "custom"
+    },
+    {
+      "object": "L_moving_skirt_front",
+      "category": "0.8 mm PC/PET 판재",
+      "note": "판재 절단; 무게를 재는 적재판에만 부착",
+      "kind": "custom"
+    },
+    {
+      "object": "L_moving_skirt_rear",
+      "category": "0.8 mm PC/PET 판재",
+      "note": "판재 절단; 무게를 재는 적재판에만 부착",
+      "kind": "custom"
+    },
+    {
+      "object": "L_motor_label",
+      "category": "표시·참고 형상",
+      "note": "제작 부품 아님",
+      "kind": "annotation"
+    },
+    {
+      "object": "L_tray_label",
+      "category": "표시·참고 형상",
+      "note": "제작 부품 아님",
+      "kind": "annotation"
+    },
+    {
+      "object": "L_A4_reference",
+      "category": "표시·참고 형상",
+      "note": "제작 부품 아님",
+      "kind": "reference"
+    }
+  ],
+  "physical_print_tested": false,
+  "slicer_tested": false,
+  "scope": "Delivered STL topology, connected solid, units, origin and unchanged source-union geometry. No physical fit, material strength, load-cell precision or motor operation qualification."
+}

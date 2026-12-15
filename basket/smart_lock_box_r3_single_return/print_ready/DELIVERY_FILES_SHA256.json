@@ -1,0 +1,307 @@
+[
+  {
+    "file": "FABRICATION_LIST.csv",
+    "sha256": "8a7e9b9077d4937c9aed91f604e61d7a94d9ba623fa80bcb361edb79d8f838ca",
+    "bytes": 3529
+  },
+  {
+    "file": "FIT_TEST_ONLY/READ_FIRST.txt",
+    "sha256": "3020daf454c11e3a5d8310935edbe030ca40119985b7a8bc0856b78be62d2d50",
+    "bytes": 442
+  },
+  {
+    "file": "FIT_TEST_ONLY/T01_short_hinge_slat.stl",
+    "sha256": "69c1dfb079d00be3fbaa68d9d2b07595a208a635c6f7292ed88a0a6e2e70a4a2",
+    "bytes": 60884
+  },
+  {
+    "file": "preview/00_overview.png",
+    "sha256": "4008aa255784fd55ae5f3f9c0e3026a1f75f28fdde3e167c10812657210d592a",
+    "bytes": 915353
+  },
+  {
+    "file": "preview/01_closed.png",
+    "sha256": "d24e27aa3431d7e2fe3b3b5e1cc65a84c2957eb582972ee994ba64ac27fc131d",
+    "bytes": 1704865
+  },
+  {
+    "file": "preview/02_open_lift_up.png",
+    "sha256": "ba2f1c036a304232e2dedcf274a8bcab8cfc795247d8494b013bffb2ed8f3569",
+    "bytes": 1515105
+  },
+  {
+    "file": "preview/03_cutaway_closed.png",
+    "sha256": "e89b0f1d9339256dee143f249d5d2e68e75ad55ce95cab8efdea0f91beaff273",
+    "bytes": 1705083
+  },
+  {
+    "file": "preview/04_cutaway_stored.png",
+    "sha256": "674ae95494319d2e7f06be0c6790d3a0e524710d80fffb78ac6cc0ae9928008a",
+    "bytes": 1641120
+  },
+  {
+    "file": "preview/05_internal_motion.gif",
+    "sha256": "bd47e4d1d5a6966c53907e9b46f8348c1fe41a45f2ece335ad9fc367a1c2a9f9",
+    "bytes": 1266004
+  },
+  {
+    "file": "preview/06_open_floor_down.png",
+    "sha256": "944b78ebf21202434dafdd1e83365a9cb5e07270c16d02662b4dd4f31f37264b",
+    "bytes": 1643117
+  },
+  {
+    "file": "PRINT_LIST.csv",
+    "sha256": "89fd8b0a8e14eeb90821c814c3513ff612cc5d339b7cfebbd44ede17bf679e43",
+    "bytes": 1325
+  },
+  {
+    "file": "print_manifest.json",
+    "sha256": "1d25f1f6505fb11baa288304b6e2ce9d0c550d332a84db403d76c1aea83ad82c",
+    "bytes": 64374
+  },
+  {
+    "file": "printed_parts_only.blend",
+    "sha256": "1f6dfdf38d73774b6a3befd4e30fc83037c5e77e09c25e136171e351c272339d",
+    "bytes": 1886405
+  },
+  {
+    "file": "PURCHASED_HARDWARE.csv",
+    "sha256": "daa3706a2adb5639fe2bdc60b80f2fd980cce3ff53199526b4143b21265ee3ac",
+    "bytes": 5064
+  },
+  {
+    "file": "README_업체전달서.md",
+    "sha256": "7dd2c8c7082c92937465933e9eb467da034e409c685d1f5295509af0c70bd72b",
+    "bytes": 13504
+  },
+  {
+    "file": "reference/fabrication/C_CARGO_TRAY.stl",
+    "sha256": "6dda8379b276aa45500aeec5d7f4feca739f08583d07fb8ed6ca73f91c51f5c0",
+    "bytes": 40484
+  },
+  {
+    "file": "reference/fabrication/F01_open_lift_frame.stl",
+    "sha256": "7fc837e94a7f2cfff7a5db59fb348ad291c5339b4e20501f1d174b481b27c91e",
+    "bytes": 365284
+  },
+  {
+    "file": "reference/fabrication/F02_cell_fixed_spacer_3mm.stl",
+    "sha256": "ecf74b5ebbd44ae2106f2cfe2ad33487fd35ed6fe91ed57b624d90496e38bbf8",
+    "bytes": 26684
+  },
+  {
+    "file": "reference/fabrication/F03_cell_loaded_spacer_3mm.stl",
+    "sha256": "52aad58a7be6706de1dc77d133dfbf8af5b214dc2151ad7bcb18a1286bc5b5d5",
+    "bytes": 26684
+  },
+  {
+    "file": "reference/fabrication/F04_overload_stop_196_288.stl",
+    "sha256": "7f91595455e449887a33c6fb05b417c88b56ff1da67248385e73725905748769",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/F04_overload_stop_196_52.stl",
+    "sha256": "7f7f327f8a9946fb418a03d87b9c834e5181f020b60eae4a50b04585ba784729",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/F04_overload_stop_66_288.stl",
+    "sha256": "1a6df395786b8652946954851d6106320d30cacc590793c89700590103e5e849",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/F04_overload_stop_66_52.stl",
+    "sha256": "0f1c6488306bb0edc832cd76a421a1d276cbe3da95f318c57d3aa5a0821862c8",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/F05_moving_guard_front.stl",
+    "sha256": "823fbf153e3d0a0d0fad63588a48db81a3a581b1dd3dac82a2d0c2925c5435be",
+    "bytes": 684
+  },
+  {
+    "file": "reference/fabrication/F05_moving_guard_left.stl",
+    "sha256": "b149e3197b1dec633e33a4fbbce25faba14d541129d10f3260270579bb62d2ca",
+    "bytes": 684
+  },
+  {
+    "file": "reference/fabrication/F05_moving_guard_rear.stl",
+    "sha256": "4efeda4632187189a628afa3c42a2588a12efee03cab8eb5a09ceb1002ca86d1",
+    "bytes": 684
+  },
+  {
+    "file": "reference/fabrication/F05_moving_guard_right.stl",
+    "sha256": "85711cddd9732875d87dd2f5081444b3d204848976a3e5f9fef775b122fcdf02",
+    "bytes": 684
+  },
+  {
+    "file": "reference/fabrication/F06_guide_shaft_186.0.stl",
+    "sha256": "ba0babd4e7fb03a737e93283edab497e0aeb4a34fe924c60a7a42d4c2a0b8c9c",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/F06_guide_shaft_228.5.stl",
+    "sha256": "6a87f36bb2a49a981ffe6e89f839c168cccc48b46f69168236d6d14218219836",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/F06_guide_shaft_33.0.stl",
+    "sha256": "9ee51b8d077e0ba411f9135170fd3c3d997dde994bd322ba88fb587eaf9807fc",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/F06_guide_shaft_75.0.stl",
+    "sha256": "d1cb55013aac04c558fa76dee1445952a9d71095de194814b3fa95697d3a5a65",
+    "bytes": 12684
+  },
+  {
+    "file": "reference/fabrication/FABRICATION.json",
+    "sha256": "9b8035cb8a85d0a8b212ec547248514fa399e44c3a94bead90a67b339708822d",
+    "bytes": 18856
+  },
+  {
+    "file": "reference/r3_single_left_floor_return.blend",
+    "sha256": "db1040073725355e11eb9aab77ba41a1e387240b42aff8773fbbba67550e9dba",
+    "bytes": 2587730
+  },
+  {
+    "file": "source/build_single.py",
+    "sha256": "28c85d8f7699d13b3c482ea8c29f1ce018b2927b9b5e6dd9e822c6d57f1b98aa",
+    "bytes": 22671
+  },
+  {
+    "file": "source/direct_lift.py",
+    "sha256": "b626b51a7d51aaf3183731442b07f25acf0c9e3c2a8caebbde27da4da9f1a9a5",
+    "bytes": 16056
+  },
+  {
+    "file": "source/engineering_report.py",
+    "sha256": "26ef8ad43d0af4cf78839671ed42c5bf20d230e83956f148eb423eda8e8228fb",
+    "bytes": 4223
+  },
+  {
+    "file": "source/kinematics.py",
+    "sha256": "d17c798ca343ab787ffdaa728abd7d6e82a5cda0523f6cf98b8daba74389ef44",
+    "bytes": 2618
+  },
+  {
+    "file": "source/package_single.py",
+    "sha256": "0df7cb8ebe2ca62245caf27e0960b5aadf4c93034f88220d576ce2f80c7aba5a",
+    "bytes": 27088
+  },
+  {
+    "file": "source/profile_drive.py",
+    "sha256": "4cd4e7ccbcf69982e871aec4981cac9b0d8f73c2acf857bb0a8b5b11ed6520b2",
+    "bytes": 1810
+  },
+  {
+    "file": "source/REBUILD_NOTE.txt",
+    "sha256": "1c2c096645c0f7c7bf7810c4ab5562b6c43b4f5a8b4561ab98bb42c094815cf5",
+    "bytes": 594
+  },
+  {
+    "file": "source/render_single.py",
+    "sha256": "b31ef835a77f602ead8bd4c1ee868d6c9289e7e7faba1d9311de2496be3a21fa",
+    "bytes": 7570
+  },
+  {
+    "file": "source/right_angle_drive.py",
+    "sha256": "259ccb7ed506ce93bfe0c269c0f976956981fb971054403e5eab87cae6033a27",
+    "bytes": 4949
+  },
+  {
+    "file": "source/validate_single.py",
+    "sha256": "2ad5eabe61058e7a31af89629df6f6f0ad68ee8515c3b2e18a88677185aa60e8",
+    "bytes": 9582
+  },
+  {
+    "file": "source/verify_delivery.py",
+    "sha256": "d755ae637c404e08e2df050fd558b9c5ca0a891463e53f9756195723302ecd40",
+    "bytes": 3946
+  },
+  {
+    "file": "STL_print/P01_single_return_case.stl",
+    "sha256": "895826fff3061436a96180a65052dd94b4b55dc4d20960ba67d46ec37513b8df",
+    "bytes": 1139784
+  },
+  {
+    "file": "STL_print/P02_service_panel.stl",
+    "sha256": "ef2b5d42e1bf6a4d72c2d43fe5f7b3de5757835da911d7e2198ba174d901d488",
+    "bytes": 46484
+  },
+  {
+    "file": "STL_print/P03_bottom_return_cover.stl",
+    "sha256": "9e060e15e74b4fe4c709508a8a33a144cf12b02cbd8990761c657c61274aff72",
+    "bytes": 117084
+  },
+  {
+    "file": "STL_print/P04_front_return_track.stl",
+    "sha256": "fd27bc9c3fec30fca88a1122512060565002cfbaccb749a989b5528dcd731fb2",
+    "bytes": 602784
+  },
+  {
+    "file": "STL_print/P05_rear_return_track.stl",
+    "sha256": "4437555a6e0efa9550c0ed5a164f5fbca6979362d71115f2496806d6ccd7a04c",
+    "bytes": 372384
+  },
+  {
+    "file": "STL_print/P06_hinged_slat.stl",
+    "sha256": "2a441112e091d4b1d68f7f130bdac6f1b362c3828fa5d416911248404e3531d4",
+    "bytes": 266684
+  },
+  {
+    "file": "STL_print/P07_leading_slat.stl",
+    "sha256": "2355d804b5d5faf4f2a746e5c3f9ef1be32510bdcebaec2a35ff06eb5df933c3",
+    "bytes": 269184
+  },
+  {
+    "file": "STL_print/P08_guide_roller.stl",
+    "sha256": "f0b23e767082bc3fae1a82efbdabe74d68fa283bf0db7cc6e46a09376b7f47c0",
+    "bytes": 19284
+  },
+  {
+    "file": "STL_print/P09_drive_sprocket.stl",
+    "sha256": "0418cfb28686fe1307e49345a80092cb5fd04ae90d991ae05f00eb57b3b3f2cc",
+    "bytes": 356484
+  },
+  {
+    "file": "STL_print/P10_drive_wheel_cover.stl",
+    "sha256": "291cf768fd498ed914bd9c949528129c93fc033abfb4bd88fc65990fd58da5a6",
+    "bytes": 90484
+  },
+  {
+    "file": "STL_print/P11_direct_motor_mount.stl",
+    "sha256": "876d2df7d93a01797fe6fd1a5a0970284968e230822d3ff856dad92bf96bf999",
+    "bytes": 92884
+  },
+  {
+    "file": "STL_print/P12_lower_guide_socket.stl",
+    "sha256": "f3d85b9efc0bbb195a3d1cd4edb4ecdcf5dcefc34d93c534a871a32fc4e18c1c",
+    "bytes": 78884
+  },
+  {
+    "file": "STL_print/P13_upper_guide_clamp.stl",
+    "sha256": "580a54c272ee50e903b60f0bd58667aa23858c2303ea0df67839665ccc1c8ce9",
+    "bytes": 78884
+  },
+  {
+    "file": "STL_print/P14_rear_upper_guide_bridge.stl",
+    "sha256": "a369ead677b8aee92dae66abd32c86b7b83e8466064b1d1e8ee50ab71a9ba4e0",
+    "bytes": 78884
+  },
+  {
+    "file": "validation/engineering.json",
+    "sha256": "48ec6839dbd1e2e6c900e3db4dceb391f7a4cc410f35c4a4c2d0f32b85175339",
+    "bytes": 15371
+  },
+  {
+    "file": "validation/geometry.json",
+    "sha256": "9a58044cc32202faff2377ae84af5a4f348d1805261f3a27c76f1076ab89d5c8",
+    "bytes": 149868
+  },
+  {
+    "file": "업체전달서.html",
+    "sha256": "d1c3a1ef89d6103fd3e3f7b7667d7202812ccccc400aa2d99f8bc834cd84fbb3",
+    "bytes": 19773
+  }
+]

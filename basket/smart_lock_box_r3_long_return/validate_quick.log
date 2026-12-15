@@ -1,0 +1,68 @@
+LOWER_DRIVE 1 engaged 0
+CHECKED_FRAME 1 collision_pairs 0
+LOWER_DRIVE 44 engaged 3
+CHECKED_FRAME 44 collision_pairs 0
+LOWER_DRIVE 72 engaged 3
+CHECKED_FRAME 72 collision_pairs 0
+CHECKED_FRAME 90 collision_pairs 0
+LOWER_DRIVE 108 engaged 3
+CHECKED_FRAME 108 collision_pairs 0
+CHECKED_FRAME 150 collision_pairs 0
+LOWER_DRIVE 168 engaged 3
+CHECKED_FRAME 168 collision_pairs 0
+LOWER_DRIVE 216 engaged 3
+CHECKED_FRAME 216 collision_pairs 0
+LOWER_DRIVE 240 engaged 0
+CHECKED_FRAME 240 collision_pairs 0
+{
+  "pass": true,
+  "stl_types": 14,
+  "printed_piece_count": 174,
+  "animation_frames_checked": 240,
+  "solid_intersection_threshold_mm3": 0.01,
+  "source_sha256_unchanged": true,
+  "max_hinge_pitch_error_mm": 8.499867476530198e-13,
+  "minimum_drive_rollers_engaged": 2,
+  "minimum_shutter_z_mm": -6.400021645081857,
+  "shutter_to_duct_bottom_gap_mm": 1.099978354918143,
+  "outside_mm": [
+    255,
+    324,
+    121.0
+  ],
+  "assembly_datum_bottom_z_mm": -9.0,
+  "shutter_count": 1,
+  "storage_path": "roof -> left upper wheel -> left lower wheel -> under-floor duct",
+  "tray_down_z_mm": 62.0,
+  "tray_up_z_mm": 112.0,
+  "lift_travel_mm": 50.0,
+  "closed_cargo_height_mm": 41.099999999999994,
+  "cargo_and_equipment_floors": 2,
+  "separate_return_duct_cover": true,
+  "weighing_retained": false,
+  "pressure_sensing": false,
+  "actuator_count": 4,
+  "feed_axis_world": "Y / 324mm long side",
+  "lock_mount_only": true,
+  "electronics_reserved_bounds_mm": [
+    [
+      69,
+      90,
+      6
+    ],
+    [
+      185,
+      240,
+      26
+    ]
+  ],
+  "payload_design_kg": 1.2,
+  "errors": [],
+  "unexpected_solid_intersections": {},
+  "physical_tested": false,
+  "scope": "All rigid solids at 240 integer frames (9 in quick mode), including new drive fastener heads. Thread/pilot mating and inherited purchased lid miter-gear/shaft mating envelopes excluded as individually listed. Does not validate continuous subframe motion, load deflection, strength, printed tolerances, friction, gear tooth contact, wires, end sensors or powered controller."
+}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_long_return\r3_long_axis_floor_return.blend"
+
+Blender quit

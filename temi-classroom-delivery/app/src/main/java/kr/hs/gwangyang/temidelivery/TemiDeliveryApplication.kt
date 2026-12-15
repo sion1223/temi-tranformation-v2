@@ -8,9 +8,13 @@ import kr.hs.gwangyang.temidelivery.data.AssetDeliveryRouteRepository
 import kr.hs.gwangyang.temidelivery.data.TemiKioskGateway
 import kr.hs.gwangyang.temidelivery.data.TemiHeadControl
 import kr.hs.gwangyang.temidelivery.data.TemiRobotGateway
+import kr.hs.gwangyang.temidelivery.data.TemiMapLoopLoader
 import kr.hs.gwangyang.temidelivery.domain.DeliveryCoordinator
 import kr.hs.gwangyang.temidelivery.domain.DeliveryPhase
 import kr.hs.gwangyang.temidelivery.domain.HandleVoiceCommandUseCase
+import kr.hs.gwangyang.temidelivery.domain.RangeGuardedRobotGateway
+import kr.hs.gwangyang.temidelivery.domain.RobotGateway
+import android.os.SystemClock
 import kr.hs.gwangyang.temidelivery.domain.VoiceCommandInterpreter
 import kr.hs.gwangyang.temidelivery.vision.PersonNavigationGate
 import kotlinx.coroutines.CoroutineScope
@@ -58,7 +62,7 @@ class AppContainer(application: Application) {
         Robot.getInstance(), featureSettingsStore, applicationScope,
         emergencyStopped = { deliveryCoordinator.state.value.phase == DeliveryPhase.EMERGENCY_STOPPED },
     )
-    val robotGateway: TemiRobotGateway = TemiRobotGateway(
+    private val temiGateway: TemiRobotGateway = TemiRobotGateway(
         robot = Robot.getInstance(),
         beforeStopMovement = { speechOutput.stop(); headControl.controller.pauseAfterStop() },
         beforeFollow = headControl::beforeFollow,
@@ -66,6 +70,17 @@ class AppContainer(application: Application) {
         speechEnabled = { featureSettingsStore.current().speechOutputEnabled },
         coordinateNavigationAllowed = personNavigationGate::permits,
     )
+
+    /** Basket ultrasonic sensors on top of temi's lidar; every goTo in the app goes through it. */
+    val rangeGuard = RangeGuardedRobotGateway(
+        delegate = temiGateway,
+        now = SystemClock::elapsedRealtime,
+        // A guard stop is a pause, not a user stop: keep speech and head control as they are.
+        haltWheels = { Robot.getInstance().stopMovement() },
+        frontSensorAimed = { !featureSettingsStore.current().frontSonarOnScreen || headControl.screenLevel() },
+    )
+    val robotGateway: RobotGateway = rangeGuard
+    private val rangeSensorPoller = RangeSensorPoller(rangeGuard, featureSettingsStore.settings)
     val kioskGateway = TemiKioskGateway(Robot.getInstance())
     val deviceVolumeController = Robot.getInstance().let { robot ->
         DeviceVolumeController(
@@ -76,6 +91,14 @@ class AppContainer(application: Application) {
         )
     }
     val routeRepository = AssetDeliveryRouteRepository(application)
+
+    init {
+        // Before anything collects robotGateway.navigationEvents, so no temi event is lost.
+        rangeGuard.start(applicationScope)
+        // A front sensor on the screen needs the screen level for as long as a goTo is guarded.
+        applicationScope.launch { rangeGuard.state.collect { headControl.controller.setNavigating(it.guarding) } }
+    }
+
     val deliveryCoordinator: DeliveryCoordinator = DeliveryCoordinator(robotGateway, applicationScope)
     val handleVoiceCommand = HandleVoiceCommandUseCase(
         interpreter = VoiceCommandInterpreter(),
@@ -83,11 +106,15 @@ class AppContainer(application: Application) {
         robotGateway = robotGateway,
     )
     val basketClient = RuntimeBasketClient(featureSettingsStore.current())
-    val autoRoam = AutoRoamController(robotGateway)
+    private val basketAddressWatcher = BasketAddressWatcher(application, featureSettingsStore, basketClient)
+    private val mapLoopLoader = TemiMapLoopLoader(Robot.getInstance())
+    val autoRoam = AutoRoamController(robotGateway, loopLoader = mapLoopLoader::load)
 
     init {
-        robotGateway.start()
+        temiGateway.start()
         headControl.start()
+        rangeSensorPoller.start(applicationScope)
+        basketAddressWatcher.start(applicationScope)
         startAutoRoam()
     }
 

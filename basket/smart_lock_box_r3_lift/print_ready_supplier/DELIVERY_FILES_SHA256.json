@@ -1,0 +1,77 @@
+[
+  {
+    "file": "NON_PRINTED_PARTS.csv",
+    "bytes": 19962,
+    "sha256": "f763a21ff47e9bd3690663a70ba0f2068638393b458fd86da0b6e214369a7d33"
+  },
+  {
+    "file": "preview/01_printed_assembly.png",
+    "bytes": 1484992,
+    "sha256": "b416b1b48cabd3913a167270615788f256d3b21b7b7c1ec1632a8326e6482cbc"
+  },
+  {
+    "file": "preview/02_enclosure_inside.png",
+    "bytes": 1506701,
+    "sha256": "837b03f4e2b599916f27adb9f581113cdf003fceb560a75979fc5703db6490bd"
+  },
+  {
+    "file": "preview/03_all_print_parts.png",
+    "bytes": 1916994,
+    "sha256": "847d8408a505e53fd75c9e02b7ebbbbdad409714ee19455ccd7a522a0a74f133"
+  },
+  {
+    "file": "PRINT_LIST.csv",
+    "bytes": 810,
+    "sha256": "79454a4c0035dde49b0a1af96a85923454f839b386b4686c69e30a7c9b2b8326"
+  },
+  {
+    "file": "print_manifest.json",
+    "bytes": 56491,
+    "sha256": "e07eb8e3c3d8f4cf25be30469b53e2cd98675c2e22a3390c1967f2eb1f2ee7a5"
+  },
+  {
+    "file": "r3_lift_printed_parts_only.blend",
+    "bytes": 263843,
+    "sha256": "bb4734e73b3247a7c1e71283a587e9e5a76d58c7d308d31845d9d1f6e3637ffa"
+  },
+  {
+    "file": "README.md",
+    "bytes": 5872,
+    "sha256": "12885dff8f8651890413b2a76d0cf95e47abf3da321819a25134411f11e6940b"
+  },
+  {
+    "file": "reference/FABRICATION_R3_LIFT.md",
+    "bytes": 5384,
+    "sha256": "f53fcbe1f5992188081b8dae240b8369f0526c05f5799129458776634416714f"
+  },
+  {
+    "file": "reference/r3_lift_mechanical_no_electronics.blend",
+    "bytes": 505587,
+    "sha256": "9e775e3f7d57d3d726d064fe4e000962f4b7cfe6eeb078169bb85030e52bde73"
+  },
+  {
+    "file": "STL_print/P01_enclosure.stl",
+    "bytes": 339984,
+    "sha256": "f3c267c6567dd2ada39b16a9555628081d101321aae7528185be8b5b1b11fa15"
+  },
+  {
+    "file": "STL_print/P02_lid.stl",
+    "bytes": 19684,
+    "sha256": "5b7cca84c805882f05284ca683a27b4519a9adb9c71041c2c2889b66765c789c"
+  },
+  {
+    "file": "STL_print/P03_service_panel.stl",
+    "bytes": 22884,
+    "sha256": "6d92d8cf6db1f9eeaae31bd360ffada183a59bc5ce48bb1afb6ae052690047d5"
+  },
+  {
+    "file": "STL_print/P04_guard_deck.stl",
+    "bytes": 80884,
+    "sha256": "a8c9c3bd28deda5a208b2db782a2f39026713da23c38bebe69ebc6d0927d1b00"
+  },
+  {
+    "file": "업체전달서.html",
+    "bytes": 4093,
+    "sha256": "ecd35ca41c92003a36e2fd639878a9781e7d8b8657743d895e9e6df7ed46b66d"
+  }
+]

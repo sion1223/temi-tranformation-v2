@@ -1,0 +1,526 @@
+{
+  "payload_design_kg": 1.2,
+  "estimated_moving_dead_mass_kg": 1.1151018519453424,
+  "moving_dead_cg_xyz_mm": [
+    130.77172155907172,
+    148.67764127448734,
+    51.446698519382956
+  ],
+  "initial_lift_speed_mm_s": 1.0,
+  "nominal_up_time_seconds": 54.0,
+  "thrust_curve_read_N_per_motor": 39,
+  "curve_conditions": "24V driver, 0.5A, 200 microstep setting as labelled on manufacturer curve; 1 mm/s",
+  "engineering_derating_factor": 0.65,
+  "available_derated_N_per_motor": 25.35,
+  "force_allowances": "1.2x gravity reaction plus assumed4N friction per drive",
+  "worst_required_N_per_motor": 25.04563036196577,
+  "preliminary_force_ratio": 1.0121526044118436,
+  "preliminary_force_check": true,
+  "cases": [
+    {
+      "payload_xy_mm": [
+        24,
+        20
+      ],
+      "reaction_front_N": 17.538025301638143,
+      "reaction_rear_N": 5.1653682747416445,
+      "required_front_N": 25.04563036196577,
+      "required_rear_N": 10.198441929689974,
+      "residual_roll_moment_Nmm": 872.9524430535885,
+      "worst_guide_equivalent_N": 140.37075284301704,
+      "static_bearing_ratio_529N": 3.7685913146850796
+    },
+    {
+      "payload_xy_mm": [
+        24,
+        168.5
+      ],
+      "reaction_front_N": 11.51200795681056,
+      "reaction_rear_N": 11.191385619569228,
+      "required_front_N": 17.81440954817267,
+      "required_rear_N": 17.42966274348307,
+      "residual_roll_moment_Nmm": 1240.5395010880711,
+      "worst_guide_equivalent_N": 199.47875177496186,
+      "static_bearing_ratio_529N": 2.651911520866048
+    },
+    {
+      "payload_xy_mm": [
+        24,
+        317
+      ],
+      "reaction_front_N": 5.48599061198297,
+      "reaction_rear_N": 17.21740296439682,
+      "required_front_N": 10.583188734379565,
+      "required_rear_N": 24.660883557276183,
+      "residual_roll_moment_Nmm": 1608.1265591225542,
+      "worst_guide_equivalent_N": 258.58675070690674,
+      "static_bearing_ratio_529N": 2.0457351297150996
+    },
+    {
+      "payload_xy_mm": [
+        130.75,
+        20
+      ],
+      "reaction_front_N": 17.538025301638143,
+      "reaction_rear_N": 5.1653682747416445,
+      "required_front_N": 25.04563036196577,
+      "required_rear_N": 10.198441929689974,
+      "residual_roll_moment_Nmm": 383.27942194641173,
+      "worst_guide_equivalent_N": 61.631331048983014,
+      "static_bearing_ratio_529N": 8.583296693358193
+    },
+    {
+      "payload_xy_mm": [
+        130.75,
+        168.5
+      ],
+      "reaction_front_N": 11.51200795681056,
+      "reaction_rear_N": 11.191385619569228,
+      "required_front_N": 17.81440954817267,
+      "required_rear_N": 17.42966274348307,
+      "residual_roll_moment_Nmm": 15.692363911929078,
+      "worst_guide_equivalent_N": 2.523332117038196,
+      "static_bearing_ratio_529N": 209.6434299821471
+    },
+    {
+      "payload_xy_mm": [
+        130.75,
+        317
+      ],
+      "reaction_front_N": 5.48599061198297,
+      "reaction_rear_N": 17.21740296439682,
+      "required_front_N": 10.583188734379565,
+      "required_rear_N": 24.660883557276183,
+      "residual_roll_moment_Nmm": 351.89469412255403,
+      "worst_guide_equivalent_N": 56.58466681490669,
+      "static_bearing_ratio_529N": 9.348822389118318
+    },
+    {
+      "payload_xy_mm": [
+        237.5,
+        20
+      ],
+      "reaction_front_N": 17.538025301638143,
+      "reaction_rear_N": 5.1653682747416445,
+      "required_front_N": 25.04563036196577,
+      "required_rear_N": 10.198441929689974,
+      "residual_roll_moment_Nmm": 1639.5112869464122,
+      "worst_guide_equivalent_N": 263.6334149409831,
+      "static_bearing_ratio_529N": 2.006574167081293
+    },
+    {
+      "payload_xy_mm": [
+        237.5,
+        168.5
+      ],
+      "reaction_front_N": 11.51200795681056,
+      "reaction_rear_N": 11.191385619569228,
+      "required_front_N": 17.81440954817267,
+      "required_rear_N": 17.42966274348307,
+      "residual_roll_moment_Nmm": 1271.92422891193,
+      "worst_guide_equivalent_N": 204.52541600903837,
+      "static_bearing_ratio_529N": 2.5864756093522505
+    },
+    {
+      "payload_xy_mm": [
+        237.5,
+        317
+      ],
+      "reaction_front_N": 5.48599061198297,
+      "reaction_rear_N": 17.21740296439682,
+      "required_front_N": 10.583188734379565,
+      "required_rear_N": 24.660883557276183,
+      "residual_roll_moment_Nmm": 904.3371708774466,
+      "worst_guide_equivalent_N": 145.41741707709343,
+      "static_bearing_ratio_529N": 3.6378035769920825
+    }
+  ],
+  "mass_items": [
+    {
+      "object": "F01_open_lift_frame",
+      "mass_g": 195.66075412118963,
+      "cg_xyz_mm": [
+        130.87448415416983,
+        150.3901986173643,
+        30.65351717822085
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F02_cell_fixed_spacer_3mm",
+      "mass_g": 6.769684224274132,
+      "cg_xyz_mm": [
+        130.74999992537718,
+        54.53842984092671,
+        36.49999999999999
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F03_cell_loaded_spacer_3mm",
+      "mass_g": 5.554683925923589,
+      "cg_xyz_mm": [
+        130.74999990905516,
+        159.45316420510918,
+        61.49999999999998
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_LOAD_CELL_L6D_3kg",
+      "mass_g": 250.0,
+      "cg_xyz_mm": [
+        130.75000007671593,
+        107.0000008065634,
+        49.0
+      ],
+      "method": "250g conservative load-cell mass allowance; weigh delivered part"
+    },
+    {
+      "object": "C_CARGO_TRAY",
+      "mass_g": 506.8739463189835,
+      "cg_xyz_mm": [
+        130.7571803720458,
+        166.95187094419762,
+        64.49925140162253
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_CELL_FIXED_M6_123.25",
+      "mass_g": 3.3239569175630894,
+      "cg_xyz_mm": [
+        123.25000000000009,
+        53.99999999999997,
+        39.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_CELL_LOADED_M6_123.25",
+      "mass_g": 3.08453031173974,
+      "cg_xyz_mm": [
+        123.2499998588827,
+        159.9999999999999,
+        61.49367875253244
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_CELL_FIXED_M6_138.25",
+      "mass_g": 3.3239567250150137,
+      "cg_xyz_mm": [
+        138.24999999999994,
+        53.99999999999997,
+        39.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_CELL_LOADED_M6_138.25",
+      "mass_g": 3.084530088257446,
+      "cg_xyz_mm": [
+        138.24999999999991,
+        160.0,
+        61.49367869793196
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F04_overload_stop_66_52",
+      "mass_g": 2.6788627749187217,
+      "cg_xyz_mm": [
+        65.99999999999987,
+        51.999999999999915,
+        48.60000038146966
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F04_overload_stop_66_288",
+      "mass_g": 2.678861826114589,
+      "cg_xyz_mm": [
+        66.00000000000009,
+        288.00000000000085,
+        48.60000038146977
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F04_overload_stop_196_52",
+      "mass_g": 2.6788622245971845,
+      "cg_xyz_mm": [
+        195.99999999999847,
+        51.999999999999574,
+        48.60000038146932
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F04_overload_stop_196_288",
+      "mass_g": 2.6788612757806103,
+      "cg_xyz_mm": [
+        195.99999999999832,
+        287.99999999999864,
+        48.60000038146967
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F05_moving_guard_left",
+      "mass_g": 2.83535729598999,
+      "cg_xyz_mm": [
+        25.399999618530256,
+        163.25,
+        57.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F05_moving_guard_right",
+      "mass_g": 2.835370816040039,
+      "cg_xyz_mm": [
+        236.09999847412138,
+        163.25,
+        57.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F05_moving_guard_front",
+      "mass_g": 1.007519028167735,
+      "cg_xyz_mm": [
+        130.74999809265134,
+        27.39999961853031,
+        60.50000000000001
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "F05_moving_guard_rear",
+      "mass_g": 1.8796513183593748,
+      "cg_xyz_mm": [
+        131.0,
+        315.6000061035164,
+        57.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_LEAD_NUT_100.0",
+      "mass_g": 4.0,
+      "cg_xyz_mm": [
+        100.0000000000002,
+        16.0000003338001,
+        43.99549731669065
+      ],
+      "method": "4g allowance for supplied POM nut"
+    },
+    {
+      "object": "C_LEAD_NUT_161.0",
+      "mass_g": 4.0,
+      "cg_xyz_mm": [
+        160.9999999999995,
+        306.0000027389913,
+        43.99549902055353
+      ],
+      "method": "4g allowance for supplied POM nut"
+    },
+    {
+      "object": "C_LM6LUU_75.0",
+      "mass_g": 15.0,
+      "cg_xyz_mm": [
+        75.00000000000004,
+        16.000000200677984,
+        31.000000000000025
+      ],
+      "method": "THK LM6L catalog mass, 15g"
+    },
+    {
+      "object": "C_LM6LUU_186.0",
+      "mass_g": 15.0,
+      "cg_xyz_mm": [
+        186.00000000000026,
+        16.000000200677448,
+        31.000000000000053
+      ],
+      "method": "THK LM6L catalog mass, 15g"
+    },
+    {
+      "object": "C_LM6LUU_33.0",
+      "mass_g": 15.0,
+      "cg_xyz_mm": [
+        32.99999976874728,
+        306.00000000000006,
+        31.0
+      ],
+      "method": "THK LM6L catalog mass, 15g"
+    },
+    {
+      "object": "C_LM6LUU_228.5",
+      "mass_g": 15.0,
+      "cg_xyz_mm": [
+        228.4999999999998,
+        306.00000000000017,
+        31.0
+      ],
+      "method": "THK LM6L catalog mass, 15g"
+    },
+    {
+      "object": "C_NUT_M3_100.0_90",
+      "mass_g": 0.8910052392385579,
+      "cg_xyz_mm": [
+        100.00000000000034,
+        22.350000083980827,
+        47.021244296787266
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_NUT_M3_100.0_210",
+      "mass_g": 0.8910050789871613,
+      "cg_xyz_mm": [
+        94.50073898080102,
+        12.824999933401637,
+        47.021244586404066
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_NUT_M3_100.0_330",
+      "mass_g": 0.8910050789871613,
+      "cg_xyz_mm": [
+        105.49926101919917,
+        12.824999933401637,
+        47.02124458640406
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_NUT_M3_161.0_90",
+      "mass_g": 0.8910049080514814,
+      "cg_xyz_mm": [
+        161.0,
+        299.65000358890535,
+        47.021245417155185
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_NUT_M3_161.0_210",
+      "mass_g": 0.8910049117635819,
+      "cg_xyz_mm": [
+        166.49926236168486,
+        309.1750001955909,
+        47.02124284857284
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_NUT_M3_161.0_330",
+      "mass_g": 0.8910049117635819,
+      "cg_xyz_mm": [
+        155.50073763831585,
+        309.1750001955895,
+        47.02124284857283
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_M25_75.0",
+      "mass_g": 0.9417878752454547,
+      "cg_xyz_mm": [
+        73.85294098762773,
+        25.0,
+        24.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_NUT_75.0",
+      "mass_g": 0.25982033747814126,
+      "cg_xyz_mm": [
+        83.5,
+        25.0,
+        24.500000000000004
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_M25_186.0",
+      "mass_g": 0.9417878752454547,
+      "cg_xyz_mm": [
+        184.8529409876277,
+        25.0,
+        24.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_NUT_186.0",
+      "mass_g": 0.25982033747814126,
+      "cg_xyz_mm": [
+        194.5,
+        25.0,
+        24.500000000000004
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_M25_33.0",
+      "mass_g": 0.9417876396310282,
+      "cg_xyz_mm": [
+        31.852938449870173,
+        297.00000000000125,
+        24.499999999999996
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_NUT_33.0",
+      "mass_g": 0.2598204594638664,
+      "cg_xyz_mm": [
+        41.5,
+        297.0000000000024,
+        24.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_M25_228.5",
+      "mass_g": 0.9417876396310282,
+      "cg_xyz_mm": [
+        227.35293844987,
+        297.00000000000125,
+        24.499999999999996
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "C_BEARING_CLAMP_NUT_228.5",
+      "mass_g": 0.2598204594638664,
+      "cg_xyz_mm": [
+        237.0,
+        297.0000000000024,
+        24.5
+      ],
+      "method": "CAD volume x nominal density; threads not resolved"
+    },
+    {
+      "object": "MISC_MOVING_ALLOWANCE",
+      "mass_g": 40.0,
+      "cg_xyz_mm": [
+        130.75,
+        161,
+        40
+      ],
+      "method": "40g allowance; verify assembled mass"
+    }
+  ],
+  "sources": {
+    "motor": "https://www.omc-stepperonline.com/nema-8-external-acme-linear-stepper-motor-0-5a-28-2mm-stack-screw-lead-1mm-0-03937-lead-length-100mm-8e11s0504sc5-100rs",
+    "curve": "https://www.stepperonline.ca/image/catalog/torque-curves/8E11S0504SC5-100RS_Thrust_Force_Curve.svg",
+    "bearing": "https://tech.thk.com/en/products/pdf_download.php?file=E_04_LinearBush.pdf"
+  },
+  "scope": "Preliminary static gravity/moment screening only. Catalog thrust is not guaranteed system thrust. Equal frame alignment, bounded load distribution and friction assumed. No FEA, printed mount proof, shock, wear, power-loss hold or motor synchronization qualification. Supplier load test must establish usable speed and capacity."
+}

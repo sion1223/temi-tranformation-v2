@@ -37,9 +37,11 @@
     <string name="mode_action_deliver">배부 시작</string>
     <string name="mode_action_roam_off">순찰 끄기</string>
     <string name="mode_action_roam_on">순찰 켜기</string>
+    <string name="mode_action_basket_open">바구니 열기</string>
+    <string name="mode_action_basket_lock">바구니 잠그기</string>
     <string name="mode_action_resume">다시 시작</string>
     <string name="mode_action_admin">관리자 화면</string>
     <string name="mode_action_show">모드 화면 보기</string>
 
-    <string name="setting_auto_roam">아무도 안 쓰면 자율 순찰 (0.2 m/s)</string>
+    <string name="setting_auto_roam">아무도 안 쓰면 자율 순찰 (0.7 m/s, 장애물 보면 0.2 m/s)</string>
 </resources>

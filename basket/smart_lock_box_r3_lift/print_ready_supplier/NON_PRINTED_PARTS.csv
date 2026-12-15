@@ -1,0 +1,170 @@
+﻿object,category,note,kind
+도어_가이드판_앞,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,metal_fabrication
+도어_가이드판_뒤,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,metal_fabrication
+도어_숄더볼트_앞,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+도어_숄더볼트_뒤,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+잠금_5065_프레임,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+잠금_5065_코일,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+잠금_5065_플랜지,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_lock_bolt_4p3mm,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_lock_base,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,metal_fabrication
+R3_door_keeper,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,metal_fabrication
+R3_keeper_blind_M2p5,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_keeper_inside_head,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_keeper_blind_M2p5.001,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_keeper_inside_head.001,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_cell_loaded_M6,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_cell_loaded_M6.001,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+R3_single_weighing_tray,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,sheet_fabrication
+R3_L6D_3kg_envelope,구매 기구 부품,Zemic L6D-C3-3kg-0.40B; actual beam/holes supplied by manufacturer,purchased_envelope
+R3_cell_loaded_spacer,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,metal_fabrication
+L_lock_pedestal_210_48,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_lock_pedestal_210_72,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_lock_pedestal_233_48,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_lock_pedestal_233_72,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_shaft_socket_84_140,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_shaft_socket_84_270,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_shaft_socket_194_140,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_shaft_socket_194_270,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_PQ12_fixed_mount,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_cradle_side_76,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_cradle_side_186,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_cradle_front,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_cradle_rear,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_cell_fixed_pedestal,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_overload_stop_80_44,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_overload_stop_80_284,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_overload_stop_198_44,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_overload_stop_198_284,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bearing_holder_84_140,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_84_140_-10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_84_140_10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bearing_holder_84_270,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_84_270_-10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_84_270_10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bearing_holder_194_140,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_194_140_-10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_194_140_10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bearing_holder_194_270,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_194_270_-10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_bushing_tab_194_270_10,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_roller_bracket_100_110,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_roller_bracket_100_250,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_roller_bracket_178_110,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_roller_bracket_178_250,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_limit_flag_58,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_flag_bridge_58,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_limit_flag_210,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_flag_bridge_210,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_slide_spacer_100,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_slider_bar_100,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_POM_ramp_100_110,POM-C 가공 램프,기존 경사면·마찰 조건 유지; CNC 별도 제작,custom
+L_POM_ramp_100_250,POM-C 가공 램프,기존 경사면·마찰 조건 유지; CNC 별도 제작,custom
+L_slide_spacer_178,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_slider_bar_178,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_POM_ramp_178_110,POM-C 가공 램프,기존 경사면·마찰 조건 유지; CNC 별도 제작,custom
+L_POM_ramp_178_250,POM-C 가공 램프,기존 경사면·마찰 조건 유지; CNC 별도 제작,custom
+L_slider_crossbar,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_output_link,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_PQ12_link_clevis,금속 가공 기구 부품,원설계 알루미늄/금속·하중 전달 부품 유지; 별도 가공,custom
+L_panel_M3_29,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_panel_M3_229,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_deck_M3_37_185,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_deck_M3_37_300,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_deck_M3_224_185,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_deck_M3_224_300,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_cell_fixed_M6_123.25,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_cell_fixed_M6_138.25,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_6mm_shaft_84_140,구매 기구 부품,"6 mm hardened smooth rod, cut to 68 mm",purchased_envelope
+L_LM6UU_84_140,구매 기구 부품,RobotDigg LM6UU 6x12x19,purchased_envelope
+L_6mm_shaft_84_270,구매 기구 부품,"6 mm hardened smooth rod, cut to 68 mm",purchased_envelope
+L_LM6UU_84_270,구매 기구 부품,RobotDigg LM6UU 6x12x19,purchased_envelope
+L_6mm_shaft_194_140,구매 기구 부품,"6 mm hardened smooth rod, cut to 68 mm",purchased_envelope
+L_LM6UU_194_140,구매 기구 부품,RobotDigg LM6UU 6x12x19,purchased_envelope
+L_6mm_shaft_194_270,구매 기구 부품,"6 mm hardened smooth rod, cut to 68 mm",purchased_envelope
+L_LM6UU_194_270,구매 기구 부품,RobotDigg LM6UU 6x12x19,purchased_envelope
+L_MGN7_200_rail_100,구매 기구 부품,RobotDigg SS_MGN7-200L with MGN7C,purchased_envelope
+L_MGN7C_100,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_623ZZ_100_110,구매 기구 부품,623ZZ 3x10x4 mm,purchased_envelope
+L_roller_shoulder_M3_100_110,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_623ZZ_100_250,구매 기구 부품,623ZZ 3x10x4 mm,purchased_envelope
+L_roller_shoulder_M3_100_250,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_MGN7_200_rail_178,구매 기구 부품,RobotDigg SS_MGN7-200L with MGN7C,purchased_envelope
+L_MGN7C_178,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_623ZZ_178_110,구매 기구 부품,623ZZ 3x10x4 mm,purchased_envelope
+L_roller_shoulder_M3_178_110,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_623ZZ_178_250,구매 기구 부품,623ZZ 3x10x4 mm,purchased_envelope
+L_roller_shoulder_M3_178_250,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_PQ12_BODY,구매 기구 부품,Actuonix PQ12-100-12-S,purchased_envelope
+L_PQ12_rear_eye,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_PQ12_rod,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_PQ12_rod_eye,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_PQ12_M3_pin_205,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_PQ12_M3_pin_248,구매 기구 부품,모터·축·베어링·잠금장치·나사 등 구매품,purchased_envelope
+L_DOWN_58,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_DOWN_58_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_UP_58,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_UP_58_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_DOWN_210,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_DOWN_210_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_UP_210,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_UP_210_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_latch_retracted,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_latch_retracted_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_latch_extended,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_latch_extended_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_panel_seated,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_panel_seated_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_deck_seated,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_deck_seated_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_lid_closed,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_lid_closed_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_lid_stowed,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_lid_stowed_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_closed_switch_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_stowed_switch_lever,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_Nano,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_Nano_components,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_Nano_standoff,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_Nano_standoff.001,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_HX711,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_HX711_components,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_HX711_standoff,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_HX711_standoff.001,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_BLE,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_BLE_components,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_BLE_standoff,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_BLE_standoff.001,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_D24V10F5,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_D24V10F5_components,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_D24V10F5_standoff,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_D24V10F5_standoff.001,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_DRV8876,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_DRV8876_components,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_DRV8876_standoff,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_DRV8876_standoff.001,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_MCP23017,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_MCP23017_components,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_MCP23017_standoff,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_MCP23017_standoff.001,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_power_and_latch_board,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_power_and_latch_board_components,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_power_and_latch_board_standoff,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_power_and_latch_board_standoff.001,기판 스페이서,나사식 절연 스페이서 구매; 현재 외형에는 체결 구멍이 없음,custom
+L_IRLZ44N,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_FUSE_MAIN,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_FUSE_MOTOR,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_12V_jack,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,purchased_envelope
+L_motor_cable,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_power_bus,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_latch_wire,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_HX_signal,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_sensor_service_loop,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_BLE_UART,전자부품·스위치·배선,구매 또는 전장 조립; 출력하지 않음,wire_route
+L_moving_skirt_left,0.8 mm PC/PET 판재,판재 절단; 무게를 재는 적재판에만 부착,custom
+L_moving_skirt_right,0.8 mm PC/PET 판재,판재 절단; 무게를 재는 적재판에만 부착,custom
+L_moving_skirt_front,0.8 mm PC/PET 판재,판재 절단; 무게를 재는 적재판에만 부착,custom
+L_moving_skirt_rear,0.8 mm PC/PET 판재,판재 절단; 무게를 재는 적재판에만 부착,custom
+L_motor_label,표시·참고 형상,제작 부품 아님,annotation
+L_tray_label,표시·참고 형상,제작 부품 아님,annotation
+L_A4_reference,표시·참고 형상,제작 부품 아님,reference

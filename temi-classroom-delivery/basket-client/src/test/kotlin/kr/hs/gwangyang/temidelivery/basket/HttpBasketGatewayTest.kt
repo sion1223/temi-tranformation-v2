@@ -55,11 +55,12 @@ class HttpBasketGatewayTest {
             val gateway = gateway(server)
             gateway.refresh().getOrThrow()
             gateway.prepareMission(BasketMission("mission-1", "group-1", 1)).getOrThrow()
-            val result = gateway.unlock(BasketUnlockRequest("mission-1", "group-1", 1))
+            val result = gateway.unlock(BasketUnlockRequest("mission-1", "group-1", 1, "open-sesame"))
 
             assertTrue(result.isSuccess)
             assertEquals(3, requests.get())
             assertEquals("UNLOCK", command?.getString("command"))
+            assertEquals("open-sesame", command?.getString("password"))
             assertTrue(command?.getString("requestId")?.isNotBlank() == true)
         } finally {
             server.stop(0)
@@ -143,7 +144,7 @@ class HttpBasketGatewayTest {
             )
             gateway.refresh().getOrThrow()
             now = 251L
-            val result = gateway.unlock(BasketUnlockRequest("mission-1", "group-1", 1))
+            val result = gateway.unlock(BasketUnlockRequest("mission-1", "group-1", 1, "open-sesame"))
 
             assertFalse(result.isSuccess)
             assertEquals(1, requests.get())

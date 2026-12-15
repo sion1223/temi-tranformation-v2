@@ -1,0 +1,1004 @@
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\r3_single_left_floor_return.blend"
+Fra:1 Mem:67.81M (Peak 67.81M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_CASE
+Fra:1 Mem:67.81M (Peak 67.81M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:1 Mem:69.80M (Peak 69.80M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:69.80M (Peak 69.80M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:69.80M (Peak 69.80M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:69.80M (Peak 69.80M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_5
+Fra:1 Mem:70.69M (Peak 70.69M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_4
+Fra:1 Mem:70.90M (Peak 70.90M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_3
+Fra:1 Mem:70.93M (Peak 70.93M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_2
+Fra:1 Mem:71.13M (Peak 71.13M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:1 Mem:71.22M (Peak 71.22M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_1
+Fra:1 Mem:71.42M (Peak 71.42M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:1 Mem:71.61M (Peak 71.61M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_0
+Fra:1 Mem:72.18M (Peak 72.18M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_10
+Fra:1 Mem:72.30M (Peak 72.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_10
+Fra:1 Mem:72.47M (Peak 72.47M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_9
+Fra:1 Mem:72.63M (Peak 72.63M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_9
+Fra:1 Mem:72.65M (Peak 72.65M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:1 Mem:72.71M (Peak 72.71M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_8
+Fra:1 Mem:72.80M (Peak 72.80M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_DRIVE_WHEEL
+Fra:1 Mem:72.80M (Peak 72.80M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_8
+Fra:1 Mem:73.27M (Peak 73.27M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_7
+Fra:1 Mem:73.38M (Peak 73.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_7
+Fra:1 Mem:73.38M (Peak 73.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_DIRECT_MOTOR_MOUNT_100.0
+Fra:1 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_6
+Fra:1 Mem:73.92M (Peak 73.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LOWER_GUIDE_75.0
+Fra:1 Mem:74.20M (Peak 74.20M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_6
+Fra:1 Mem:74.29M (Peak 74.29M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_75.0
+Fra:1 Mem:74.32M (Peak 74.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_5
+Fra:1 Mem:74.46M (Peak 74.46M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_5
+Fra:1 Mem:74.49M (Peak 74.49M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_33.0
+Fra:1 Mem:74.72M (Peak 74.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_00
+Fra:1 Mem:74.62M (Peak 74.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_01
+Fra:1 Mem:74.65M (Peak 74.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_4
+Fra:1 Mem:74.68M (Peak 74.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:1 Mem:74.70M (Peak 74.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:1 Mem:74.70M (Peak 74.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_05
+Fra:1 Mem:74.78M (Peak 74.78M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:1 Mem:74.78M (Peak 74.78M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_08
+Fra:1 Mem:74.80M (Peak 74.80M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:1 Mem:74.82M (Peak 74.82M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_10
+Fra:1 Mem:74.84M (Peak 74.84M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_11
+Fra:1 Mem:74.84M (Peak 74.84M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_13
+Fra:1 Mem:74.88M (Peak 74.88M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_14
+Fra:1 Mem:74.89M (Peak 74.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:1 Mem:74.90M (Peak 74.90M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_16
+Fra:1 Mem:74.92M (Peak 74.92M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_17
+Fra:1 Mem:74.92M (Peak 74.92M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:1 Mem:74.94M (Peak 74.94M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_19
+Fra:1 Mem:74.96M (Peak 74.96M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:1 Mem:74.97M (Peak 74.97M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_21
+Fra:1 Mem:75.04M (Peak 75.04M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_22
+Fra:1 Mem:75.05M (Peak 75.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_24
+Fra:1 Mem:75.01M (Peak 75.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_25
+Fra:1 Mem:75.02M (Peak 75.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_26
+Fra:1 Mem:75.02M (Peak 75.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_28
+Fra:1 Mem:75.04M (Peak 75.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_29
+Fra:1 Mem:75.06M (Peak 75.06M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_31
+Fra:1 Mem:75.06M (Peak 75.06M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_33
+Fra:1 Mem:75.07M (Peak 75.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_34
+Fra:1 Mem:75.09M (Peak 75.09M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_35
+Fra:1 Mem:75.10M (Peak 75.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_36
+Fra:1 Mem:75.11M (Peak 75.11M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_37
+Fra:1 Mem:75.14M (Peak 75.14M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_38
+Fra:1 Mem:75.16M (Peak 75.16M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_39
+Fra:1 Mem:75.17M (Peak 75.17M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:75.18M (Peak 75.18M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_INPUT_MITER_ENVELOPE
+Fra:1 Mem:75.19M (Peak 75.19M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_SHAFT_BUSHING
+Fra:1 Mem:75.31M (Peak 75.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_POLOLU_3046
+Fra:1 Mem:75.37M (Peak 75.37M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_3
+Fra:1 Mem:75.40M (Peak 75.40M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_D_SHAFT
+Fra:1 Mem:75.42M (Peak 75.42M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_BRASS_REDUCER
+Fra:1 Mem:75.46M (Peak 75.46M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:75.56M (Peak 75.57M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_INPUT_MITER_ENVELOPE
+Fra:1 Mem:75.71M (Peak 75.71M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_2
+Fra:1 Mem:75.71M (Peak 75.71M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_STEEL_SHAFT
+Fra:1 Mem:75.77M (Peak 75.77M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_SHAFT_BUSHING
+Fra:1 Mem:75.83M (Peak 75.83M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_POLOLU_3046
+Fra:1 Mem:75.83M (Peak 75.83M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_D_SHAFT
+Fra:1 Mem:75.86M (Peak 75.86M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_BRASS_REDUCER
+Fra:1 Mem:75.88M (Peak 75.88M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F01_open_lift_frame
+Fra:1 Mem:75.92M (Peak 75.92M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F03_cell_loaded_spacer_3mm
+Fra:1 Mem:75.93M (Peak 75.93M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_2
+Fra:1 Mem:76.08M (Peak 76.08M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOAD_CELL_L6D_3kg
+Fra:1 Mem:76.53M (Peak 76.53M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CARGO_TRAY
+Fra:1 Mem:76.61M (Peak 76.61M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_123.25
+Fra:1 Mem:76.65M (Peak 76.65M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_LOADED_M6_123.25
+Fra:1 Mem:76.65M (Peak 76.65M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_138.25
+Fra:1 Mem:76.69M (Peak 76.69M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_LOADED_M6_138.25
+Fra:1 Mem:76.78M (Peak 76.78M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_52
+Fra:1 Mem:76.86M (Peak 76.86M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_288
+Fra:1 Mem:76.90M (Peak 76.90M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_196_52
+Fra:1 Mem:76.94M (Peak 76.94M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_1
+Fra:1 Mem:77.00M (Peak 77.00M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_196_288
+Fra:1 Mem:77.04M (Peak 77.04M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_left
+Fra:1 Mem:77.05M (Peak 77.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_front
+Fra:1 Mem:77.05M (Peak 77.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_0
+Fra:1 Mem:77.05M (Peak 77.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_DIRECT_MOTOR_100.0
+Fra:1 Mem:77.05M (Peak 77.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_100.0
+Fra:1 Mem:77.28M (Peak 77.28M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_DIRECT_MOTOR_161.0
+Fra:1 Mem:77.35M (Peak 77.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_0
+Fra:1 Mem:77.49M (Peak 77.49M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_228.5
+Fra:1 Mem:77.52M (Peak 77.52M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_161.0
+Fra:1 Mem:77.52M (Peak 77.52M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_161.0
+Fra:1 Mem:77.78M (Peak 77.78M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_228.5
+Fra:1 Mem:77.78M (Peak 77.78M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_75.0
+Fra:1 Mem:77.86M (Peak 77.86M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_228.5
+Fra:1 Mem:77.91M (Peak 77.91M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_186.0
+Fra:1 Mem:77.97M (Peak 77.97M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_6
+Fra:1 Mem:77.98M (Peak 77.98M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_186.0
+Fra:1 Mem:77.97M (Peak 77.98M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_33.0
+Fra:1 Mem:78.04M (Peak 78.04M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_33.0
+Fra:1 Mem:78.05M (Peak 78.05M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_228.5
+Fra:1 Mem:78.07M (Peak 78.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_228.5
+Fra:1 Mem:78.17M (Peak 78.17M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_-7.7_-7.7
+Fra:1 Mem:78.17M (Peak 78.17M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_7.7_-7.7
+Fra:1 Mem:78.21M (Peak 78.21M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_7.7_7.7
+Fra:1 Mem:78.26M (Peak 78.26M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_90
+Fra:1 Mem:78.42M (Peak 78.42M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_210
+Fra:1 Mem:78.42M (Peak 78.42M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_330
+Fra:1 Mem:78.43M (Peak 78.43M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_-10
+Fra:1 Mem:78.52M (Peak 78.52M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_-6
+Fra:1 Mem:78.54M (Peak 78.54M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_10
+Fra:1 Mem:78.58M (Peak 78.57M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_-7.7
+Fra:1 Mem:78.68M (Peak 78.68M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_7.7
+Fra:1 Mem:78.71M (Peak 78.71M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_7.7_7.7
+Fra:1 Mem:78.73M (Peak 78.73M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_228.5_-6
+Fra:1 Mem:78.74M (Peak 78.74M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_90
+Fra:1 Mem:78.76M (Peak 78.76M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_210
+Fra:1 Mem:78.85M (Peak 78.85M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_330
+Fra:1 Mem:78.95M (Peak 78.95M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_33.0
+Fra:1 Mem:78.99M (Peak 78.99M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_161.0_-10
+Fra:1 Mem:79.00M (Peak 79.00M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_33.0
+Fra:1 Mem:79.10M (Peak 79.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_161.0_10
+Fra:1 Mem:79.10M (Peak 79.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_6
+Fra:1 Mem:79.15M (Peak 79.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_33.0
+Fra:1 Mem:79.20M (Peak 79.20M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_6
+Fra:1 Mem:79.25M (Peak 79.25M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_33.0
+Fra:1 Mem:79.35M (Peak 79.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_6
+Fra:1 Mem:79.36M (Peak 79.36M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_75.0
+Fra:1 Mem:79.37M (Peak 79.37M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_75.0
+Fra:1 Mem:79.45M (Peak 79.45M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_75.0
+Fra:1 Mem:79.45M (Peak 79.45M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_75.0
+Fra:1 Mem:79.48M (Peak 79.48M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_186.0_6
+Fra:1 Mem:79.49M (Peak 79.49M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_6
+Fra:1 Mem:79.66M (Peak 79.66M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_186.0_6
+Fra:1 Mem:79.72M (Peak 79.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_186.0
+Fra:1 Mem:79.73M (Peak 79.73M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_-6
+Fra:1 Mem:79.87M (Peak 79.87M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_-6
+Fra:1 Mem:79.94M (Peak 79.94M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Initializing
+Fra:1 Mem:59.84M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Waiting for render to start
+Fra:1 Mem:59.84M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene
+Fra:1 Mem:59.84M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Shaders
+Fra:1 Mem:59.84M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:59.92M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Procedurals
+Fra:1 Mem:59.92M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Background
+Fra:1 Mem:59.92M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera
+Fra:1 Mem:59.92M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:59.92M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects
+Fra:1 Mem:59.92M (Peak 79.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:59.99M (Peak 79.94M) | Time:00:00.07 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems
+Fra:1 Mem:59.99M (Peak 79.94M) | Time:00:00.07 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:59.99M (Peak 79.94M) | Time:00:00.07 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes
+Fra:1 Mem:59.99M (Peak 79.94M) | Time:00:00.07 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:59.99M (Peak 79.94M) | Time:00:00.07 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:60.85M (Peak 79.94M) | Time:00:00.07 | Mem:0.09M, Peak:0.09M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.07 | Mem:0.90M, Peak:0.90M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P06_hinged_slat_template 2/8 | Building BVH
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.07 | Mem:0.90M, Peak:0.90M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P08_guide_roller_template 3/8 | Building BVH
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.08 | Mem:1.45M, Peak:1.45M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P08_guide_roller_template 3/8 | Building BVH 0%
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.08 | Mem:1.86M, Peak:1.89M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P12_lower_guide_socket_template 7/8 | Building BVH
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.08 | Mem:1.92M, Peak:1.92M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P13_upper_guide_clamp_template 8/8 | Building BVH
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.08 | Mem:2.32M, Peak:2.61M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.08 | Mem:2.32M, Peak:2.61M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.09 | Mem:10.47M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:60.82M (Peak 79.94M) | Time:00:00.09 | Mem:10.47M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:64.62M (Peak 79.94M) | Time:00:00.09 | Mem:10.47M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:64.62M (Peak 79.94M) | Time:00:00.09 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects Flags
+Fra:1 Mem:64.62M (Peak 79.94M) | Time:00:00.09 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Images
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera Volume
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Integrator
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Film
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.28M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Baking
+Fra:1 Mem:64.63M (Peak 79.94M) | Time:00:00.09 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:64.64M (Peak 79.94M) | Time:00:00.10 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:64.64M (Peak 79.94M) | Time:00:00.10 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 0/12
+Fra:1 Mem:176.32M (Peak 176.32M) | Time:00:00.56 | Remaining:00:05.14 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 1/12
+Fra:1 Mem:223.32M (Peak 293.82M) | Time:00:26.57 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 12/12
+Fra:1 Mem:223.32M (Peak 293.82M) | Time:00:26.57 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\print_ready\preview\01_closed.png'
+Time: 00:27.20 (Saving: 00:00.59)
+
+RENDERED 01_closed.png
+Fra:72 Mem:74.32M (Peak 74.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_CASE
+Fra:72 Mem:74.32M (Peak 74.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_FRONT_RETAINER
+Fra:72 Mem:74.45M (Peak 74.45M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:72 Mem:75.00M (Peak 75.00M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:72 Mem:76.52M (Peak 76.52M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:72 Mem:76.55M (Peak 76.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_DRIVE_WHEEL
+Fra:72 Mem:76.72M (Peak 76.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_DRIVE_COVER
+Fra:72 Mem:76.90M (Peak 76.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_DIRECT_MOTOR_MOUNT_100.0
+Fra:72 Mem:76.91M (Peak 76.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LOWER_GUIDE_75.0
+Fra:72 Mem:77.03M (Peak 77.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_75.0
+Fra:72 Mem:77.07M (Peak 77.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_33.0
+Fra:72 Mem:77.10M (Peak 77.10M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_02
+Fra:72 Mem:77.17M (Peak 77.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:72 Mem:77.17M (Peak 77.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:72 Mem:77.17M (Peak 77.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_07
+Fra:72 Mem:77.18M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_08
+Fra:72 Mem:77.19M (Peak 77.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:72 Mem:77.19M (Peak 77.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_11
+Fra:72 Mem:77.19M (Peak 77.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_12
+Fra:72 Mem:77.20M (Peak 77.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_13
+Fra:72 Mem:77.20M (Peak 77.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_14
+Fra:72 Mem:77.21M (Peak 77.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:72 Mem:77.21M (Peak 77.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_17
+Fra:72 Mem:77.22M (Peak 77.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:72 Mem:77.22M (Peak 77.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_19
+Fra:72 Mem:77.23M (Peak 77.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_21
+Fra:72 Mem:77.23M (Peak 77.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_22
+Fra:72 Mem:77.24M (Peak 77.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_23
+Fra:72 Mem:77.25M (Peak 77.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_25
+Fra:72 Mem:77.25M (Peak 77.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_27
+Fra:72 Mem:77.25M (Peak 77.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_28
+Fra:72 Mem:77.26M (Peak 77.26M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_29
+Fra:72 Mem:77.26M (Peak 77.26M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_30
+Fra:72 Mem:77.26M (Peak 77.26M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_31
+Fra:72 Mem:77.27M (Peak 77.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_32
+Fra:72 Mem:77.27M (Peak 77.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_34
+Fra:72 Mem:77.28M (Peak 77.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_35
+Fra:72 Mem:77.29M (Peak 77.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_37
+Fra:72 Mem:77.29M (Peak 77.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_38
+Fra:72 Mem:77.30M (Peak 77.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_39
+Fra:72 Mem:77.30M (Peak 77.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_INPUT_MITER_ENVELOPE
+Fra:72 Mem:77.31M (Peak 77.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_OUTPUT_STEEL_SHAFT
+Fra:72 Mem:77.31M (Peak 77.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_SHAFT_BUSHING
+Fra:72 Mem:77.34M (Peak 77.34M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_POLOLU_3046
+Fra:72 Mem:77.38M (Peak 77.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_D_SHAFT
+Fra:72 Mem:77.41M (Peak 77.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_BRASS_REDUCER
+Fra:72 Mem:77.45M (Peak 77.45M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_MITER_ENVELOPE
+Fra:72 Mem:77.46M (Peak 77.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_INPUT_MITER_ENVELOPE
+Fra:72 Mem:77.50M (Peak 77.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_STEEL_SHAFT
+Fra:72 Mem:77.51M (Peak 77.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_POLOLU_3046
+Fra:72 Mem:77.51M (Peak 77.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_D_SHAFT
+Fra:72 Mem:77.56M (Peak 77.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_BRASS_REDUCER
+Fra:72 Mem:77.56M (Peak 77.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F01_open_lift_frame
+Fra:72 Mem:77.78M (Peak 77.78M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F02_cell_fixed_spacer_3mm
+Fra:72 Mem:77.85M (Peak 77.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F03_cell_loaded_spacer_3mm
+Fra:72 Mem:77.91M (Peak 77.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CARGO_TRAY
+Fra:72 Mem:77.96M (Peak 77.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_123.25
+Fra:72 Mem:78.00M (Peak 78.00M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_138.25
+Fra:72 Mem:78.00M (Peak 78.00M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_52
+Fra:72 Mem:78.01M (Peak 78.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_288
+Fra:72 Mem:78.05M (Peak 78.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_196_288
+Fra:72 Mem:78.08M (Peak 78.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_left
+Fra:72 Mem:78.09M (Peak 78.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_front
+Fra:72 Mem:78.10M (Peak 78.10M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_rear
+Fra:72 Mem:78.11M (Peak 78.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_DIRECT_MOTOR_100.0
+Fra:72 Mem:78.11M (Peak 78.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_100.0
+Fra:72 Mem:78.17M (Peak 78.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_100.0
+Fra:72 Mem:78.18M (Peak 78.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_161.0
+Fra:72 Mem:78.18M (Peak 78.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_161.0
+Fra:72 Mem:78.18M (Peak 78.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_75.0
+Fra:72 Mem:78.34M (Peak 78.34M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_75.0
+Fra:72 Mem:78.38M (Peak 78.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_33.0
+Fra:72 Mem:78.39M (Peak 78.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_33.0
+Fra:72 Mem:78.40M (Peak 78.40M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_228.5
+Fra:72 Mem:78.40M (Peak 78.40M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_228.5
+Fra:72 Mem:78.44M (Peak 78.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_-7.7_-7.7
+Fra:72 Mem:78.44M (Peak 78.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_-7.7_7.7
+Fra:72 Mem:78.50M (Peak 78.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_7.7_-7.7
+Fra:72 Mem:78.51M (Peak 78.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_90
+Fra:72 Mem:78.51M (Peak 78.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_210
+Fra:72 Mem:78.55M (Peak 78.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_330
+Fra:72 Mem:78.59M (Peak 78.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_-10
+Fra:72 Mem:78.59M (Peak 78.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_10
+Fra:72 Mem:78.61M (Peak 78.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_7.7
+Fra:72 Mem:78.65M (Peak 78.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_7.7_-7.7
+Fra:72 Mem:78.69M (Peak 78.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_90
+Fra:72 Mem:78.69M (Peak 78.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_210
+Fra:72 Mem:78.69M (Peak 78.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Fill
+Fra:72 Mem:78.73M (Peak 78.73M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_330
+Fra:72 Mem:78.77M (Peak 78.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_161.0_10
+Fra:72 Mem:78.77M (Peak 78.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_-6
+Fra:72 Mem:78.79M (Peak 78.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_-6
+Fra:72 Mem:78.81M (Peak 78.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_6
+Fra:72 Mem:78.85M (Peak 78.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_6
+Fra:72 Mem:78.87M (Peak 78.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_75.0
+Fra:72 Mem:78.92M (Peak 78.92M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_75.0
+Fra:72 Mem:78.94M (Peak 78.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_75.0
+Fra:72 Mem:78.94M (Peak 78.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_186.0_-6
+Fra:72 Mem:78.99M (Peak 78.99M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_186.0_6
+Fra:72 Mem:79.01M (Peak 79.01M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_186.0
+Fra:72 Mem:79.01M (Peak 79.01M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_186.0
+Fra:72 Mem:79.03M (Peak 79.03M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_186.0
+Fra:72 Mem:79.07M (Peak 79.07M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_186.0
+Fra:72 Mem:79.09M (Peak 79.09M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_-6
+Fra:72 Mem:79.09M (Peak 79.09M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_6
+Fra:72 Mem:79.10M (Peak 79.10M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_6
+Fra:72 Mem:79.14M (Peak 79.14M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_33.0
+Fra:72 Mem:79.16M (Peak 79.16M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_33.0
+Fra:72 Mem:79.17M (Peak 79.17M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_33.0
+Fra:72 Mem:79.20M (Peak 79.20M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_228.5_-6
+Fra:72 Mem:79.21M (Peak 79.21M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_-6
+Fra:72 Mem:79.24M (Peak 79.24M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_228.5_6
+Fra:72 Mem:79.25M (Peak 79.25M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_6
+Fra:72 Mem:79.27M (Peak 79.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_228.5
+Fra:72 Mem:79.30M (Peak 79.30M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_228.5
+Fra:72 Mem:79.32M (Peak 79.32M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_228.5
+Fra:72 Mem:79.34M (Peak 79.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_228.5
+Fra:72 Mem:79.35M (Peak 79.35M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_0
+Fra:72 Mem:79.37M (Peak 79.37M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_0
+Fra:72 Mem:79.38M (Peak 79.38M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_1
+Fra:72 Mem:79.42M (Peak 79.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_1
+Fra:72 Mem:79.45M (Peak 79.45M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_2
+Fra:72 Mem:79.47M (Peak 79.47M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_3
+Fra:72 Mem:79.48M (Peak 79.48M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_4
+Fra:72 Mem:79.52M (Peak 79.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_4
+Fra:72 Mem:79.55M (Peak 79.55M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_5
+Fra:72 Mem:79.56M (Peak 79.56M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_5
+Fra:72 Mem:79.61M (Peak 79.61M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_6
+Fra:72 Mem:79.65M (Peak 79.65M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_6
+Fra:72 Mem:79.66M (Peak 79.66M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_7
+Fra:72 Mem:79.69M (Peak 79.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_8
+Fra:72 Mem:79.73M (Peak 79.73M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_9
+Fra:72 Mem:79.75M (Peak 79.75M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_10
+Fra:72 Mem:79.77M (Peak 79.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_10
+Fra:72 Mem:79.82M (Peak 79.82M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_0
+Fra:72 Mem:79.85M (Peak 79.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_1
+Fra:72 Mem:79.94M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Initializing
+Fra:72 Mem:59.84M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Waiting for render to start
+Fra:72 Mem:59.84M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene
+Fra:72 Mem:59.84M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Shaders
+Fra:72 Mem:59.84M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:72 Mem:59.92M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Procedurals
+Fra:72 Mem:59.92M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Background
+Fra:72 Mem:59.92M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera
+Fra:72 Mem:59.92M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes Flags
+Fra:72 Mem:59.92M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects
+Fra:72 Mem:59.92M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:72 Mem:59.99M (Peak 79.94M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems
+Fra:72 Mem:59.99M (Peak 79.94M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:72 Mem:59.99M (Peak 79.94M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes
+Fra:72 Mem:59.99M (Peak 79.94M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:72 Mem:59.99M (Peak 79.94M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing attributes
+Fra:72 Mem:60.85M (Peak 79.94M) | Time:00:00.04 | Mem:0.09M, Peak:0.09M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:0.90M, Peak:0.90M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P14_rear_upper_guide_bridge_template 9/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:0.90M, Peak:0.90M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P06_hinged_slat_template 2/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:0.95M, Peak:0.95M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P06_hinged_slat_template 2/8 | Building BVH 0%
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:1.21M, Peak:1.26M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P13_upper_guide_clamp_template 8/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:1.33M, Peak:1.33M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P08_guide_roller_template 3/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:1.41M, Peak:1.42M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 4/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:1.71M, Peak:1.75M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P12_lower_guide_socket_template 7/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:1.99M, Peak:2.04M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P11_direct_motor_mount_template 6/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:2.28M, Peak:2.34M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P10_drive_wheel_cover_template 5/8 | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:2.32M, Peak:2.55M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.05 | Mem:2.32M, Peak:2.55M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building BVH
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.07 | Mem:10.48M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:72 Mem:60.82M (Peak 79.94M) | Time:00:00.07 | Mem:10.48M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing normals
+Fra:72 Mem:64.62M (Peak 79.94M) | Time:00:00.07 | Mem:10.48M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:72 Mem:64.62M (Peak 79.94M) | Time:00:00.07 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects Flags
+Fra:72 Mem:64.62M (Peak 79.94M) | Time:00:00.07 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Primitive Offsets
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Images
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera Volume
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights | Computing tree
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Integrator
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Film
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.29M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Baking
+Fra:72 Mem:64.63M (Peak 79.94M) | Time:00:00.07 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Device | Writing constant memory
+Fra:72 Mem:64.64M (Peak 79.94M) | Time:00:00.07 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:72 Mem:64.64M (Peak 79.94M) | Time:00:00.07 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 0/12
+Fra:72 Mem:176.32M (Peak 176.32M) | Time:00:01.16 | Remaining:00:11.95 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 1/12
+Fra:72 Mem:223.32M (Peak 293.82M) | Time:00:28.17 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 12/12
+Fra:72 Mem:223.32M (Peak 293.82M) | Time:00:28.17 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\print_ready\preview\06_open_floor_down.png'
+Time: 00:28.41 (Saving: 00:00.22)
+
+RENDERED 06_open_floor_down.png
+Fra:108 Mem:74.32M (Peak 74.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_CASE
+Fra:108 Mem:74.32M (Peak 74.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_FRONT_RETAINER
+Fra:108 Mem:74.87M (Peak 74.87M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:108 Mem:75.64M (Peak 75.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:108 Mem:76.31M (Peak 76.31M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:108 Mem:76.52M (Peak 76.52M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:108 Mem:76.55M (Peak 76.55M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_DRIVE_WHEEL
+Fra:108 Mem:76.55M (Peak 76.55M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_DRIVE_COVER
+Fra:108 Mem:76.90M (Peak 76.90M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_DIRECT_MOTOR_MOUNT_100.0
+Fra:108 Mem:76.97M (Peak 76.97M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LOWER_GUIDE_75.0
+Fra:108 Mem:77.04M (Peak 77.04M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_75.0
+Fra:108 Mem:77.05M (Peak 77.05M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_00
+Fra:108 Mem:77.07M (Peak 77.07M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_02
+Fra:108 Mem:77.12M (Peak 77.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:108 Mem:77.17M (Peak 77.17M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:108 Mem:77.17M (Peak 77.17M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:108 Mem:77.18M (Peak 77.18M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_07
+Fra:108 Mem:77.18M (Peak 77.18M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_11
+Fra:108 Mem:77.19M (Peak 77.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_12
+Fra:108 Mem:77.19M (Peak 77.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_13
+Fra:108 Mem:77.20M (Peak 77.20M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:108 Mem:77.21M (Peak 77.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:108 Mem:77.23M (Peak 77.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:108 Mem:77.23M (Peak 77.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_22
+Fra:108 Mem:77.23M (Peak 77.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_23
+Fra:108 Mem:77.24M (Peak 77.24M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_24
+Fra:108 Mem:77.24M (Peak 77.24M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_25
+Fra:108 Mem:77.24M (Peak 77.24M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_26
+Fra:108 Mem:77.25M (Peak 77.25M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_27
+Fra:108 Mem:77.25M (Peak 77.25M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_28
+Fra:108 Mem:77.26M (Peak 77.26M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_29
+Fra:108 Mem:77.26M (Peak 77.26M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_31
+Fra:108 Mem:77.27M (Peak 77.27M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_32
+Fra:108 Mem:77.27M (Peak 77.27M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_33
+Fra:108 Mem:77.28M (Peak 77.28M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_35
+Fra:108 Mem:77.28M (Peak 77.28M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_36
+Fra:108 Mem:77.29M (Peak 77.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_37
+Fra:108 Mem:77.29M (Peak 77.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_38
+Fra:108 Mem:77.30M (Peak 77.30M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_39
+Fra:108 Mem:77.30M (Peak 77.30M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_OUTPUT_STEEL_SHAFT
+Fra:108 Mem:77.35M (Peak 77.35M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_SHAFT_BUSHING
+Fra:108 Mem:77.40M (Peak 77.40M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_D_SHAFT
+Fra:108 Mem:77.40M (Peak 77.40M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_MITER_ENVELOPE
+Fra:108 Mem:77.50M (Peak 77.50M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_INPUT_MITER_ENVELOPE
+Fra:108 Mem:77.51M (Peak 77.51M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_D_SHAFT
+Fra:108 Mem:77.58M (Peak 77.58M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_BRASS_REDUCER
+Fra:108 Mem:77.58M (Peak 77.58M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F03_cell_loaded_spacer_3mm
+Fra:108 Mem:77.61M (Peak 77.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F02_cell_fixed_spacer_3mm
+Fra:108 Mem:77.61M (Peak 77.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CARGO_TRAY
+Fra:108 Mem:77.86M (Peak 77.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_123.25
+Fra:108 Mem:77.92M (Peak 77.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_138.25
+Fra:108 Mem:78.01M (Peak 78.01M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_LOADED_M6_138.25
+Fra:108 Mem:78.02M (Peak 78.02M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_288
+Fra:108 Mem:78.12M (Peak 78.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_196_52
+Fra:108 Mem:78.07M (Peak 78.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_right
+Fra:108 Mem:78.08M (Peak 78.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_front
+Fra:108 Mem:78.09M (Peak 78.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_rear
+Fra:108 Mem:78.09M (Peak 78.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_DIRECT_MOTOR_100.0
+Fra:108 Mem:78.10M (Peak 78.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_100.0
+Fra:108 Mem:78.10M (Peak 78.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_DIRECT_MOTOR_161.0
+Fra:108 Mem:78.15M (Peak 78.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_161.0
+Fra:108 Mem:78.19M (Peak 78.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_161.0
+Fra:108 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_75.0
+Fra:108 Mem:78.39M (Peak 78.39M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_186.0
+Fra:108 Mem:78.39M (Peak 78.39M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_33.0
+Fra:108 Mem:78.40M (Peak 78.40M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_228.5
+Fra:108 Mem:78.42M (Peak 78.42M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_228.5
+Fra:108 Mem:78.45M (Peak 78.45M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_-7.7_-7.7
+Fra:108 Mem:78.46M (Peak 78.46M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_7.7_7.7
+Fra:108 Mem:78.51M (Peak 78.51M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_90
+Fra:108 Mem:78.52M (Peak 78.52M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_210
+Fra:108 Mem:78.57M (Peak 78.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_330
+Fra:108 Mem:78.61M (Peak 78.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_-10
+Fra:108 Mem:78.61M (Peak 78.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_-7.7
+Fra:108 Mem:78.62M (Peak 78.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_7.7
+Fra:108 Mem:78.67M (Peak 78.67M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_90
+Fra:108 Mem:78.71M (Peak 78.71M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_210
+Fra:108 Mem:78.75M (Peak 78.75M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_330
+Fra:108 Mem:78.75M (Peak 78.75M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_161.0_10
+Fra:108 Mem:78.80M (Peak 78.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_-6
+Fra:108 Mem:78.81M (Peak 78.81M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_-6
+Fra:108 Mem:78.84M (Peak 78.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_6
+Fra:108 Mem:78.86M (Peak 78.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_6
+Fra:108 Mem:78.87M (Peak 78.87M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_75.0
+Fra:108 Mem:78.90M (Peak 78.90M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_75.0
+Fra:108 Mem:78.96M (Peak 78.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_75.0
+Fra:108 Mem:78.97M (Peak 78.97M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_186.0_6
+Fra:108 Mem:78.97M (Peak 78.97M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_186.0_6
+Fra:108 Mem:79.01M (Peak 79.01M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_186.0
+Fra:108 Mem:79.02M (Peak 79.02M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_186.0
+Fra:108 Mem:79.04M (Peak 79.04M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_186.0
+Fra:108 Mem:79.07M (Peak 79.07M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_-6
+Fra:108 Mem:79.11M (Peak 79.11M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_-6
+Fra:108 Mem:79.13M (Peak 79.13M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_6
+Fra:108 Mem:79.13M (Peak 79.13M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_33.0
+Fra:108 Mem:79.17M (Peak 79.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_33.0
+Fra:108 Mem:79.21M (Peak 79.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_228.5_-6
+Fra:108 Mem:79.23M (Peak 79.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_228.5_6
+Fra:108 Mem:79.27M (Peak 79.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_6
+Fra:108 Mem:79.29M (Peak 79.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Rim
+Fra:108 Mem:79.31M (Peak 79.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_228.5
+Fra:108 Mem:79.31M (Peak 79.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Fill
+Fra:108 Mem:79.32M (Peak 79.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Key
+Fra:108 Mem:79.33M (Peak 79.33M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_0
+Fra:108 Mem:79.37M (Peak 79.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_1
+Fra:108 Mem:79.38M (Peak 79.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_5
+Fra:108 Mem:79.41M (Peak 79.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_2
+Fra:108 Mem:79.42M (Peak 79.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_3
+Fra:108 Mem:79.46M (Peak 79.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_3
+Fra:108 Mem:79.50M (Peak 79.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_4
+Fra:108 Mem:79.50M (Peak 79.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_4
+Fra:108 Mem:79.51M (Peak 79.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_5
+Fra:108 Mem:79.56M (Peak 79.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_5
+Fra:108 Mem:79.58M (Peak 79.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_7
+Fra:108 Mem:79.61M (Peak 79.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_7
+Fra:108 Mem:79.68M (Peak 79.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_8
+Fra:108 Mem:79.69M (Peak 79.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_FRONT_M2_9
+Fra:108 Mem:79.70M (Peak 79.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_9
+Fra:108 Mem:79.76M (Peak 79.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_10
+Fra:108 Mem:79.79M (Peak 79.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_0
+Fra:108 Mem:79.80M (Peak 79.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_1
+Fra:108 Mem:79.84M (Peak 79.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_2
+Fra:108 Mem:79.94M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Initializing
+Fra:108 Mem:59.84M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Waiting for render to start
+Fra:108 Mem:59.84M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene
+Fra:108 Mem:59.84M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Shaders
+Fra:108 Mem:59.84M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:108 Mem:59.92M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Procedurals
+Fra:108 Mem:59.92M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Background
+Fra:108 Mem:59.92M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera
+Fra:108 Mem:59.92M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes Flags
+Fra:108 Mem:59.92M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects
+Fra:108 Mem:59.92M (Peak 79.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:108 Mem:59.99M (Peak 79.94M) | Time:00:00.03 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems
+Fra:108 Mem:59.99M (Peak 79.94M) | Time:00:00.03 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:108 Mem:59.99M (Peak 79.94M) | Time:00:00.03 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes
+Fra:108 Mem:59.99M (Peak 79.94M) | Time:00:00.03 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:108 Mem:59.99M (Peak 79.94M) | Time:00:00.03 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing attributes
+Fra:108 Mem:60.85M (Peak 79.94M) | Time:00:00.03 | Mem:0.09M, Peak:0.09M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:0.90M, Peak:0.90M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P08_guide_roller_template 3/8 | Building BVH
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:0.90M, Peak:0.90M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P11_direct_motor_mount_template 6/8 | Building BVH
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:0.91M, Peak:0.91M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P11_direct_motor_mount_template 6/8 | Building BVH 0%
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:1.07M, Peak:1.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P11_direct_motor_mount_template 6/8 | Building BVH
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:1.56M, Peak:1.56M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P12_lower_guide_socket_template 7/8 | Building BVH
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:1.59M, Peak:1.64M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P13_upper_guide_clamp_template 8/8 | Building BVH
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:1.85M, Peak:1.85M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P14_rear_upper_guide_bridge_template 9/8 | Building BVH
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:2.32M, Peak:2.54M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.03 | Mem:2.32M, Peak:2.54M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building BVH
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.04 | Mem:10.48M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:108 Mem:60.82M (Peak 79.94M) | Time:00:00.04 | Mem:10.48M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing normals
+Fra:108 Mem:64.62M (Peak 79.94M) | Time:00:00.05 | Mem:10.48M, Peak:14.17M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:108 Mem:64.62M (Peak 79.94M) | Time:00:00.05 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects Flags
+Fra:108 Mem:64.62M (Peak 79.94M) | Time:00:00.05 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Primitive Offsets
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Images
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera Volume
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.28M, Peak:14.28M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.36M, Peak:14.36M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights | Computing tree
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Integrator
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Film
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.29M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Baking
+Fra:108 Mem:64.63M (Peak 79.94M) | Time:00:00.05 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Device | Writing constant memory
+Fra:108 Mem:64.64M (Peak 79.94M) | Time:00:00.05 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:108 Mem:64.64M (Peak 79.94M) | Time:00:00.05 | Mem:14.37M, Peak:14.37M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 0/12
+Fra:108 Mem:176.32M (Peak 176.32M) | Time:00:00.59 | Remaining:00:05.94 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 1/12
+Fra:108 Mem:223.32M (Peak 293.82M) | Time:00:20.90 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 12/12
+Fra:108 Mem:223.32M (Peak 293.82M) | Time:00:20.90 | Mem:125.99M, Peak:125.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\print_ready\preview\02_open_lift_up.png'
+Time: 00:21.21 (Saving: 00:00.29)
+
+RENDERED 02_open_lift_up.png
+Fra:1 Mem:74.41M (Peak 74.41M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_CASE
+Fra:1 Mem:74.41M (Peak 74.41M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_BOTTOM_RETURN_COVER
+Fra:1 Mem:74.60M (Peak 74.60M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:1 Mem:74.81M (Peak 74.81M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:1 Mem:75.64M (Peak 75.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:1 Mem:75.81M (Peak 75.81M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:1 Mem:75.91M (Peak 75.91M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_DRIVE_WHEEL
+Fra:1 Mem:76.21M (Peak 76.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_DIRECT_MOTOR_MOUNT_100.0
+Fra:1 Mem:76.21M (Peak 76.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LOWER_GUIDE_75.0
+Fra:1 Mem:76.34M (Peak 76.34M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_75.0
+Fra:1 Mem:76.56M (Peak 76.56M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_00
+Fra:1 Mem:76.62M (Peak 76.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_01
+Fra:1 Mem:76.62M (Peak 76.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_02
+Fra:1 Mem:76.63M (Peak 76.63M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_03
+Fra:1 Mem:76.64M (Peak 76.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:1 Mem:76.62M (Peak 76.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:1 Mem:76.62M (Peak 76.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_07
+Fra:1 Mem:76.63M (Peak 76.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_08
+Fra:1 Mem:76.63M (Peak 76.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:1 Mem:76.64M (Peak 76.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_10
+Fra:1 Mem:76.64M (Peak 76.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_11
+Fra:1 Mem:76.65M (Peak 76.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_12
+Fra:1 Mem:76.65M (Peak 76.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_13
+Fra:1 Mem:76.66M (Peak 76.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_14
+Fra:1 Mem:76.66M (Peak 76.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:1 Mem:76.67M (Peak 76.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_16
+Fra:1 Mem:76.67M (Peak 76.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_17
+Fra:1 Mem:76.67M (Peak 76.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:1 Mem:76.68M (Peak 76.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_19
+Fra:1 Mem:76.68M (Peak 76.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:1 Mem:76.68M (Peak 76.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_21
+Fra:1 Mem:76.69M (Peak 76.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_22
+Fra:1 Mem:76.69M (Peak 76.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_23
+Fra:1 Mem:76.70M (Peak 76.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_24
+Fra:1 Mem:76.70M (Peak 76.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_26
+Fra:1 Mem:76.70M (Peak 76.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_27
+Fra:1 Mem:76.71M (Peak 76.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_28
+Fra:1 Mem:76.80M (Peak 76.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_29
+Fra:1 Mem:76.80M (Peak 76.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_30
+Fra:1 Mem:76.81M (Peak 76.81M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_31
+Fra:1 Mem:76.81M (Peak 76.81M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_32
+Fra:1 Mem:76.82M (Peak 76.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_33
+Fra:1 Mem:76.82M (Peak 76.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_34
+Fra:1 Mem:76.82M (Peak 76.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_35
+Fra:1 Mem:76.83M (Peak 76.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_36
+Fra:1 Mem:76.83M (Peak 76.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_37
+Fra:1 Mem:76.83M (Peak 76.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_38
+Fra:1 Mem:76.84M (Peak 76.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_39
+Fra:1 Mem:76.84M (Peak 76.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:76.84M (Peak 76.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_INPUT_MITER_ENVELOPE
+Fra:1 Mem:76.93M (Peak 76.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_OUTPUT_STEEL_SHAFT
+Fra:1 Mem:76.94M (Peak 76.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_POLOLU_3046
+Fra:1 Mem:76.94M (Peak 76.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_D_SHAFT
+Fra:1 Mem:76.99M (Peak 76.99M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_BRASS_REDUCER
+Fra:1 Mem:76.99M (Peak 76.99M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_MITER_ENVELOPE
+Fra:1 Mem:77.07M (Peak 77.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_INPUT_MITER_ENVELOPE
+Fra:1 Mem:77.18M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_STEEL_SHAFT
+Fra:1 Mem:77.11M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_D_SHAFT
+Fra:1 Mem:77.13M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_BRASS_REDUCER
+Fra:1 Mem:77.13M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F01_open_lift_frame
+Fra:1 Mem:77.13M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F02_cell_fixed_spacer_3mm
+Fra:1 Mem:77.14M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:77.15M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F03_cell_loaded_spacer_3mm
+Fra:1 Mem:77.19M (Peak 77.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CARGO_TRAY
+Fra:1 Mem:77.41M (Peak 77.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_123.25
+Fra:1 Mem:77.50M (Peak 77.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_LOADED_M6_123.25
+Fra:1 Mem:77.58M (Peak 77.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_138.25
+Fra:1 Mem:77.59M (Peak 77.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_LOADED_M6_138.25
+Fra:1 Mem:77.65M (Peak 77.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_288
+Fra:1 Mem:77.60M (Peak 77.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_196_52
+Fra:1 Mem:77.62M (Peak 77.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_196_288
+Fra:1 Mem:77.65M (Peak 77.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_left
+Fra:1 Mem:77.66M (Peak 77.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_right
+Fra:1 Mem:77.67M (Peak 77.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_rear
+Fra:1 Mem:77.67M (Peak 77.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_DIRECT_MOTOR_100.0
+Fra:1 Mem:77.72M (Peak 77.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_100.0
+Fra:1 Mem:77.75M (Peak 77.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_100.0
+Fra:1 Mem:77.75M (Peak 77.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_161.0
+Fra:1 Mem:77.75M (Peak 77.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_5
+Fra:1 Mem:77.87M (Peak 77.87M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_4
+Fra:1 Mem:77.90M (Peak 77.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_75.0
+Fra:1 Mem:77.92M (Peak 77.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_3
+Fra:1 Mem:77.93M (Peak 77.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_186.0
+Fra:1 Mem:77.96M (Peak 77.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_186.0
+Fra:1 Mem:77.96M (Peak 77.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_33.0
+Fra:1 Mem:78.03M (Peak 78.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_33.0
+Fra:1 Mem:78.04M (Peak 78.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_228.5
+Fra:1 Mem:78.08M (Peak 78.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_-7.7_-7.7
+Fra:1 Mem:78.11M (Peak 78.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_-7.7_7.7
+Fra:1 Mem:78.11M (Peak 78.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_7.7_7.7
+Fra:1 Mem:78.12M (Peak 78.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_90
+Fra:1 Mem:78.18M (Peak 78.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_210
+Fra:1 Mem:78.19M (Peak 78.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_330
+Fra:1 Mem:78.24M (Peak 78.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_-10
+Fra:1 Mem:78.27M (Peak 78.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_-7.7
+Fra:1 Mem:78.28M (Peak 78.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_7.7
+Fra:1 Mem:78.30M (Peak 78.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_0
+Fra:1 Mem:78.32M (Peak 78.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_7.7_7.7
+Fra:1 Mem:78.36M (Peak 78.36M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_90
+Fra:1 Mem:78.38M (Peak 78.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_210
+Fra:1 Mem:78.42M (Peak 78.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_330
+Fra:1 Mem:78.45M (Peak 78.45M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_161.0_10
+Fra:1 Mem:78.46M (Peak 78.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_10
+Fra:1 Mem:78.50M (Peak 78.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_-6
+Fra:1 Mem:78.50M (Peak 78.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_9
+Fra:1 Mem:78.54M (Peak 78.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_6
+Fra:1 Mem:78.56M (Peak 78.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_8
+Fra:1 Mem:78.59M (Peak 78.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_6
+Fra:1 Mem:78.60M (Peak 78.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_7
+Fra:1 Mem:78.63M (Peak 78.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_75.0
+Fra:1 Mem:78.65M (Peak 78.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_6
+Fra:1 Mem:78.66M (Peak 78.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_75.0
+Fra:1 Mem:78.68M (Peak 78.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_75.0
+Fra:1 Mem:78.69M (Peak 78.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_186.0_-6
+Fra:1 Mem:78.71M (Peak 78.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_186.0_-6
+Fra:1 Mem:78.73M (Peak 78.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_186.0_6
+Fra:1 Mem:78.77M (Peak 78.77M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_5
+Fra:1 Mem:78.77M (Peak 78.77M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_186.0
+Fra:1 Mem:78.79M (Peak 78.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_4
+Fra:1 Mem:78.83M (Peak 78.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_3
+Fra:1 Mem:78.85M (Peak 78.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_186.0
+Fra:1 Mem:78.85M (Peak 78.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_2
+Fra:1 Mem:78.88M (Peak 78.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_186.0
+Fra:1 Mem:78.89M (Peak 78.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_1
+Fra:1 Mem:78.91M (Peak 78.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_186.0
+Fra:1 Mem:78.94M (Peak 78.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_-6
+Fra:1 Mem:78.96M (Peak 78.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_6
+Fra:1 Mem:79.00M (Peak 79.00M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_6
+Fra:1 Mem:79.00M (Peak 79.00M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_33.0
+Fra:1 Mem:79.05M (Peak 79.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_33.0
+Fra:1 Mem:79.07M (Peak 79.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_33.0
+Fra:1 Mem:79.08M (Peak 79.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_33.0
+Fra:1 Mem:79.10M (Peak 79.10M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_-6
+Fra:1 Mem:79.13M (Peak 79.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_228.5_6
+Fra:1 Mem:79.13M (Peak 79.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_228.5
+Fra:1 Mem:79.18M (Peak 79.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_228.5
+Fra:1 Mem:79.21M (Peak 79.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_228.5
+Fra:1 Mem:79.28M (Peak 79.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Initializing
+Fra:1 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Waiting for render to start
+Fra:1 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene
+Fra:1 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Shaders
+Fra:1 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Procedurals
+Fra:1 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Background
+Fra:1 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera
+Fra:1 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects
+Fra:1 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems
+Fra:1 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes
+Fra:1 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:60.48M (Peak 79.28M) | Time:00:00.04 | Mem:0.08M, Peak:0.08M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.71M, Peak:0.71M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P08_guide_roller_template 3/7 | Building BVH
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.71M, Peak:0.71M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P06_hinged_slat_template 2/7 | Building BVH
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.71M, Peak:0.71M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P14_rear_upper_guide_bridge_template 8/7 | Building BVH
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.96M, Peak:0.97M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 4/7 | Building BVH
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:1.30M, Peak:1.35M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P13_upper_guide_clamp_template 7/7 | Building BVH
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:1.65M, Peak:1.70M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P12_lower_guide_socket_template 6/7 | Building BVH
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:1.96M, Peak:1.99M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P11_direct_motor_mount_template 5/7 | Building BVH
+Fra:1 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:2.02M, Peak:2.24M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:60.46M (Peak 79.28M) | Time:00:00.04 | Mem:2.02M, Peak:2.24M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:60.46M (Peak 79.28M) | Time:00:00.05 | Mem:8.16M, Peak:10.94M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:60.46M (Peak 79.28M) | Time:00:00.05 | Mem:8.16M, Peak:10.94M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:8.16M, Peak:10.94M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:11.11M, Peak:11.11M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects Flags
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:11.11M, Peak:11.11M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:11.11M, Peak:11.11M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Images
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:11.11M, Peak:11.11M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera Volume
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:11.11M, Peak:11.11M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights
+Fra:1 Mem:63.41M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:63.42M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Integrator
+Fra:1 Mem:63.42M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Film
+Fra:1 Mem:63.42M (Peak 79.28M) | Time:00:00.05 | Mem:11.12M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:63.42M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Baking
+Fra:1 Mem:63.42M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:63.43M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:63.43M (Peak 79.28M) | Time:00:00.05 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 0/12
+Fra:1 Mem:175.11M (Peak 175.11M) | Time:00:01.33 | Remaining:00:14.05 | Mem:122.82M, Peak:122.82M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 1/12
+Fra:1 Mem:222.11M (Peak 292.60M) | Time:00:33.10 | Mem:122.82M, Peak:122.82M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 12/12
+Fra:1 Mem:222.11M (Peak 292.60M) | Time:00:33.10 | Mem:122.82M, Peak:122.82M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\print_ready\preview\03_cutaway_closed.png'
+Time: 00:33.42 (Saving: 00:00.31)
+
+RENDERED 03_cutaway_closed.png
+Fra:108 Mem:74.91M (Peak 74.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_CASE
+Fra:108 Mem:74.91M (Peak 74.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_BOTTOM_RETURN_COVER
+Fra:108 Mem:75.43M (Peak 75.43M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_REAR_RETAINER
+Fra:108 Mem:75.45M (Peak 75.45M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_00
+Fra:108 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LEFT_SLAT_01
+Fra:108 Mem:76.16M (Peak 76.16M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_front_ROLLER_00
+Fra:108 Mem:76.18M (Peak 76.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_DRIVE_WHEEL
+Fra:108 Mem:76.18M (Peak 76.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_DIRECT_MOTOR_MOUNT_100.0
+Fra:108 Mem:76.54M (Peak 76.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_LOWER_GUIDE_75.0
+Fra:108 Mem:76.54M (Peak 76.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_75.0
+Fra:108 Mem:76.61M (Peak 76.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_UPPER_GUIDE_33.0
+Fra:108 Mem:76.70M (Peak 76.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_00
+Fra:108 Mem:76.73M (Peak 76.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_02
+Fra:108 Mem:76.73M (Peak 76.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_04
+Fra:108 Mem:76.73M (Peak 76.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_05
+Fra:108 Mem:76.74M (Peak 76.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_06
+Fra:108 Mem:76.74M (Peak 76.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_07
+Fra:108 Mem:76.75M (Peak 76.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_09
+Fra:108 Mem:76.76M (Peak 76.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_11
+Fra:108 Mem:76.76M (Peak 76.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_13
+Fra:108 Mem:76.77M (Peak 76.77M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_14
+Fra:108 Mem:76.77M (Peak 76.77M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_15
+Fra:108 Mem:76.77M (Peak 76.77M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_16
+Fra:108 Mem:76.78M (Peak 76.78M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_17
+Fra:108 Mem:76.78M (Peak 76.78M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_18
+Fra:108 Mem:76.79M (Peak 76.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_19
+Fra:108 Mem:76.79M (Peak 76.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_20
+Fra:108 Mem:76.79M (Peak 76.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_21
+Fra:108 Mem:76.79M (Peak 76.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_22
+Fra:108 Mem:76.80M (Peak 76.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_23
+Fra:108 Mem:76.81M (Peak 76.81M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_25
+Fra:108 Mem:76.81M (Peak 76.81M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_26
+Fra:108 Mem:76.82M (Peak 76.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_27
+Fra:108 Mem:76.82M (Peak 76.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_28
+Fra:108 Mem:76.83M (Peak 76.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_29
+Fra:108 Mem:76.83M (Peak 76.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_30
+Fra:108 Mem:76.84M (Peak 76.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_32
+Fra:108 Mem:76.84M (Peak 76.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_31
+Fra:108 Mem:76.85M (Peak 76.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_35
+Fra:108 Mem:76.85M (Peak 76.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_36
+Fra:108 Mem:76.85M (Peak 76.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_37
+Fra:108 Mem:76.86M (Peak 76.86M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_38
+Fra:108 Mem:76.86M (Peak 76.86M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_left_STEEL_PIN_39
+Fra:108 Mem:76.87M (Peak 76.87M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_OUTPUT_MITER_ENVELOPE
+Fra:108 Mem:76.91M (Peak 76.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_INPUT_MITER_ENVELOPE
+Fra:108 Mem:76.95M (Peak 76.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_OUTPUT_STEEL_SHAFT
+Fra:108 Mem:76.96M (Peak 76.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_SHAFT_BUSHING
+Fra:108 Mem:76.98M (Peak 76.98M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_POLOLU_3046
+Fra:108 Mem:76.98M (Peak 76.98M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_D_SHAFT
+Fra:108 Mem:76.99M (Peak 76.99M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_upper_MOTOR_BRASS_REDUCER
+Fra:108 Mem:77.02M (Peak 77.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_MITER_ENVELOPE
+Fra:108 Mem:77.06M (Peak 77.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_INPUT_MITER_ENVELOPE
+Fra:108 Mem:77.11M (Peak 77.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_OUTPUT_STEEL_SHAFT
+Fra:108 Mem:77.11M (Peak 77.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_SHAFT_BUSHING
+Fra:108 Mem:77.13M (Peak 77.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_POLOLU_3046
+Fra:108 Mem:77.13M (Peak 77.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_D_SHAFT
+Fra:108 Mem:77.14M (Peak 77.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | S_lower_MOTOR_BRASS_REDUCER
+Fra:108 Mem:77.18M (Peak 77.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F01_open_lift_frame
+Fra:108 Mem:77.46M (Peak 77.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F02_cell_fixed_spacer_3mm
+Fra:108 Mem:77.48M (Peak 77.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F03_cell_loaded_spacer_3mm
+Fra:108 Mem:77.50M (Peak 77.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOAD_CELL_L6D_3kg
+Fra:108 Mem:77.52M (Peak 77.52M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CARGO_TRAY
+Fra:108 Mem:77.55M (Peak 77.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_123.25
+Fra:108 Mem:77.56M (Peak 77.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_LOADED_M6_123.25
+Fra:108 Mem:77.58M (Peak 77.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_FIXED_M6_138.25
+Fra:108 Mem:77.59M (Peak 77.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_CELL_LOADED_M6_138.25
+Fra:108 Mem:77.62M (Peak 77.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_52
+Fra:108 Mem:77.62M (Peak 77.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_66_288
+Fra:108 Mem:77.63M (Peak 77.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F04_overload_stop_196_288
+Fra:108 Mem:77.65M (Peak 77.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_right
+Fra:108 Mem:77.66M (Peak 77.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F05_moving_guard_front
+Fra:108 Mem:77.66M (Peak 77.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_DIRECT_MOTOR_100.0
+Fra:108 Mem:77.70M (Peak 77.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_100.0
+Fra:108 Mem:77.72M (Peak 77.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_100.0
+Fra:108 Mem:77.72M (Peak 77.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_SCREW_161.0
+Fra:108 Mem:77.73M (Peak 77.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LEAD_NUT_161.0
+Fra:108 Mem:77.80M (Peak 77.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_75.0
+Fra:108 Mem:77.85M (Peak 77.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_75.0
+Fra:108 Mem:77.89M (Peak 77.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | F06_guide_shaft_186.0
+Fra:108 Mem:77.90M (Peak 77.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_33.0
+Fra:108 Mem:77.93M (Peak 77.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LM6LUU_228.5
+Fra:108 Mem:77.98M (Peak 77.98M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_-7.7_7.7
+Fra:108 Mem:78.06M (Peak 78.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_100.0_7.7_-7.7
+Fra:108 Mem:78.06M (Peak 78.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_90
+Fra:108 Mem:78.09M (Peak 78.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_210
+Fra:108 Mem:78.12M (Peak 78.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_100.0_330
+Fra:108 Mem:78.13M (Peak 78.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_-10
+Fra:108 Mem:78.17M (Peak 78.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_100.0_10
+Fra:108 Mem:78.19M (Peak 78.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_-7.7_-7.7
+Fra:108 Mem:78.21M (Peak 78.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_7.7_-7.7
+Fra:108 Mem:78.23M (Peak 78.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_M2_161.0_7.7_7.7
+Fra:108 Mem:78.28M (Peak 78.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Rim
+Fra:108 Mem:78.29M (Peak 78.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_210
+Fra:108 Mem:78.30M (Peak 78.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Fill
+Fra:108 Mem:78.31M (Peak 78.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_NUT_M3_161.0_330
+Fra:108 Mem:78.35M (Peak 78.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_MOTOR_FOOT_M3_161.0_-10
+Fra:108 Mem:78.35M (Peak 78.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_-6
+Fra:108 Mem:78.38M (Peak 78.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_-6
+Fra:108 Mem:78.41M (Peak 78.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_75.0_6
+Fra:108 Mem:78.42M (Peak 78.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_75.0_6
+Fra:108 Mem:78.43M (Peak 78.43M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_75.0
+Fra:108 Mem:78.44M (Peak 78.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_75.0
+Fra:108 Mem:78.46M (Peak 78.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | Key
+Fra:108 Mem:78.47M (Peak 78.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_75.0
+Fra:108 Mem:78.48M (Peak 78.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_75.0
+Fra:108 Mem:78.51M (Peak 78.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_186.0_-6
+Fra:108 Mem:78.54M (Peak 78.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_186.0_-6
+Fra:108 Mem:78.54M (Peak 78.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_186.0_6
+Fra:108 Mem:78.54M (Peak 78.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_5
+Fra:108 Mem:78.56M (Peak 78.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_186.0
+Fra:108 Mem:78.58M (Peak 78.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_186.0
+Fra:108 Mem:78.60M (Peak 78.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_186.0
+Fra:108 Mem:78.60M (Peak 78.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_186.0
+Fra:108 Mem:78.63M (Peak 78.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_-6
+Fra:108 Mem:78.64M (Peak 78.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_4
+Fra:108 Mem:78.68M (Peak 78.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_-6
+Fra:108 Mem:78.68M (Peak 78.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_3
+Fra:108 Mem:78.71M (Peak 78.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_33.0_6
+Fra:108 Mem:78.74M (Peak 78.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_2
+Fra:108 Mem:78.76M (Peak 78.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_33.0_6
+Fra:108 Mem:78.79M (Peak 78.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_1
+Fra:108 Mem:78.79M (Peak 78.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_LOWER_33.0
+Fra:108 Mem:78.82M (Peak 78.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_33.0
+Fra:108 Mem:78.82M (Peak 78.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BOTTOM_M2_0
+Fra:108 Mem:78.83M (Peak 78.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_33.0
+Fra:108 Mem:78.86M (Peak 78.86M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_UPPER_GUIDE_M2_228.5_-6
+Fra:108 Mem:78.90M (Peak 78.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_-6
+Fra:108 Mem:78.91M (Peak 78.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_10
+Fra:108 Mem:78.92M (Peak 78.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_LOWER_GUIDE_M2_228.5_6
+Fra:108 Mem:78.96M (Peak 78.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_GUIDE_SET_M2_UPPER_228.5
+Fra:108 Mem:78.97M (Peak 78.97M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_M25_228.5
+Fra:108 Mem:78.99M (Peak 78.99M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_BEARING_CLAMP_NUT_228.5
+Fra:108 Mem:79.00M (Peak 79.00M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_0
+Fra:108 Mem:79.03M (Peak 79.03M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_1
+Fra:108 Mem:79.03M (Peak 79.03M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_2
+Fra:108 Mem:79.05M (Peak 79.05M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_3
+Fra:108 Mem:79.09M (Peak 79.09M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_4
+Fra:108 Mem:79.13M (Peak 79.13M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_9
+Fra:108 Mem:79.13M (Peak 79.13M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_6
+Fra:108 Mem:79.16M (Peak 79.16M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_7
+Fra:108 Mem:79.17M (Peak 79.17M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Synchronizing object | C_TRACK_REAR_M2_8
+Fra:108 Mem:79.28M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Initializing
+Fra:108 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Waiting for render to start
+Fra:108 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene
+Fra:108 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Shaders
+Fra:108 Mem:59.66M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:108 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Procedurals
+Fra:108 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Background
+Fra:108 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera
+Fra:108 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes Flags
+Fra:108 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects
+Fra:108 Mem:59.74M (Peak 79.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:108 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems
+Fra:108 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:108 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Meshes
+Fra:108 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:108 Mem:59.81M (Peak 79.28M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing attributes
+Fra:108 Mem:60.48M (Peak 79.28M) | Time:00:00.04 | Mem:0.08M, Peak:0.08M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.71M, Peak:0.71M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P14_rear_upper_guide_bridge_template 8/7 | Building BVH
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.71M, Peak:0.71M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P06_hinged_slat_template 2/7 | Building BVH
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.71M, Peak:0.71M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P08_guide_roller_template 3/7 | Building BVH
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.88M, Peak:0.88M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P08_guide_roller_template 3/7 | Building BVH 0%
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.94M, Peak:0.94M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P09_drive_sprocket_template 4/7 | Building BVH
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:0.95M, Peak:0.95M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P11_direct_motor_mount_template 5/7 | Building BVH
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:1.18M, Peak:1.19M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P12_lower_guide_socket_template 6/7 | Building BVH
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.04 | Mem:1.23M, Peak:1.23M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Geometry BVH P13_upper_guide_clamp_template 7/7 | Building BVH
+Fra:108 Mem:60.45M (Peak 79.28M) | Time:00:00.05 | Mem:2.02M, Peak:2.31M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building
+Fra:108 Mem:60.46M (Peak 79.28M) | Time:00:00.05 | Mem:2.02M, Peak:2.31M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Building BVH
+Fra:108 Mem:60.46M (Peak 79.28M) | Time:00:00.06 | Mem:8.16M, Peak:10.94M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:108 Mem:60.46M (Peak 79.28M) | Time:00:00.06 | Mem:8.16M, Peak:10.94M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Computing normals
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:8.16M, Peak:10.94M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:11.11M, Peak:11.11M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Objects Flags
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:11.11M, Peak:11.11M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Primitive Offsets
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:11.12M, Peak:11.12M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Images
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:11.12M, Peak:11.12M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Camera Volume
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:11.12M, Peak:11.12M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights
+Fra:108 Mem:63.41M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lights | Computing tree
+Fra:108 Mem:63.42M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Integrator
+Fra:108 Mem:63.42M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Film
+Fra:108 Mem:63.42M (Peak 79.28M) | Time:00:00.06 | Mem:11.12M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Lookup Tables
+Fra:108 Mem:63.42M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Baking
+Fra:108 Mem:63.42M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Updating Device | Writing constant memory
+Fra:108 Mem:63.43M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:108 Mem:63.43M (Peak 79.28M) | Time:00:00.06 | Mem:11.20M, Peak:11.20M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 0/12
+Fra:108 Mem:175.11M (Peak 175.11M) | Time:00:01.32 | Remaining:00:13.84 | Mem:122.82M, Peak:122.82M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 1/12
+Fra:108 Mem:222.11M (Peak 292.60M) | Time:00:32.26 | Mem:122.82M, Peak:122.82M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Sample 12/12
+Fra:108 Mem:222.11M (Peak 292.60M) | Time:00:32.26 | Mem:122.82M, Peak:122.82M | R3_SINGLE_LEFT_FLOOR_RETURN, ViewLayer | Finished
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\print_ready\preview\04_cutaway_stored.png'
+Time: 00:32.58 (Saving: 00:00.30)
+
+RENDERED 04_cutaway_stored.png
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\001.png'
+Time: 00:02.14 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\016.png'
+Time: 00:00.49 (Saving: 00:00.08)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\024.png'
+Time: 00:00.48 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\032.png'
+Time: 00:00.49 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\040.png'
+Time: 00:00.46 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\048.png'
+Time: 00:00.47 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\056.png'
+Time: 00:00.49 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\064.png'
+Time: 00:00.49 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\072.png'
+Time: 00:00.49 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\090.png'
+Time: 00:00.49 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\108.png'
+Time: 00:00.47 (Saving: 00:00.08)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\132.png'
+Time: 00:00.54 (Saving: 00:00.14)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\150.png'
+Time: 00:00.49 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\168.png'
+Time: 00:00.51 (Saving: 00:00.12)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\192.png'
+Time: 00:00.48 (Saving: 00:00.08)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\200.png'
+Time: 00:00.47 (Saving: 00:00.08)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\208.png'
+Time: 00:00.48 (Saving: 00:00.08)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\216.png'
+Time: 00:00.47 (Saving: 00:00.08)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\224.png'
+Time: 00:00.47 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\232.png'
+Time: 00:00.48 (Saving: 00:00.09)
+
+Saved: 'C:\Users\sions\OneDrive\바탕 화면\temi tranformation v2\basket\smart_lock_box_r3_single_return\preview\animation_frames\240.png'
+Time: 00:00.47 (Saving: 00:00.08)
+
+PREVIEWS_COMPLETE
+
+Blender quit

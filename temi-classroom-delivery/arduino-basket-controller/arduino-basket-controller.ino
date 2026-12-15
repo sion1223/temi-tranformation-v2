@@ -2,7 +2,11 @@
  * temi classroom delivery basket controller
  *
  * Arduino IDE / ESP32 Wi-Fi HTTP+JSON MVP.
- * Install ArduinoJson and ESP32Servo from the Arduino IDE library manager.
+ * Install ArduinoJson from the Arduino IDE library manager.
+ *
+ * The lock is a solenoid driven through a relay module. It only opens after
+ * the unlock password (TEMI_UNLOCK_PASSWORD) was verified, either in the HTTP
+ * UNLOCK command or typed into the serial monitor.
  *
  * This is a LAN prototype. It intentionally fails closed when a sensor is
  * unknown and starts locked after every reboot. Do not expose this HTTP server
@@ -11,32 +15,74 @@
 
 #include <Arduino.h>
 #include <ArduinoJson.h>
-#include <ESP32Servo.h>
+#include <ArduinoOTA.h>
+#include <Ticker.h>
 #include <WebServer.h>
 #include <WiFi.h>
+#include <esp_system.h>
 #include "arduino_secrets.h"
+
+// Wi-Fi firmware updates (scripts/upload-esp32-ota.ps1). Without a separate
+// TEMI_OTA_PASSWORD the device token doubles as the update password.
+#ifndef TEMI_OTA_PASSWORD
+#define TEMI_OTA_PASSWORD TEMI_DEVICE_TOKEN
+#endif
+
+#ifndef TEMI_UNLOCK_PASSWORD
+#error "arduino_secrets.h에 TEMI_UNLOCK_PASSWORD를 정의하세요 (arduino_secrets.example.h 참고)."
+#endif
 
 const char* WIFI_SSID = TEMI_WIFI_SSID;
 const char* WIFI_PASSWORD = TEMI_WIFI_PASSWORD;
 const char* DEVICE_ID = TEMI_DEVICE_ID;
 const char* DEVICE_TOKEN = TEMI_DEVICE_TOKEN;
-const char* FIRMWARE_VERSION = "0.1.0";
+const char* UNLOCK_PASSWORD = TEMI_UNLOCK_PASSWORD;
+const char* FIRMWARE_VERSION = "0.4.0";
 
 // Bench-only switch. Keep 0 for any robot or physical basket test.
 #ifndef BASKET_TEST_MODE
 #define BASKET_TEST_MODE 0
 #endif
 
-constexpr int LOCK_SERVO_PIN = 18;
+constexpr int RELAY_PIN = 26;
+// 이 바구니의 릴레이(D26, 노란 선)는 HIGH에서 켜집니다. LOW에서 켜지는 모듈이면 true로.
+constexpr bool RELAY_LOW_TRIGGER = false;
+constexpr unsigned long OPEN_MS = 2000;       // 열림 유지 시간
+constexpr unsigned long COOLDOWN_MS = 10000;  // 다음 열기까지 최소 대기
+// temi 화면의 "비밀번호로 열기"는 "바구니 잠그기"를 누를 때까지 열어 둡니다.
+// 솔레노이드 코일 과열을 막기 위해 이 시간이 지나면 스스로 잠깁니다.
+constexpr unsigned long MANUAL_MAX_OPEN_MS = 60000;
 constexpr int DOOR_SENSOR_PIN = 19;
-constexpr int LOCKED_ANGLE = 20;
-constexpr int UNLOCKED_ANGLE = 95;
+constexpr size_t MIN_PASSWORD_LENGTH = 4;
+constexpr size_t MAX_PASSWORD_LENGTH = 64;
+constexpr int MAX_PASSWORD_FAILURES = 5;
+constexpr unsigned long PASSWORD_LOCKOUT_MS = 30000;
+constexpr unsigned long SERIAL_IDLE_SUBMIT_MS = 300;
 constexpr size_t MAX_BODY_BYTES = 8 * 1024;
 constexpr size_t MAX_ID_LENGTH = 64;
 constexpr int PROTOCOL_VERSION = 1;
 
+// A02YYUW (DFRobot SEN0311) ultrasonic range sensors: front, left, right.
+// Each sensor streams 4-byte UART frames (0xFF, DATA_H, DATA_L, SUM) at 9600 baud
+// on its TX wire; its RX wire is left unconnected (processed-value mode).
+// UART0 is the USB serial monitor, so the front sensor gets UART2 to itself and
+// the two side sensors take turns on UART1.
+constexpr int SONAR_FRONT_RX_PIN = 16;  // front sensor TX -> GPIO 16 (UART2)
+constexpr int SONAR_LEFT_RX_PIN = 32;   // left sensor TX  -> GPIO 32 (UART1, shared)
+constexpr int SONAR_RIGHT_RX_PIN = 33;  // right sensor TX -> GPIO 33 (UART1, shared)
+constexpr uint32_t SONAR_BAUD = 9600;
+// Processed-value mode answers within 300 ms; give each side a little longer.
+constexpr unsigned long SONAR_SIDE_SLOT_MS = 350;
+constexpr int SONAR_MAX_MM = 4500;
+// 1 prints the three distances once a second on the serial monitor (bench check).
+#ifndef SONAR_DEBUG_PRINT
+#define SONAR_DEBUG_PRINT 0
+#endif
+
+enum class PasswordCheck { OK, WRONG, LOCKED_OUT, NOT_CONFIGURED };
+
 WebServer server(80);
-Servo lockServo;
+Ticker solenoidOffTimer;
 unsigned long bootMillis = 0;
 unsigned long sequenceNumber = 0;
 bool commandedLocked = true;
@@ -47,15 +93,222 @@ String lastRequestId;
 String lastResponse;
 int lastResponseCode = 0;
 
-bool secureTokenEquals(const String& provided) {
-  const String expected = String("Bearer ") + DEVICE_TOKEN;
-  if (strlen(DEVICE_TOKEN) == 0 || String(DEVICE_TOKEN) == "REPLACE_WITH_PER_DEVICE_BEARER_TOKEN") return false;
+volatile bool solenoidActive = false;
+volatile bool solenoidHasPulsed = false;
+volatile unsigned long solenoidReleasedAt = 0;
+// True while the temi app holds the basket open (MANUAL_UNLOCK until MANUAL_LOCK).
+volatile bool manualOpen = false;
+
+int passwordFailures = 0;
+bool passwordLockedOut = false;
+unsigned long passwordLockoutStartedAt = 0;
+
+String serialLine;
+bool serialLineOverflow = false;
+unsigned long serialLastByteAt = 0;
+
+struct SonarChannel {
+  const char* id;
+  int rxPin;
+  uint8_t window[4];
+  uint8_t filled;
+  int lastMm;               // -1 until the first valid frame
+  unsigned long lastAt;     // millis() of the last valid frame
+  unsigned long badFrames;  // header seen but checksum wrong (wiring/noise indicator)
+  unsigned long rawBytes;   // every byte received; 0 means nothing reaches the pin at all
+};
+
+SonarChannel sonarFront = {"front", SONAR_FRONT_RX_PIN, {0}, 0, -1, 0, 0, 0};
+SonarChannel sonarLeft = {"left", SONAR_LEFT_RX_PIN, {0}, 0, -1, 0, 0, 0};
+SonarChannel sonarRight = {"right", SONAR_RIGHT_RX_PIN, {0}, 0, -1, 0, 0, 0};
+SonarChannel* sonarSideActive = &sonarLeft;
+unsigned long sonarSideSlotStartedAt = 0;
+
+// Slides a 4-byte window over the stream so a frame is found even when the
+// UART was attached mid-frame. Returns true when a valid frame was stored.
+bool feedSonar(SonarChannel& channel, uint8_t value) {
+  ++channel.rawBytes;
+  if (channel.filled < 4) {
+    channel.window[channel.filled++] = value;
+  } else {
+    channel.window[0] = channel.window[1];
+    channel.window[1] = channel.window[2];
+    channel.window[2] = channel.window[3];
+    channel.window[3] = value;
+  }
+  if (channel.filled < 4 || channel.window[0] != 0xFF) return false;
+  const uint8_t sum = static_cast<uint8_t>(channel.window[0] + channel.window[1] + channel.window[2]);
+  if (sum != channel.window[3]) {
+    ++channel.badFrames;
+    return false;
+  }
+  const int mm = (channel.window[1] << 8) | channel.window[2];
+  channel.filled = 0;
+  if (mm > SONAR_MAX_MM) {
+    ++channel.badFrames;
+    return false;
+  }
+  channel.lastMm = mm;
+  channel.lastAt = millis();
+  return true;
+}
+
+void attachSideSonar(SonarChannel& channel) {
+  Serial1.end();
+  Serial1.begin(SONAR_BAUD, SERIAL_8N1, channel.rxPin, -1);
+  channel.filled = 0;
+  sonarSideActive = &channel;
+  sonarSideSlotStartedAt = millis();
+}
+
+void beginSonars() {
+  Serial2.begin(SONAR_BAUD, SERIAL_8N1, SONAR_FRONT_RX_PIN, -1);
+  attachSideSonar(sonarLeft);
+}
+
+void pollSonars() {
+  while (Serial2.available()) feedSonar(sonarFront, static_cast<uint8_t>(Serial2.read()));
+
+  bool sideDone = false;
+  while (Serial1.available()) {
+    if (feedSonar(*sonarSideActive, static_cast<uint8_t>(Serial1.read()))) {
+      sideDone = true;
+      break;
+    }
+  }
+  // Switch sides after one reading, or when a side stays silent (unplugged sensor).
+  if (sideDone || millis() - sonarSideSlotStartedAt >= SONAR_SIDE_SLOT_MS) {
+    attachSideSonar(sonarSideActive == &sonarLeft ? sonarRight : sonarLeft);
+  }
+
+#if SONAR_DEBUG_PRINT
+  static unsigned long printedAt = 0;
+  if (millis() - printedAt >= 1000) {
+    printedAt = millis();
+    const SonarChannel* channels[] = {&sonarFront, &sonarLeft, &sonarRight};
+    for (const SonarChannel* channel : channels) {
+      Serial.print(channel->id);
+      Serial.print('=');
+      if (channel->lastMm < 0) {
+        Serial.print("--");
+      } else {
+        Serial.print(channel->lastMm);
+        Serial.print("mm(");
+        Serial.print(millis() - channel->lastAt);
+        Serial.print("ms)");
+      }
+      // Raw byte count and the line's level: an idle UART line from a powered sensor reads 1.
+      Serial.print('[');
+      Serial.print(channel->rawBytes);
+      Serial.print("B bad");
+      Serial.print(channel->badFrames);
+      Serial.print(" pin");
+      Serial.print(channel->rxPin);
+      Serial.print('=');
+      Serial.print(digitalRead(channel->rxPin));
+      Serial.print(']');
+      Serial.print(channel == &sonarRight ? '\n' : ' ');
+    }
+  }
+#endif
+}
+
+void writeSonar(JsonObject ranges, const SonarChannel& channel) {
+  JsonObject sample = ranges.createNestedObject(channel.id);
+  if (channel.lastMm < 0) {
+    sample["mm"] = nullptr;
+    sample["ageMs"] = nullptr;
+  } else {
+    sample["mm"] = channel.lastMm;
+    sample["ageMs"] = millis() - channel.lastAt;
+  }
+  sample["badFrames"] = channel.badFrames;
+  sample["rawBytes"] = channel.rawBytes;
+}
+
+bool constantTimeEquals(const String& provided, const String& expected) {
   if (provided.length() != expected.length()) return false;
   uint8_t difference = 0;
   for (size_t i = 0; i < expected.length(); ++i) {
     difference |= static_cast<uint8_t>(provided[i] ^ expected[i]);
   }
   return difference == 0;
+}
+
+bool secureTokenEquals(const String& provided) {
+  if (strlen(DEVICE_TOKEN) == 0 || String(DEVICE_TOKEN) == "REPLACE_WITH_PER_DEVICE_BEARER_TOKEN") return false;
+  return constantTimeEquals(provided, String("Bearer ") + DEVICE_TOKEN);
+}
+
+void relayOn(bool on) {
+  if (on) {
+    pinMode(RELAY_PIN, OUTPUT);
+    digitalWrite(RELAY_PIN, RELAY_LOW_TRIGGER ? LOW : HIGH);
+  } else {
+    // Drive the off level instead of floating the pin: a high-trigger module can
+    // pick up a floating input as HIGH and energise the coil.
+    pinMode(RELAY_PIN, OUTPUT);
+    digitalWrite(RELAY_PIN, RELAY_LOW_TRIGGER ? HIGH : LOW);
+  }
+}
+
+// Runs from the timer task, so a stalled HTTP client cannot keep the coil energised.
+void finishSolenoidPulse() {
+  relayOn(false);
+  manualOpen = false;
+  if (solenoidActive) {
+    solenoidActive = false;
+    solenoidHasPulsed = true;
+    solenoidReleasedAt = millis();
+  }
+}
+
+void releaseSolenoid() {
+  solenoidOffTimer.detach();
+  finishSolenoidPulse();
+}
+
+bool solenoidCoolingDown() {
+  if (solenoidActive) return true;
+  return solenoidHasPulsed && millis() - solenoidReleasedAt < COOLDOWN_MS;
+}
+
+void pulseSolenoid() {
+  solenoidActive = true;
+  relayOn(true);
+  solenoidOffTimer.once_ms(OPEN_MS, finishSolenoidPulse);
+}
+
+void holdSolenoidOpen() {
+  manualOpen = true;
+  solenoidActive = true;
+  relayOn(true);
+  solenoidOffTimer.once_ms(MANUAL_MAX_OPEN_MS, finishSolenoidPulse);
+}
+
+bool unlockPasswordConfigured() {
+  return strlen(UNLOCK_PASSWORD) >= MIN_PASSWORD_LENGTH &&
+      strlen(UNLOCK_PASSWORD) <= MAX_PASSWORD_LENGTH &&
+      String(UNLOCK_PASSWORD) != "REPLACE_WITH_UNLOCK_PASSWORD";
+}
+
+// Shared by HTTP and serial so repeated guesses on either path hit one lockout.
+PasswordCheck checkUnlockPassword(const String& provided) {
+  if (!unlockPasswordConfigured()) return PasswordCheck::NOT_CONFIGURED;
+  if (passwordLockedOut) {
+    if (millis() - passwordLockoutStartedAt < PASSWORD_LOCKOUT_MS) return PasswordCheck::LOCKED_OUT;
+    passwordLockedOut = false;
+    passwordFailures = 0;
+  }
+  if (constantTimeEquals(provided, String(UNLOCK_PASSWORD))) {
+    passwordFailures = 0;
+    return PasswordCheck::OK;
+  }
+  if (++passwordFailures >= MAX_PASSWORD_FAILURES) {
+    passwordLockedOut = true;
+    passwordLockoutStartedAt = millis();
+  }
+  return PasswordCheck::WRONG;
 }
 
 bool authorized() {
@@ -82,9 +335,15 @@ String loadState() {
 #endif
 }
 
+// The solenoid is spring-latched: UNLOCKED means "released for this pickup".
+// The coil is only energised for OPEN_MS and the bolt re-latches by itself.
 void setLocked(bool locked) {
   commandedLocked = locked;
-  lockServo.write(locked ? LOCKED_ANGLE : UNLOCKED_ANGLE);
+  if (locked) {
+    releaseSolenoid();
+  } else {
+    pulseSolenoid();
+  }
   ++sequenceNumber;
 }
 
@@ -95,7 +354,7 @@ void writeStatus(JsonObject status) {
   status["sequence"] = sequenceNumber;
   status["uptimeMs"] = millis() - bootMillis;
   status["door"] = doorState();
-  status["lock"] = commandedLocked ? "LOCKED" : "UNLOCKED";
+  status["lock"] = (commandedLocked && !manualOpen) ? "LOCKED" : "UNLOCKED";
   status["sensor"] = sensorState();
 #if BASKET_TEST_MODE
   status["weightGrams"] = 0;
@@ -195,6 +454,27 @@ void handleStatus() {
   sendJson(200, statusEnvelope());
 }
 
+// Polled several times a second by temi while it drives, so it logs nothing.
+void handleRanges() {
+  if (!authorized()) {
+    sendError(401, "unauthorized", "바구니 장치 토큰이 올바르지 않습니다.");
+    return;
+  }
+  StaticJsonDocument<512> document;
+  document["success"] = true;
+  JsonObject data = document.createNestedObject("data");
+  data["protocolVersion"] = PROTOCOL_VERSION;
+  data["deviceId"] = DEVICE_ID;
+  data["uptimeMs"] = millis() - bootMillis;
+  JsonObject ranges = data.createNestedObject("ranges");
+  writeSonar(ranges, sonarFront);
+  writeSonar(ranges, sonarLeft);
+  writeSonar(ranges, sonarRight);
+  String response;
+  serializeJson(document, response);
+  sendJson(200, response);
+}
+
 void handleCommand() {
   if (!authorized()) {
     sendError(401, "unauthorized", "바구니 장치 토큰이 올바르지 않습니다.");
@@ -227,6 +507,53 @@ void handleCommand() {
     return;
   }
   String command = input["command"] | "";
+
+  // Screen-driven open/close that needs no delivery or sensors (replaces serial "u"/BOOT).
+  if (command == "MANUAL_UNLOCK") {
+    if (!input["password"].is<const char*>()) {
+      sendError(400, "password_required", "바구니를 열려면 비밀번호가 필요합니다.", requestId);
+      return;
+    }
+    const String password = input["password"].as<String>();
+    if (password.length() == 0 || password.length() > MAX_PASSWORD_LENGTH) {
+      sendError(400, "password_required", "바구니를 열려면 비밀번호가 필요합니다.", requestId);
+      return;
+    }
+    switch (checkUnlockPassword(password)) {
+      case PasswordCheck::OK:
+        break;
+      case PasswordCheck::NOT_CONFIGURED:
+        sendError(503, "password_not_configured", "바구니에 열림 비밀번호가 설정되지 않았습니다.", requestId);
+        return;
+      case PasswordCheck::LOCKED_OUT:
+        sendError(429, "password_locked_out", "비밀번호를 여러 번 틀렸습니다. 30초 뒤에 다시 시도해 주세요.", requestId);
+        return;
+      case PasswordCheck::WRONG:
+        sendError(403, "invalid_password", "비밀번호가 올바르지 않습니다.", requestId);
+        return;
+    }
+    if (!manualOpen) {
+      if (solenoidCoolingDown()) {
+        sendError(409, "cooldown", "잠금장치가 식는 중입니다. 잠시 후 다시 시도해 주세요.", requestId);
+        return;
+      }
+      holdSolenoidOpen();
+      ++sequenceNumber;
+      Serial.println("열림 (temi 앱)");
+    }
+    successfulCommandResponse(requestId);
+    return;
+  }
+
+  if (command == "MANUAL_LOCK") {
+    const bool wasOpen = manualOpen || solenoidActive;
+    releaseSolenoid();  // De-energising is always safe, so no door check is needed.
+    ++sequenceNumber;
+    if (wasOpen) Serial.println("잠김 (temi 앱)");
+    successfulCommandResponse(requestId);
+    return;
+  }
+
   String missionId;
   String stopId;
   if (command != "SAFE_STATE") {
@@ -256,8 +583,34 @@ void handleCommand() {
 
   if (command == "UNLOCK") {
     int quantity = input["expectedQuantity"] | 0;
+    if (!input["password"].is<const char*>()) {
+      sendError(400, "password_required", "바구니를 열려면 비밀번호가 필요합니다.", requestId);
+      return;
+    }
+    const String password = input["password"].as<String>();
+    if (password.length() == 0 || password.length() > MAX_PASSWORD_LENGTH) {
+      sendError(400, "password_required", "바구니를 열려면 비밀번호가 필요합니다.", requestId);
+      return;
+    }
+    switch (checkUnlockPassword(password)) {
+      case PasswordCheck::OK:
+        break;
+      case PasswordCheck::NOT_CONFIGURED:
+        sendError(503, "password_not_configured", "바구니에 열림 비밀번호가 설정되지 않았습니다.", requestId);
+        return;
+      case PasswordCheck::LOCKED_OUT:
+        sendError(429, "password_locked_out", "비밀번호를 여러 번 틀렸습니다. 30초 뒤에 다시 시도해 주세요.", requestId);
+        return;
+      case PasswordCheck::WRONG:
+        sendError(403, "invalid_password", "비밀번호가 올바르지 않습니다.", requestId);
+        return;
+    }
     if (quantity <= 0 || quantity != preparedQuantity || !missionMatches(missionId, stopId) || !safeForUnlock()) {
       sendError(409, "unsafe_state", "준비된 작업과 안전 상태를 확인할 수 없어 열지 않습니다.", requestId);
+      return;
+    }
+    if (solenoidCoolingDown()) {
+      sendError(409, "cooldown", "잠금장치가 식는 중입니다. 잠시 후 다시 시도해 주세요.", requestId);
       return;
     }
     setLocked(false);
@@ -298,22 +651,210 @@ void handleCommand() {
   sendError(400, "invalid_command", "허용되지 않은 바구니 명령입니다.", requestId);
 }
 
+// Bench path: type the password into the serial monitor to pulse the solenoid.
+// It needs USB access and does not change the mission state seen by the app.
+void handleSerialUnlock(const String& attempt) {
+  switch (checkUnlockPassword(attempt)) {
+    case PasswordCheck::NOT_CONFIGURED:
+      Serial.println("arduino_secrets.h의 TEMI_UNLOCK_PASSWORD를 4자 이상으로 설정하세요");
+      return;
+    case PasswordCheck::LOCKED_OUT:
+      Serial.println("여러 번 틀렸습니다. 30초 뒤에 다시 시도");
+      return;
+    case PasswordCheck::WRONG:
+      Serial.println("비밀번호가 틀렸습니다");
+      return;
+    case PasswordCheck::OK:
+      break;
+  }
+  if (solenoidCoolingDown()) {
+    Serial.println("잠시 후 다시 시도");
+    return;
+  }
+  Serial.println("열림");
+  pulseSolenoid();
+}
+
+void pollSerial() {
+  bool submit = false;
+  while (Serial.available()) {
+    const char c = static_cast<char>(Serial.read());
+    serialLastByteAt = millis();
+    if (c == '\n' || c == '\r') {
+      submit = true;
+      break;
+    }
+    if (serialLine.length() < MAX_PASSWORD_LENGTH) {
+      serialLine += c;
+    } else {
+      serialLineOverflow = true;
+    }
+  }
+  // Also submit after a short pause so it works with "No line ending".
+  const bool pending = serialLine.length() > 0 || serialLineOverflow;
+  if (!submit && pending && millis() - serialLastByteAt >= SERIAL_IDLE_SUBMIT_MS) submit = true;
+  if (!submit || !pending) return;
+
+  const String attempt = serialLineOverflow ? String() : serialLine;
+  serialLine = "";
+  serialLineOverflow = false;
+  handleSerialUnlock(attempt);
+}
+
+constexpr unsigned long WIFI_RETRY_MS = 10000;
+bool serverStarted = false;
+bool wifiWasConnected = false;
+unsigned long wifiAttemptAt = 0;
+unsigned long wifiReconnects = 0;
+bool otaStarted = false;
+
+const char* resetReasonName(esp_reset_reason_t reason) {
+  switch (reason) {
+    case ESP_RST_POWERON: return "POWERON";
+    case ESP_RST_SW: return "SOFTWARE";
+    case ESP_RST_PANIC: return "PANIC";
+    case ESP_RST_INT_WDT: return "INT_WATCHDOG";
+    case ESP_RST_TASK_WDT: return "TASK_WATCHDOG";
+    case ESP_RST_WDT: return "WATCHDOG";
+    case ESP_RST_DEEPSLEEP: return "DEEPSLEEP";
+    case ESP_RST_BROWNOUT: return "BROWNOUT";  // supply too weak (charger, cable)
+    case ESP_RST_EXT: return "EXTERNAL";
+    default: return "UNKNOWN";
+  }
+}
+
+// What a USB serial monitor used to be needed for, readable over Wi-Fi:
+// signal strength, why the board last restarted and whether the sensors talk.
+void handleDiagnostics() {
+  if (!authorized()) {
+    sendError(401, "unauthorized", "바구니 장치 토큰이 올바르지 않습니다.");
+    return;
+  }
+  StaticJsonDocument<768> document;
+  document["success"] = true;
+  JsonObject data = document.createNestedObject("data");
+  data["deviceId"] = DEVICE_ID;
+  data["firmwareVersion"] = FIRMWARE_VERSION;
+  data["uptimeMs"] = millis() - bootMillis;
+  data["resetReason"] = resetReasonName(esp_reset_reason());
+  data["rssiDbm"] = WiFi.RSSI();
+  data["ip"] = WiFi.localIP().toString();
+  data["wifiReconnects"] = wifiReconnects;
+  data["freeHeapBytes"] = ESP.getFreeHeap();
+  data["otaReady"] = otaStarted;
+  JsonObject ranges = data.createNestedObject("ranges");
+  writeSonar(ranges, sonarFront);
+  writeSonar(ranges, sonarLeft);
+  writeSonar(ranges, sonarRight);
+  String body;
+  serializeJson(document, body);
+  sendJson(200, body);
+}
+
+void beginOtaOnce() {
+  if (otaStarted) return;
+  ArduinoOTA.setHostname(DEVICE_ID);
+  ArduinoOTA.setPassword(TEMI_OTA_PASSWORD);
+  // An update restarts the board: lock first so the coil is never left energised.
+  ArduinoOTA.onStart([]() {
+    releaseSolenoid();
+    commandedLocked = true;
+    Serial.println("OTA update started; basket locked.");
+  });
+  ArduinoOTA.onEnd([]() { Serial.println("OTA update done; restarting."); });
+  ArduinoOTA.onError([](ota_error_t error) {
+    Serial.print("OTA update failed: ");
+    Serial.println(static_cast<int>(error));
+  });
+  ArduinoOTA.begin();
+  otaStarted = true;
+}
+
+const char* wifiStatusName(wl_status_t status) {
+  switch (status) {
+    case WL_NO_SSID_AVAIL: return "SSID not found (5GHz-only or out of range?)";
+    case WL_CONNECT_FAILED: return "connect failed (wrong password?)";
+    case WL_CONNECTION_LOST: return "connection lost";
+    case WL_DISCONNECTED: return "disconnected";
+    case WL_IDLE_STATUS: return "idle";
+    default: return "other";
+  }
+}
+
+void printWifiFailure() {
+  const wl_status_t status = WiFi.status();
+  Serial.print("Wi-Fi unavailable (status ");
+  Serial.print(static_cast<int>(status));
+  Serial.print(": ");
+  Serial.print(wifiStatusName(status));
+  Serial.println("); retrying every 10 s, actuator remains locked.");
+}
+
+void startServerOnce() {
+  if (serverStarted) return;
+  const char* headerKeys[] = {"Authorization"};
+  server.collectHeaders(headerKeys, 1);
+  server.on("/api/v1/basket/status", HTTP_GET, handleStatus);
+  server.on("/api/v1/basket/commands", HTTP_POST, handleCommand);
+  server.on("/api/v1/ranges", HTTP_GET, handleRanges);
+  server.on("/api/v1/diagnostics", HTTP_GET, handleDiagnostics);
+  server.onNotFound([]() { sendError(404, "not_found", "요청한 바구니 API가 없습니다."); });
+  server.begin();
+  serverStarted = true;
+  beginOtaOnce();
+}
+
+void announceAddress() {
+  wifiWasConnected = true;
+  Serial.print("Basket controller ready at http://");
+  Serial.print(WiFi.localIP());
+  Serial.print("  (RSSI ");
+  Serial.print(WiFi.RSSI());
+  Serial.println(" dBm)");
+}
+
+// setup() gives up after 20 s; this keeps trying so a late or dropped Wi-Fi
+// does not leave the board unreachable until someone presses reset.
+void maintainWifi() {
+  if (WiFi.status() == WL_CONNECTED) {
+    if (!wifiWasConnected) {
+      startServerOnce();
+      announceAddress();  // DHCP may hand out a different address after a reconnect.
+    }
+    return;
+  }
+  if (wifiWasConnected) {
+    wifiWasConnected = false;
+    ++wifiReconnects;
+    Serial.println("Wi-Fi disconnected; reconnecting...");
+  }
+  if (millis() - wifiAttemptAt < WIFI_RETRY_MS) return;
+  wifiAttemptAt = millis();
+  printWifiFailure();
+  WiFi.disconnect();
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+}
+
 void setup() {
+  // Reboot is always a safe locked state: release the relay before anything else.
+  relayOn(false);
   Serial.begin(115200);
   bootMillis = millis();
   pinMode(DOOR_SENSOR_PIN, INPUT_PULLUP);
-
-  // Reboot is always a safe locked state.
-  lockServo.setPeriodHertz(50);
-  lockServo.attach(LOCK_SERVO_PIN, 500, 2400);
-  setLocked(true);
+  beginSonars();
   preparedMissionId = "";
   preparedStopId = "";
   preparedQuantity = 0;
+  Serial.println("비밀번호 입력 = 열기");
 
   WiFi.mode(WIFI_STA);
+  // Modem sleep delays incoming HTTP requests long enough for the temi app to time out.
+  WiFi.setSleep(false);
+  WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  Serial.print("Connecting to Wi-Fi");
+  wifiAttemptAt = millis();
+  Serial.print("Connecting to Wi-Fi ");
+  Serial.print(WIFI_SSID);
   const unsigned long deadline = millis() + 20'000;
   while (WiFi.status() != WL_CONNECTED && millis() < deadline) {
     delay(250);
@@ -321,20 +862,22 @@ void setup() {
   }
   Serial.println();
   if (WiFi.status() != WL_CONNECTED) {
-    Serial.println("Wi-Fi unavailable; actuator remains locked.");
-    return;
+    printWifiFailure();
+    return;  // loop() keeps retrying; the actuator stays locked meanwhile.
   }
-
-  const char* headerKeys[] = {"Authorization"};
-  server.collectHeaders(headerKeys, 1);
-  server.on("/api/v1/basket/status", HTTP_GET, handleStatus);
-  server.on("/api/v1/basket/commands", HTTP_POST, handleCommand);
-  server.onNotFound([]() { sendError(404, "not_found", "요청한 바구니 API가 없습니다."); });
-  server.begin();
-  Serial.print("Basket controller ready at http://");
-  Serial.println(WiFi.localIP());
+  startServerOnce();
+  announceAddress();
 }
 
 void loop() {
-  server.handleClient();
+  static bool wasActive = false;
+  const bool active = solenoidActive;
+  if (wasActive && !active) Serial.println("잠김");
+  wasActive = active;
+
+  pollSerial();
+  pollSonars();
+  maintainWifi();
+  if (serverStarted) server.handleClient();
+  if (otaStarted) ArduinoOTA.handle();
 }

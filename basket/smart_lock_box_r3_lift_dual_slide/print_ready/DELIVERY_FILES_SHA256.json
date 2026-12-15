@@ -1,0 +1,167 @@
+[
+  {
+    "file": "FIT_TEST_ONLY/READ_FIRST.txt",
+    "bytes": 594,
+    "sha256": "454e1b79390a5493311100f0949f0c075314a3db9fbd382907a4558fc4918fa9"
+  },
+  {
+    "file": "FIT_TEST_ONLY/T01_short_hinge_slat.stl",
+    "bytes": 60884,
+    "sha256": "fa49d4370f04d0497bf287943cab69af41c692d397d9d116768b0542cb339888"
+  },
+  {
+    "file": "preview/00_overview.png",
+    "bytes": 1016842,
+    "sha256": "3f8deca15d01df3f485207e7dbf254a46d9364dc747982af3ac28b7fba557b9e"
+  },
+  {
+    "file": "preview/01_closed.png",
+    "bytes": 1748865,
+    "sha256": "a4c4151152f957fc697948cd7805db7c86f74ae4769908f6f52206864defb22d"
+  },
+  {
+    "file": "preview/02_open_lift_up.png",
+    "bytes": 1639672,
+    "sha256": "b87e2f2a3f9ffcb4bec709ce45afbe84c79c7ecf71a55049f71ce8693dbe6aa5"
+  },
+  {
+    "file": "preview/03_cutaway_closed.png",
+    "bytes": 1795874,
+    "sha256": "e716f5972dafad67daf8dbc23dcd8af41394ffc0340b91bfa0871e32ef7f7351"
+  },
+  {
+    "file": "preview/04_cutaway_stored.png",
+    "bytes": 1735813,
+    "sha256": "6a3fb1deaf924aaff40b84ac0b7fe03f1107f5d8571273c8c04abfa0195d5b96"
+  },
+  {
+    "file": "preview/05_internal_motion.gif",
+    "bytes": 2208013,
+    "sha256": "68fcaf4a99505e1bd980ebb27f6819d4e305ad7d732bd63204dbaa0a35301f1f"
+  },
+  {
+    "file": "PRINT_LIST.csv",
+    "bytes": 912,
+    "sha256": "8649837e27c09ef66a8902201d77b0f246492b77a2929fbd4835885532a7877f"
+  },
+  {
+    "file": "print_manifest.json",
+    "bytes": 43990,
+    "sha256": "47ac637d3141b4a20132d6aafbaaedb02d3cfaa3744b11c383b7ce6082c9c038"
+  },
+  {
+    "file": "printed_parts_only.blend",
+    "bytes": 1417781,
+    "sha256": "21a688be1f7e5392bfc9fe32b462916094afdeb84c0aff75b26bc93bf4163eef"
+  },
+  {
+    "file": "PURCHASED_HARDWARE.csv",
+    "bytes": 1375,
+    "sha256": "b57e73d7b7d3cdbee0e309665ce8cde4fc1c0c561332bba142f707e52574c017"
+  },
+  {
+    "file": "README_업체전달서.md",
+    "bytes": 10724,
+    "sha256": "31504e92a2d3412962f0ad1e56d84a76a6da2f69d545f828ac5a1053ec430929"
+  },
+  {
+    "file": "reference/r3_lift_dual_internal_slide.blend",
+    "bytes": 1695395,
+    "sha256": "685a086c460bf15f45e84adb6eb0e7a629acfa08e1fdea6f7e40f565d229c146"
+  },
+  {
+    "file": "source/build_dual_slide.py",
+    "bytes": 20597,
+    "sha256": "174d07e7d849d83579c1bfcb25ab9b105423898c74bb91a8bc47b113170813e5"
+  },
+  {
+    "file": "source/kinematics.py",
+    "bytes": 2749,
+    "sha256": "e8abb2590175afba1f84cddbea4e644774ddce23d07ae8005345de8379311068"
+  },
+  {
+    "file": "source/package_dual_slide.py",
+    "bytes": 21865,
+    "sha256": "4ca14280d9bd1a1d86ca5c90a64234267ebb38545043b13ce2c8a36e356a27e1"
+  },
+  {
+    "file": "source/profile_drive.py",
+    "bytes": 1762,
+    "sha256": "93727b12df6c162800fd9cb4f382b814e6df1fa9aa4208886a1d61a6610ebef7"
+  },
+  {
+    "file": "source/REBUILD_NOTE.txt",
+    "bytes": 343,
+    "sha256": "aa1fb604fc92a0974eaf9fe20a04abc4acd117a1d591c151cc82a2c36457d04c"
+  },
+  {
+    "file": "source/render_dual_slide.py",
+    "bytes": 7268,
+    "sha256": "52445028326ace7ca356ca2f407edc106384f941690403e9273179b3c564e44a"
+  },
+  {
+    "file": "source/validate_dual_slide.py",
+    "bytes": 8226,
+    "sha256": "70f02712cac5c7fd7576df01eb475780fe334e3fee5460e9a6d3bf882d23eae5"
+  },
+  {
+    "file": "STL_print/P01_internal_storage_case.stl",
+    "bytes": 873984,
+    "sha256": "990c7bedc333d80a6247f4429d73b72397b01386d129f7ad10e70480a6b82742"
+  },
+  {
+    "file": "STL_print/P02_service_panel.stl",
+    "bytes": 22884,
+    "sha256": "6d92d8cf6db1f9eeaae31bd360ffada183a59bc5ce48bb1afb6ae052690047d5"
+  },
+  {
+    "file": "STL_print/P03_guard_deck.stl",
+    "bytes": 80884,
+    "sha256": "a8c9c3bd28deda5a208b2db782a2f39026713da23c38bebe69ebc6d0927d1b00"
+  },
+  {
+    "file": "STL_print/P04_front_track_retainer.stl",
+    "bytes": 315484,
+    "sha256": "a415f34a54c1be95adc4f88e2be3c3b10e8e5d7e51d048eea138ee2b42b4a9b8"
+  },
+  {
+    "file": "STL_print/P05_rear_track_retainer.stl",
+    "bytes": 186184,
+    "sha256": "a7917684e0fcbdcae5f0b61e837112abd62ebd2bfaa1f2aaabb40a7db43d6acd"
+  },
+  {
+    "file": "STL_print/P06_hinged_slat.stl",
+    "bytes": 266684,
+    "sha256": "49846cc4f55e86b751c59cf6194d02980ccdc1046ca5b8bbc6cb0feb5db8431f"
+  },
+  {
+    "file": "STL_print/P07_leading_slat.stl",
+    "bytes": 269184,
+    "sha256": "437679562961f58f4f48788379d682225523f898479eca1f2919ea1f81754699"
+  },
+  {
+    "file": "STL_print/P08_guide_roller.stl",
+    "bytes": 19284,
+    "sha256": "a554690a800d5a53dcb082b4d8b787b3da07314a479512fd205329dc35ed8129"
+  },
+  {
+    "file": "STL_print/P09_drive_sprocket.stl",
+    "bytes": 353884,
+    "sha256": "0cedd1189434b3e34cf8bc0e3d6acf65fa1a63bebe94158ac4bf405ff5883706"
+  },
+  {
+    "file": "STL_print/P10_drive_wheel_cover.stl",
+    "bytes": 90484,
+    "sha256": "022caf921c220718b552183fc4637325ca3be52ad2cff54605015a5858981875"
+  },
+  {
+    "file": "validation/geometry.json",
+    "bytes": 55732,
+    "sha256": "853267b63a3021cd1f05e6031682f0459da3f34b97f5be2961699c9e07fe3f42"
+  },
+  {
+    "file": "업체전달서.html",
+    "bytes": 16333,
+    "sha256": "229d265276fc83929bcc11227d53d1dfa3dfd1de9df9536cd9e327762e782690"
+  }
+]

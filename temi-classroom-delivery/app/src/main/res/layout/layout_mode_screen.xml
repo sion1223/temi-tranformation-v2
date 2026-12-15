@@ -241,7 +241,7 @@
                 <View style="@style/ModeSeparator" />
                 <LinearLayout style="@style/ModeRow">
                     <TextView style="@style/ModeRowLabel" android:text="@string/mode_row_speed" />
-                    <TextView style="@style/ModeRowValue" android:text="@string/mode_row_speed_value" />
+                    <TextView android:id="@+id/tvRowSpeed" style="@style/ModeRowValue" android:text="@string/mode_row_speed_value" />
                 </LinearLayout>
                 <View style="@style/ModeSeparator" />
                 <LinearLayout style="@style/ModeRow">
@@ -342,6 +342,27 @@
             android:drawableTint="@color/ios_label"
             android:text="@string/mode_action_roam_off"
             android:textColor="@color/ios_label" />
+
+        <TextView
+            android:id="@+id/btnModeBasketOpen"
+            style="@style/ModeActionButton"
+            android:layout_marginStart="18dp"
+            android:backgroundTint="@color/ios_green"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:text="@string/mode_action_basket_open"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/btnModeBasketLock"
+            style="@style/ModeActionButton"
+            android:layout_marginStart="18dp"
+            android:backgroundTint="@color/ios_fill_tertiary"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:text="@string/mode_action_basket_lock"
+            android:textColor="@color/ios_label"
+            android:visibility="gone" />
 
         <Space
             android:layout_width="0dp"

@@ -29,9 +29,14 @@
     <string name="setting_voice_mode">음성 활성화 방식</string>
     <string name="voice_mode_tap">버튼을 눌러 원음 LLM 라우팅</string>
     <string name="voice_mode_hold">길게 눌러 원음 LLM 라우팅</string>
-    <string name="voice_mode_temi">‘테미야’ 또는 버튼으로 원음 LLM 라우팅</string>
+    <string name="setting_follow_person">앞에 사람이 오면 따라가기 (대기 중일 때)</string>
     <string name="setting_basket_integration">ESP32/Arduino 바구니 연동</string>
-    <string name="basket_url_hint">Arduino 주소 (현재 http://192.168.105.177)</string>
+    <string name="setting_range_guard">초음파 센서로 장애물 감지 (앞·좌·우, 바구니 연동 필요)</string>
+    <string name="setting_front_sonar_on_screen">앞 초음파 센서가 화면에 달림 (이동 중 화면 0° 고정)</string>
+    <string name="range_status_off">초음파 센서: 꺼짐</string>
+    <string name="range_status_waiting">초음파 센서: 값을 기다리는 중</string>
+    <string name="range_status_values">초음파 센서: 앞 %1$s · 왼쪽 %2$s · 오른쪽 %3$s</string>
+    <string name="range_status_paused">%1$s (%2$d초째 멈춤)</string>    <string name="basket_url_hint">Arduino 주소 (현재 http://192.168.105.177)</string>
     <string name="basket_device_id_hint">장치 ID (예: basket-01)</string>
     <string name="basket_token_hint">장치 토큰</string>
     <string name="save_apply_settings">저장하고 즉시 적용</string>
@@ -56,7 +61,6 @@
     <string name="voice_question_start">음성 명령·질문 시작</string>
     <string name="voice_question_stop">LLM이 들을 원음 녹음 중</string>
     <string name="voice_question_hold">길게 눌러 LLM에게 말하기</string>
-    <string name="voice_question_temi">LLM에게 명령·질문 말하기</string>
     <string name="voice_ready">예: “홈베이스로 가”, “멈춰”, “나를 따라와”, “교탁으로 가”</string>
     <string name="voice_recording">원음을 녹음 중입니다. 말이 끝나면 LLM이 처리 경로를 판단합니다.</string>
     <string name="voice_permission_denied">원음 LLM 라우팅에 필요한 마이크 권한이 없습니다.</string>
@@ -70,6 +74,8 @@
     <string name="basket_password_hint">비밀번호</string>
     <string name="basket_password_open">열기</string>
     <string name="basket_safe_lock">안전 잠금</string>
+    <string name="basket_manual_open">비밀번호로 열기</string>
+    <string name="basket_manual_lock">바구니 잠그기</string>
     <string name="basket_loading">바구니 장치 상태를 확인하는 중입니다…</string>
     <string name="basket_error_format">바구니 연결 오류: %1$s</string>
     <string name="basket_connected">장치 %1$s 연결됨</string>

@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- BasketAddressWatcher reads temi's Wi-Fi address to search for the basket ESP32. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- Raw audio stays in memory and is sent only to the authenticated voice-router backend. -->
@@ -53,10 +55,12 @@
             android:name="com.robotemi.sdk.metadata.OVERRIDE_STT"
             android:value="true" />
 
-        <!-- Required for the explicit administrator action that disables Kiosk. -->
+        <!-- settings: the explicit administrator action that disables Kiosk.
+             map: auto patrol reads the map to drive one lap along the walls. -->
         <meta-data
             android:name="com.robotemi.sdk.metadata.PERMISSIONS"
-            android:value="com.robotemi.permission.settings" />
+            android:value="com.robotemi.permission.settings,
+                           com.robotemi.permission.map" />
 
         <!-- temi Launcher reopens the selected Kiosk app after boot. The receiver
              only waits for SDK readiness and never launches an Activity itself. -->
