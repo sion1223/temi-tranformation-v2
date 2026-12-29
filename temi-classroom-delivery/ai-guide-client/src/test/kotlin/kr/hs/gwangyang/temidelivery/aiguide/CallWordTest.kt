@@ -9,16 +9,15 @@ class CallWordTest {
     fun `returns the command after the call word in its common spellings`() {
         assertEquals("노래 틀어줘", CallWord.commandAfter("테미야 노래 틀어줘."))
         assertEquals("지금 뭐 하고 있어", CallWord.commandAfter("테미야, 지금 뭐 하고 있어?"))
-        assertEquals("뭐 하니", CallWord.commandAfter("태민이야, 뭐 하니?"))
         assertEquals("홈베이스로 가죠", CallWord.commandAfter("태미야, 홈베이스로 가죠."))
-        assertEquals("멈춰", CallWord.commandAfter("하이 테미 멈춰"))
-        assertEquals("stop", CallWord.commandAfter("Hey temi, stop"))
     }
 
     @Test
-    fun `the call word alone gives an empty command`() {
-        assertEquals("", CallWord.commandAfter("테미야!"))
-        assertEquals("", CallWord.commandAfter(" 테미 "))
+    fun `only a complete wake word with a command in one clip activates`() {
+        for (text in listOf("테미야!", "태미야…", "테미야 테미야", "테미야", "멈춰", "테미", "테미 멈춰",
+            "태민이야, 뭐 하니?", "하이 테미 멈춰", "Hey temi, stop", "테미야말로 최고야")) {
+            assertNull(text, CallWord.commandAfter(text))
+        }
     }
 
     @Test

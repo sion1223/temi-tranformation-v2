@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Malgun Gothic, Noto Sans KR, sans-serif"><rect width="1600" height="1000" fill="#fff"/><text x="40" y="48" font-size="26" fill="#222" text-anchor="start" font-weight="700">temi 바구니 컨트롤러 회로도 (ESP32)</text>
+<text x="40" y="76" font-size="15" fill="#555" text-anchor="start" font-weight="400">펌웨어 0.5.1 핀 배정 기준 · 같은 이름표(3V3, GND)끼리는 서로 연결</text>
+<rect x="600" y="110" width="260" height="740" rx="6" fill="#eaf1fb" stroke="#222" stroke-width="2"/>
+<text x="730" y="470" font-size="28" fill="#222" text-anchor="middle" font-weight="700">ESP32</text>
+<text x="730" y="498" font-size="15" fill="#555" text-anchor="middle" font-weight="400">확장 보드(S·V·G)</text>
+<rect x="50" y="120" width="240" height="180" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="66" y="154" font-size="17" fill="#222" text-anchor="start" font-weight="700">초음파 센서 · 앞</text>
+<text x="66" y="178" font-size="14" fill="#555" text-anchor="start" font-weight="400">A02YYUW</text>
+<text x="66" y="200" font-size="14" fill="#555" text-anchor="start" font-weight="400">UART2</text>
+<text x="280" y="160" font-size="14" fill="#d22f2f" text-anchor="end" font-weight="700">VCC</text>
+<text x="280" y="198" font-size="14" fill="#222" text-anchor="end" font-weight="700">GND</text>
+<text x="280" y="236" font-size="14" fill="#2467c9" text-anchor="end" font-weight="700">RX</text>
+<text x="280" y="274" font-size="14" fill="#23874a" text-anchor="end" font-weight="700">TX</text>
+<polyline points="290,155 340,155" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<rect x="340" y="142" width="62" height="26" rx="4" fill="#d22f2f"/>
+<text x="371.0" y="160" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">3V3</text>
+<polyline points="290,193 340,193" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="340" y="180" width="62" height="26" rx="4" fill="#222"/>
+<text x="371.0" y="198" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<polyline points="290,231 600,231" fill="none" stroke="#2467c9" stroke-width="2.4"/>
+<polyline points="290,269 600,269" fill="none" stroke="#23874a" stroke-width="2.4"/>
+<text x="450" y="224" font-size="13" fill="#2467c9" text-anchor="middle" font-weight="400">파랑 (트리거)</text>
+<text x="450" y="262" font-size="13" fill="#23874a" text-anchor="middle" font-weight="400">초록 (거리값)</text>
+<text x="612" y="236" font-size="15" fill="#222" text-anchor="start" font-weight="700">GPIO 17</text>
+<text x="612" y="274" font-size="15" fill="#222" text-anchor="start" font-weight="700">GPIO 16</text>
+<rect x="50" y="335" width="240" height="180" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="66" y="369" font-size="17" fill="#222" text-anchor="start" font-weight="700">초음파 센서 · 왼쪽</text>
+<text x="66" y="393" font-size="14" fill="#555" text-anchor="start" font-weight="400">A02YYUW</text>
+<text x="66" y="415" font-size="14" fill="#555" text-anchor="start" font-weight="400">UART1</text>
+<text x="280" y="375" font-size="14" fill="#d22f2f" text-anchor="end" font-weight="700">VCC</text>
+<text x="280" y="413" font-size="14" fill="#222" text-anchor="end" font-weight="700">GND</text>
+<text x="280" y="451" font-size="14" fill="#2467c9" text-anchor="end" font-weight="700">RX</text>
+<text x="280" y="489" font-size="14" fill="#23874a" text-anchor="end" font-weight="700">TX</text>
+<polyline points="290,370 340,370" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<rect x="340" y="357" width="62" height="26" rx="4" fill="#d22f2f"/>
+<text x="371.0" y="375" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">3V3</text>
+<polyline points="290,408 340,408" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="340" y="395" width="62" height="26" rx="4" fill="#222"/>
+<text x="371.0" y="413" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<polyline points="290,446 600,446" fill="none" stroke="#2467c9" stroke-width="2.4"/>
+<polyline points="290,484 600,484" fill="none" stroke="#23874a" stroke-width="2.4"/>
+<text x="450" y="439" font-size="13" fill="#2467c9" text-anchor="middle" font-weight="400">파랑 (트리거)</text>
+<text x="450" y="477" font-size="13" fill="#23874a" text-anchor="middle" font-weight="400">초록 (거리값)</text>
+<text x="612" y="451" font-size="15" fill="#222" text-anchor="start" font-weight="700">GPIO 25</text>
+<text x="612" y="489" font-size="15" fill="#222" text-anchor="start" font-weight="700">GPIO 32</text>
+<rect x="50" y="550" width="240" height="180" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="66" y="584" font-size="17" fill="#222" text-anchor="start" font-weight="700">초음파 센서 · 오른쪽</text>
+<text x="66" y="608" font-size="14" fill="#555" text-anchor="start" font-weight="400">A02YYUW</text>
+<text x="66" y="630" font-size="14" fill="#555" text-anchor="start" font-weight="400">소프트웨어 시리얼</text>
+<text x="280" y="590" font-size="14" fill="#d22f2f" text-anchor="end" font-weight="700">VCC</text>
+<text x="280" y="628" font-size="14" fill="#222" text-anchor="end" font-weight="700">GND</text>
+<text x="280" y="666" font-size="14" fill="#2467c9" text-anchor="end" font-weight="700">RX</text>
+<text x="280" y="704" font-size="14" fill="#23874a" text-anchor="end" font-weight="700">TX</text>
+<polyline points="290,585 340,585" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<rect x="340" y="572" width="62" height="26" rx="4" fill="#d22f2f"/>
+<text x="371.0" y="590" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">3V3</text>
+<polyline points="290,623 340,623" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="340" y="610" width="62" height="26" rx="4" fill="#222"/>
+<text x="371.0" y="628" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<polyline points="290,661 600,661" fill="none" stroke="#2467c9" stroke-width="2.4"/>
+<polyline points="290,699 600,699" fill="none" stroke="#23874a" stroke-width="2.4"/>
+<text x="450" y="654" font-size="13" fill="#2467c9" text-anchor="middle" font-weight="400">파랑 (트리거)</text>
+<text x="450" y="692" font-size="13" fill="#23874a" text-anchor="middle" font-weight="400">초록 (거리값)</text>
+<text x="612" y="666" font-size="15" fill="#222" text-anchor="start" font-weight="700">GPIO 27</text>
+<text x="612" y="704" font-size="15" fill="#222" text-anchor="start" font-weight="700">GPIO 33</text>
+<polyline points="540,785 600,785" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<rect x="478" y="772" width="62" height="26" rx="4" fill="#d22f2f"/>
+<text x="509.0" y="790" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">3V3</text>
+<text x="612" y="790" font-size="15" fill="#222" text-anchor="start" font-weight="700">3V3</text>
+<polyline points="540,825 600,825" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="478" y="812" width="62" height="26" rx="4" fill="#222"/>
+<text x="509.0" y="830" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<text x="612" y="830" font-size="15" fill="#222" text-anchor="start" font-weight="700">GND</text>
+<rect x="1010" y="110" width="190" height="220" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1105" y="140" font-size="17" fill="#222" text-anchor="middle" font-weight="700">릴레이 모듈</text>
+<text x="1105" y="316" font-size="13" fill="#555" text-anchor="middle" font-weight="400">HIGH에서 켜짐</text>
+<polyline points="860,185 1010,185" fill="none" stroke="#b07800" stroke-width="2.4"/>
+<text x="848" y="190" font-size="15" fill="#222" text-anchor="end" font-weight="700">GPIO 26</text>
+<text x="935" y="176" font-size="13" fill="#b07800" text-anchor="middle" font-weight="400">노란 선</text>
+<text x="1020" y="190" font-size="14" fill="#222" text-anchor="start" font-weight="700">IN</text>
+<polyline points="960,235 1010,235" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<rect x="886" y="222" width="74" height="26" rx="4" fill="#d22f2f"/>
+<text x="923.0" y="240" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">VCC ※1</text>
+<text x="1020" y="240" font-size="14" fill="#222" text-anchor="start" font-weight="700">VCC</text>
+<polyline points="960,285 1010,285" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="898" y="272" width="62" height="26" rx="4" fill="#222"/>
+<text x="929.0" y="290" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<text x="1020" y="290" font-size="14" fill="#222" text-anchor="start" font-weight="700">GND</text>
+<text x="1190" y="190" font-size="14" fill="#222" text-anchor="end" font-weight="700">NO</text>
+<text x="1190" y="240" font-size="14" fill="#222" text-anchor="end" font-weight="700">COM</text>
+<text x="1190" y="290" font-size="14" fill="#222" text-anchor="end" font-weight="700">NC</text>
+<text x="1212" y="290" font-size="13" fill="#777" text-anchor="start" font-weight="400">연결 안 함</text>
+<rect x="1010" y="410" width="190" height="120" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1024" y="448" font-size="16" fill="#222" text-anchor="start" font-weight="700">솔레노이드</text>
+<text x="1024" y="470" font-size="16" fill="#222" text-anchor="start" font-weight="700">전용 전원 ※2</text>
+<text x="1186" y="445" font-size="20" fill="#d22f2f" text-anchor="end" font-weight="700">+</text>
+<text x="1186" y="505" font-size="20" fill="#222" text-anchor="end" font-weight="700">−</text>
+<polyline points="1200,235 1300,235 1300,440 1200,440" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<polyline points="1200,185 1400,185 1400,280" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<path d="M1400,280 a15,15 0 0 1 0,30 a15,15 0 0 1 0,30 a15,15 0 0 1 0,30 a15,15 0 0 1 0,30 " fill="none" stroke="#222" stroke-width="2.8"/>
+<polyline points="1400,400 1400,500 1200,500" fill="none" stroke="#222" stroke-width="2.4"/>
+<text x="1385" y="335" font-size="15" fill="#222" text-anchor="end" font-weight="700">솔레</text>
+<text x="1385" y="355" font-size="15" fill="#222" text-anchor="end" font-weight="700">노이드</text>
+<polyline points="1400,240 1470,240 1470,325" fill="none" stroke="#d22f2f" stroke-width="2.4"/>
+<polyline points="1470,350 1470,440 1400,440" fill="none" stroke="#222" stroke-width="2.4"/>
+<circle cx="1400" cy="240" r="4.5" fill="#d22f2f"/>
+<circle cx="1400" cy="440" r="4.5" fill="#222"/>
+<path d="M1470,325 L1456,350 L1484,350 Z" fill="#222"/>
+<polyline points="1455,324 1485,324" fill="none" stroke="#222" stroke-width="3.5"/>
+<text x="1494" y="335" font-size="13" fill="#222" text-anchor="start" font-weight="400">플라이백</text>
+<text x="1494" y="353" font-size="13" fill="#222" text-anchor="start" font-weight="400">다이오드</text>
+<text x="1494" y="317" font-size="13" fill="#d22f2f" text-anchor="start" font-weight="400">띠(−극)</text>
+<circle cx="1300" cy="500" r="4.5" fill="#222"/>
+<polyline points="1300,500 1300,548" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="1269" y="547" width="62" height="26" rx="4" fill="#222"/>
+<text x="1300.0" y="565" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="1010" y="630" width="190" height="130" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1105" y="658" font-size="17" fill="#222" text-anchor="middle" font-weight="700">문 닫힘 센서</text>
+<polyline points="860,690 1070,690" fill="none" stroke="#23874a" stroke-width="2.4"/>
+<text x="848" y="695" font-size="15" fill="#222" text-anchor="end" font-weight="700">GPIO 19</text>
+<text x="848" y="714" font-size="13" fill="#555" text-anchor="end" font-weight="400">내부 풀업</text>
+<circle cx="1070" cy="690" r="4.5" fill="#222"/>
+<polyline points="1070,690 1128,672" fill="none" stroke="#222" stroke-width="2.4"/>
+<circle cx="1130" cy="690" r="4.5" fill="#222"/>
+<polyline points="1130,690 1165,690 1165,735 960,735" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="898" y="722" width="62" height="26" rx="4" fill="#222"/>
+<text x="929.0" y="740" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<text x="1216" y="690" font-size="14" fill="#555" text-anchor="start" font-weight="400">리드 / 리미트 스위치</text>
+<text x="1216" y="710" font-size="14" fill="#555" text-anchor="start" font-weight="400">문 닫힘 = 접점 닫힘(LOW)</text>
+<polyline points="860,820 1010,820" fill="none" stroke="#666" stroke-width="2.4"/>
+<text x="848" y="825" font-size="15" fill="#222" text-anchor="end" font-weight="700">USB</text>
+<text x="1020" y="825" font-size="14" fill="#555" text-anchor="start" font-weight="400">5V 전원 · 업로드 · 시리얼 모니터</text>
+<text x="50" y="900" font-size="15" fill="#333" text-anchor="start" font-weight="400">※1 릴레이 모듈의 정격 전압에 맞춥니다. 실물 모델을 확인할 수 없어 값을 정하지 않았습니다. IN 신호는 3.3V입니다.</text>
+<text x="50" y="925" font-size="15" fill="#333" text-anchor="start" font-weight="400">※2 솔레노이드의 정격 전압·전류에 맞는 별도 전원을 씁니다. ESP32에서 직접 전원을 빼지 않습니다.</text>
+<text x="50" y="950" font-size="15" fill="#333" text-anchor="start" font-weight="400">센서 전원은 3.3V로 둡니다. 5V를 쓰면 TX가 5V로 나와 ESP32 핀이 손상될 수 있습니다.</text>
+<text x="50" y="975" font-size="15" fill="#333" text-anchor="start" font-weight="400">파란 RX 선은 “UART controlled” 센서에 필요합니다. “UART auto” 센서는 연결하지 않아도 동작합니다.</text></svg>

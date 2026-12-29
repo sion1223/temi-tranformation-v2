@@ -29,7 +29,7 @@ export function loadConfig(environment: NodeJS.ProcessEnv = process.env): AppCon
   const bazeApiKey = environment.BAZE_API_KEY?.trim() || "";
   const bazeBaseUrl = environment.BAZE_BASE_URL?.trim() || "https://factchat.mindlogic-kr-api.com/v1/gateway";
   if (!/^https:\/\/[^\s]+$/.test(bazeBaseUrl)) throw new Error("BAZE_BASE_URL은 https 주소여야 합니다.");
-  const sttModel = environment.SONIOX_STT_MODEL?.trim() || "stt-async-v5";
+  const sttModel = environment.SONIOX_STT_MODEL?.trim() || "stt-async-v6";
   if (!/^stt-[a-z0-9.-]+$/.test(sttModel)) throw new Error("SONIOX_STT_MODEL 이름이 올바르지 않습니다.");
   return {
     host: environment.HOST?.trim() || "0.0.0.0",

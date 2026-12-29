@@ -49,8 +49,7 @@
             android:name="com.robotemi.sdk.metadata.KIOSK"
             android:value="true" />
 
-        <!-- The selected Kiosk app receives the wake-up event and runs its own raw-audio
-             LLM router before optionally calling temi Launcher's default NLU. -->
+        <!-- Keep Launcher STT out of the app's own microphone flow. -->
         <meta-data
             android:name="com.robotemi.sdk.metadata.OVERRIDE_STT"
             android:value="true" />
@@ -70,6 +69,17 @@
             tools:ignore="ExportedReceiver">
             <intent-filter>
                 <action android:name="com.robotemi.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Laptop control over ADB (tools/temi-pc-control). DUMP is held only by the adb
+             shell and the system, so other apps on temi cannot send these commands. -->
+        <receiver
+            android:name=".PcControlReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="kr.hs.gwangyang.temidelivery.PC_CONTROL" />
             </intent-filter>
         </receiver>
     </application>

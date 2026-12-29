@@ -31,6 +31,10 @@
     <string name="mode_row_battery_value">충전기로 돌아가요</string>
 
     <string name="mode_voice_hint_title">“테미야”</string>
+    <string name="mode_voice_button_title">눌러서 말하기</string>
+    <string name="mode_voice_button_body">여기를 누른 뒤 말씀해 주세요</string>
+    <string name="mode_idle_touch">화면을 눌러 주세요</string>
+    <string name="mode_idle_call">화면을 누르거나 “테미야”에 이어 질문해 주세요</string>
     <string name="mode_voice_hint_body">말을 걸거나 화면을 누르면 순찰을 멈춰요</string>
 
     <string name="mode_action_stop">멈춰</string>

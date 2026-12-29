@@ -3,7 +3,10 @@ package kr.hs.gwangyang.temidelivery
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import kr.hs.gwangyang.temidelivery.aiguide.AiRobotCommand
+import kr.hs.gwangyang.temidelivery.aiguide.RobotCommandAction
 import kr.hs.gwangyang.temidelivery.aiguide.SchoolAnswer
+import kr.hs.gwangyang.temidelivery.aiguide.SchoolContactDirectory
 import kr.hs.gwangyang.temidelivery.aiguide.SupplyGuideClientBundle
 import kr.hs.gwangyang.temidelivery.aiguide.SupplyGuideSource
 import kr.hs.gwangyang.temidelivery.aiguide.VoiceRoute
@@ -43,6 +46,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
 
 class DeliveryViewModel(
@@ -444,8 +448,13 @@ class DeliveryViewModel(
                 "ms" to (System.nanoTime() - startedAt) / 1_000_000,
             ))
             result.fold(
-                onSuccess = { answer ->
+                onSuccess = { received ->
                     if (generation != schoolAnswerRequestGeneration) return@fold
+                    // A PC-server or model answer carries no phone lines; add them from the bundled guide.
+                    val answer = if (received.contacts.isEmpty()) {
+                        received.copy(contacts = supplyGuideClient.contactDirectory.find(normalizedQuestion))
+                    } else received
+                    schoolAnswerLoad.value = SchoolAnswerUiState(answer = answer)
                     val ttsError = speakIfEnabled(answer.answer)
                     schoolAnswerLoad.value = SchoolAnswerUiState(
                         answer = answer.copy(
@@ -486,6 +495,12 @@ class DeliveryViewModel(
         }
     }
 
+    fun cancelVoiceForKeypad() {
+        cancelPendingVoiceResponse()
+        val input = voiceInput.value
+        if (input.isRecording || input.isTranscribing) voiceInput.value = VoiceInputUiState()
+    }
+
     fun cancelPendingVoiceResponse() {
         voiceRoutingGeneration++
         voiceRoutingJob?.cancel()
@@ -497,9 +512,9 @@ class DeliveryViewModel(
     /**
      * Speech overheard without a button press. Only an utterance that opens with the call word is
      * acted on (and saved); anything else is dropped, keeping just its text for tuning the matcher.
-     * [onDone] reports whether the speaker said the call word alone and now needs a listening turn.
      */
-    fun checkAmbientVoice(wavBytes: ByteArray, onDone: (calledWithoutCommand: Boolean) -> Unit) {
+    fun checkAmbientVoice(wavBytes: ByteArray) {
+        if (!featureSettingsStore.current().canListenForWakeWord) return
         // Listening continues while a clip is checked, so a second check may overlap; more than
         // that means a noisy room, where dropping clips beats queueing stale ones.
         ambientVoiceJobs.removeAll { !it.isActive }
@@ -508,18 +523,10 @@ class DeliveryViewModel(
         val audioMs = ((wavBytes.size - 44).coerceAtLeast(0) / 32).toLong()
         val startedAt = System.nanoTime()
         ambientVoiceJobs += viewModelScope.launch {
-            var called = false
-            val result = supplyGuideClient.voiceRoutingGateway.routeWavIfCalled(wavBytes) {
-                // "테미야 …" was heard: from here on temi is thinking, so it stands still.
-                viewModelScope.launch {
-                    if (generation != voiceRoutingGeneration) return@launch
-                    called = true
-                    voiceInput.value = VoiceInputUiState(isTranscribing = true, status = "테미야 호출을 듣고 생각하는 중입니다…")
-                    holdStillWhileThinking("call_word")
-                }
-            }
+            val checkJob = coroutineContext.job
+            val result = supplyGuideClient.voiceRoutingGateway.routeWavIfCalled(wavBytes)
             val totalMs = (System.nanoTime() - startedAt) / 1_000_000
-            if (generation != voiceRoutingGeneration) { onDone(false); return@launch }
+            if (!checkJob.isActive || generation != voiceRoutingGeneration) return@launch
             val error = result.exceptionOrNull()
             when {
                 error is kr.hs.gwangyang.temidelivery.aiguide.NotCalledException ->
@@ -527,27 +534,19 @@ class DeliveryViewModel(
                     // to see how a missed "테미야" was spelled.
                     voiceLog?.record("ambient_ignored", mapOf("audioMs" to audioMs,
                         "opening" to error.transcript.take(IGNORED_OPENING_CHARS), "totalMs" to totalMs))
-                error is kr.hs.gwangyang.temidelivery.aiguide.CalledWithoutCommandException -> {
-                    val id = voiceLog?.saveRecording(wavBytes)
-                    voiceLog?.record("call", mapOf("id" to id, "wav" to id?.let { "$it.wav" }, "audioMs" to audioMs,
-                        "transcript" to error.transcript, "totalMs" to totalMs))
-                }
                 error != null -> {
                     voiceLog?.record("ambient_error", mapOf("audioMs" to audioMs,
                         "error" to (error.message ?: error.javaClass.simpleName), "totalMs" to totalMs))
-                    if (called) voiceInput.value = VoiceInputUiState(
-                        error = error.message ?: "LLM이 음성 처리 경로를 결정하지 못했습니다.",
-                    )
                 }
                 else -> {
                     val route = result.getOrThrow()
                     voiceRoutingGeneration++ // other overheard clips still being checked are now stale
+                    holdStillWhileThinking("call_word")
                     val id = voiceLog?.saveRecording(wavBytes)
                     handleVoiceRoute(route)
                     logVoice(id, audioMs, totalMs, result, superseded = false, calledBy = "call_word")
                 }
             }
-            onDone(error is kr.hs.gwangyang.temidelivery.aiguide.CalledWithoutCommandException)
         }
     }
 
@@ -669,6 +668,13 @@ class DeliveryViewModel(
             basketAction.value = BasketActionState()
         }
         featureSettingsStore.save(settings)
+        if (currentSettings.canListenForWakeWord && !settings.canListenForWakeWord) {
+            ambientVoiceJobs.forEach { it.cancel() }
+            ambientVoiceJobs.clear()
+            if (voiceInput.value.isTranscribing && voiceRoutingJob?.isActive != true) {
+                voiceInput.value = VoiceInputUiState()
+            }
+        }
         if (basketSettingsChanged) basketClient.apply(settings)
         if (!settings.aiAssistantEnabled) {
             guideRequestJob?.cancel()
@@ -1018,32 +1024,30 @@ class DeliveryViewModel(
             status = "원음 LLM 라우팅 완료 · ${route.durationMs}ms",
         )
 
-        // The LLM chooses a route, but every exact app command is checked again locally.
-        // This deterministic guard keeps a model misroute from bypassing movement policy.
-        val interpretation = handleVoiceCommand.interpret(normalized)
-        val isExplicitStop = interpretation is VoiceCommandInterpretation.Matched &&
-            interpretation.command == VoiceRobotCommand.StopMovement
-        val isMovementLike = interpretation !is VoiceCommandInterpretation.NotACommand
-        if (
-            activeBasketMissionController != null &&
-            coordinator.state.value.phase == DeliveryPhase.WAITING_FOR_PICKUP &&
-            isMovementLike &&
-            !isExplicitStop
-        ) {
-            val message = "바구니 수령 절차가 끝나지 않아 이동 명령을 실행하지 않았습니다. 문을 닫고 수령 확인 또는 안전 잠금을 눌러 주세요."
-            val speechError = speakIfEnabled(message)
-            voiceInput.value = recognizedState.copy(
-                handledAsCommand = true,
-                status = message,
-                warning = combineWarnings(
-                    route.warning,
-                    speechError?.let { "거절 안내를 음성으로 출력하지 못했습니다." },
-                ),
+        // A robot command the AI returned is run as given; no phrase list is consulted.
+        val aiCommand = route.robotCommand
+            ?.takeIf { route.destination == VoiceRouteDestination.ROBOT_COMMAND }
+            ?.toVoiceRobotCommand()
+        if (aiCommand != null) {
+            if (aiCommand != VoiceRobotCommand.StopMovement && rejectWhileBasketOpen(recognizedState, route)) return
+            renderVoiceCommandResult(
+                handleVoiceCommand.execute(aiCommand, featureSettingsStore.current().deliveryControlsEnabled),
+                recognizedState,
             )
             return
         }
+
+        // No structured command (older server): fall back to the local phrase parser.
+        val commandText = if (route.destination == VoiceRouteDestination.ROBOT_COMMAND) {
+            handleVoiceCommand.commandPhrase(normalized)
+        } else normalized
+        val interpretation = handleVoiceCommand.interpret(commandText)
+        val isExplicitStop = interpretation is VoiceCommandInterpretation.Matched &&
+            interpretation.command == VoiceRobotCommand.StopMovement
+        val isMovementLike = interpretation !is VoiceCommandInterpretation.NotACommand
+        if (isMovementLike && !isExplicitStop && rejectWhileBasketOpen(recognizedState, route)) return
         val commandResult = handleVoiceCommand(
-            transcript = normalized,
+            transcript = commandText,
             movementControlsEnabled = featureSettingsStore.current().deliveryControlsEnabled,
         )
         if (commandResult !is VoiceCommandResult.NotACommand) {
@@ -1076,7 +1080,7 @@ class DeliveryViewModel(
             }
 
             VoiceRouteDestination.ROBOT_COMMAND -> {
-                val message = "LLM은 로봇 명령으로 판단했지만 허용된 안전 명령 형식과 일치하지 않아 실행하지 않았습니다."
+                val message = "명령을 확인하지 못했어요. 할 일을 다시 말씀해 주세요."
                 val speechError = speakIfEnabled(message)
                 voiceInput.value = recognizedState.copy(
                     handledAsCommand = true,
@@ -1090,7 +1094,10 @@ class DeliveryViewModel(
 
             VoiceRouteDestination.SCHOOL_ASSISTANT -> {
                 if (isAiAssistantAvailable()) {
-                    voiceInput.value = recognizedState.copy(status = "학교 안내 기능으로 전달했습니다.")
+                    voiceInput.value = recognizedState.copy(
+                        status = "학교 안내 기능으로 전달했습니다.",
+                        contactCard = contactCardFor(normalized),
+                    )
                     askSchoolQuestion(normalized)
                 } else {
                     voiceInput.value = recognizedState.copy(
@@ -1105,8 +1112,11 @@ class DeliveryViewModel(
                 if (answer.isEmpty()) {
                     voiceInput.value = recognizedState.copy(error = "Gemini 답변이 비어 있습니다.")
                 } else {
+                    // Shown before TTS so the numbers are on screen while temi speaks.
+                    val contactCard = contactCardFor(normalized)
+                    voiceInput.value = recognizedState.copy(status = answer, contactCard = contactCard)
                     val speechError = speakIfEnabled(answer)
-                    voiceInput.value = recognizedState.copy(status = answer,
+                    voiceInput.value = recognizedState.copy(status = answer, contactCard = contactCard,
                         warning = combineWarnings(route.warning, speechError?.message))
                 }
             }
@@ -1114,6 +1124,30 @@ class DeliveryViewModel(
                 voiceInput.value = recognizedState.copy(error = "이전 음성 서버 응답입니다. Gemini 서버로 업데이트해 주세요.")
             }
         }
+    }
+
+    /** The basket door is open at a stop: refuse any movement until pickup is confirmed. */
+    private fun rejectWhileBasketOpen(recognizedState: VoiceInputUiState, route: VoiceRoute): Boolean {
+        if (activeBasketMissionController == null ||
+            coordinator.state.value.phase != DeliveryPhase.WAITING_FOR_PICKUP) return false
+        val message = "바구니 수령 절차가 끝나지 않아 이동 명령을 실행하지 않았습니다. 문을 닫고 수령 확인 또는 안전 잠금을 눌러 주세요."
+        val speechError = speakIfEnabled(message)
+        voiceInput.value = recognizedState.copy(
+            handledAsCommand = true,
+            status = message,
+            warning = combineWarnings(
+                route.warning,
+                speechError?.let { "거절 안내를 음성으로 출력하지 못했습니다." },
+            ),
+        )
+        return true
+    }
+
+    private fun AiRobotCommand.toVoiceRobotCommand(): VoiceRobotCommand? = when (action) {
+        RobotCommandAction.STOP -> VoiceRobotCommand.StopMovement
+        RobotCommandAction.FOLLOW_ME -> VoiceRobotCommand.FollowMe
+        RobotCommandAction.GO_HOME -> VoiceRobotCommand.GoToHomeBase
+        RobotCommandAction.GO_TO -> location?.let(VoiceRobotCommand::GoToSavedLocation)
     }
 
     private fun renderVoiceCommandResult(
@@ -1144,6 +1178,9 @@ class DeliveryViewModel(
             )
         }
     }
+
+    private fun contactCardFor(text: String): String? =
+        SchoolContactDirectory.format(supplyGuideClient.contactDirectory.find(text)).ifBlank { null }
 
     private fun combineWarnings(vararg warnings: String?): String? =
         warnings.filterNotNull().filter(String::isNotBlank).joinToString(" ").ifBlank { null }
@@ -1221,6 +1258,8 @@ data class VoiceInputUiState(
     val handledAsCommand: Boolean = false,
     val status: String = "원음을 먼저 LLM이 듣고 앱 명령·학교 안내·temi 기본 기능 중 하나를 선택합니다.",
     val error: String? = null,
+    /** Department phone numbers found for what was said; shown large under the voice status. */
+    val contactCard: String? = null,
 )
 
 data class BasketUiState(

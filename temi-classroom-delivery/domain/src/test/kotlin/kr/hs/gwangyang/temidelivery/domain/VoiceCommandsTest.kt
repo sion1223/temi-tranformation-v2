@@ -13,6 +13,36 @@ class VoiceCommandInterpreterTest {
     private val interpreter = VoiceCommandInterpreter()
 
     @Test
+    fun `button lead ins before the wake word do not become part of the saved name`() {
+        val samples = mapOf(
+            "가자. 찢었다. 정보 교사실로 가죠." to "정보 교사실",
+            "진짜 정보 교사실로 가줘. 이거 영광 가는 거." to "정보 교사실",
+            "누르고요. 태미야, 교장실까지 가줘." to "교장실",
+            "이 버튼을 누르고 태미야, AI 융합실로 가 줘." to "AI 융합실",
+            "누르고. 태미야, 정보 교사실로 가줘." to "정보 교사실",
+            "오늘 12시까지— 태, 태미야, 정보 교사실로 가 줘." to "정보 교사실",
+        )
+        for ((speech, place) in samples) {
+            assertEquals(speech, VoiceCommandInterpretation.Matched(VoiceRobotCommand.GoToSavedLocation(place)),
+                interpreter.interpret(interpreter.commandPhrase(speech, samples.values.distinct()), samples.values.distinct()))
+        }
+    }
+
+    @Test
+    fun `mixed speech cannot trigger a saved location by substring`() {
+        val places = listOf("정보 교사실", "교장실")
+        for (speech in listOf("멈춰. 멈췄나?", "멈춰. 태미야, 정보 교사실로 가줘")) {
+            assertEquals(VoiceCommandInterpretation.Matched(VoiceRobotCommand.StopMovement),
+                interpreter.interpret(interpreter.commandPhrase(speech, places), places))
+        }
+        for (speech in listOf("교장실 또는 정보 교사실로 가줘",
+            "저기 신정보 교사실로 가줘", "정보 교사실로 가줘. 취소", "정보 교사실로 가줘. 라고 했어",
+            "어떻게 정보 교사실로 가죠?", "태미야 정보 교사실로 가줘 라고 말했어")) {
+            assertTrue(speech, interpreter.interpret(interpreter.commandPhrase(speech, places), places) !is VoiceCommandInterpretation.Matched)
+        }
+    }
+
+    @Test
     fun `negated movement requests stop the robot instead of moving it`() {
         val phrases = listOf(
             "따라오지 마",
@@ -251,6 +281,37 @@ class HandleVoiceCommandUseCaseTest {
 
         assertTrue(result is VoiceCommandResult.Rejected)
         assertEquals(requestsBeforeCommand, gateway.navigationRequests.size)
+    }
+
+    @Test
+    fun `AI commands run without matching the spoken phrase list`() {
+        val gateway = FakeRobotGateway(locations = listOf("도서관"))
+        val useCase = useCaseFor(gateway)
+
+        val location = useCase.execute(VoiceRobotCommand.GoToSavedLocation(" 도서관 "), movementControlsEnabled = true)
+        val follow = useCase.execute(VoiceRobotCommand.FollowMe, movementControlsEnabled = true)
+        val home = useCase.execute(VoiceRobotCommand.GoToSavedLocation("충전기"), movementControlsEnabled = true)
+
+        assertTrue(location is VoiceCommandResult.Executed)
+        assertTrue(follow is VoiceCommandResult.Executed)
+        assertTrue(home is VoiceCommandResult.Executed)
+        assertEquals(
+            listOf(Destination.SavedLocation("도서관"), Destination.SavedLocation("home base", "홈베이스")),
+            gateway.navigationRequests.map { it.destination },
+        )
+    }
+
+    @Test
+    fun `AI commands still need the setting and a place on the map, but stop always runs`() {
+        val gateway = FakeRobotGateway(locations = listOf("도서관"))
+        val useCase = useCaseFor(gateway)
+
+        assertTrue(useCase.execute(VoiceRobotCommand.FollowMe, movementControlsEnabled = false) is VoiceCommandResult.Rejected)
+        assertTrue(useCase.execute(VoiceRobotCommand.GoToSavedLocation("체육관"), movementControlsEnabled = true)
+            is VoiceCommandResult.Rejected)
+        assertTrue(useCase.execute(VoiceRobotCommand.StopMovement, movementControlsEnabled = false) is VoiceCommandResult.Executed)
+        assertTrue(gateway.navigationRequests.isEmpty())
+        assertTrue(gateway.followRequests.isEmpty())
     }
 
     private fun useCaseFor(gateway: FakeRobotGateway): HandleVoiceCommandUseCase {

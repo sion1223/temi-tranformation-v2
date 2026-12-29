@@ -16,10 +16,12 @@
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <ArduinoOTA.h>
+#include <SoftwareSerial.h>  // EspSoftwareSerial (library manager)
 #include <Ticker.h>
 #include <WebServer.h>
 #include <WiFi.h>
 #include <esp_system.h>
+#include <esp_wifi.h>
 #include "arduino_secrets.h"
 
 // Wi-Fi firmware updates (scripts/upload-esp32-ota.ps1). Without a separate
@@ -37,7 +39,7 @@ const char* WIFI_PASSWORD = TEMI_WIFI_PASSWORD;
 const char* DEVICE_ID = TEMI_DEVICE_ID;
 const char* DEVICE_TOKEN = TEMI_DEVICE_TOKEN;
 const char* UNLOCK_PASSWORD = TEMI_UNLOCK_PASSWORD;
-const char* FIRMWARE_VERSION = "0.4.0";
+const char* FIRMWARE_VERSION = "0.5.1";
 
 // Bench-only switch. Keep 0 for any robot or physical basket test.
 #ifndef BASKET_TEST_MODE
@@ -64,17 +66,32 @@ constexpr int PROTOCOL_VERSION = 1;
 
 // A02YYUW (DFRobot SEN0311) ultrasonic range sensors: front, left, right.
 // Each sensor streams 4-byte UART frames (0xFF, DATA_H, DATA_L, SUM) at 9600 baud
-// on its TX wire; its RX wire is left unconnected (processed-value mode).
-// UART0 is the USB serial monitor, so the front sensor gets UART2 to itself and
-// the two side sensors take turns on UART1.
+// on its TX wire.
+// The ESP32 has only three hardware UARTs and UART0 is the USB serial monitor, so the
+// front and left sensors get UART2 and UART1, and the right sensor is read by software
+// serial (EspSoftwareSerial). Every sensor has its own receiver: none waits for
+// another's turn, so each reading stays fresh enough for the temi app (800 ms limit).
 constexpr int SONAR_FRONT_RX_PIN = 16;  // front sensor TX -> GPIO 16 (UART2)
-constexpr int SONAR_LEFT_RX_PIN = 32;   // left sensor TX  -> GPIO 32 (UART1, shared)
-constexpr int SONAR_RIGHT_RX_PIN = 33;  // right sensor TX -> GPIO 33 (UART1, shared)
+constexpr int SONAR_LEFT_RX_PIN = 32;   // left sensor TX  -> GPIO 32 (UART1)
+constexpr int SONAR_RIGHT_RX_PIN = 33;  // right sensor TX -> GPIO 33 (software serial)
+// Trigger lines into each sensor's RX. The "UART controlled" A02YYUW measures only
+// after a falling edge on RX, so a 0x55 byte is sent whenever a reading is due.
+// An idle UART TX stays high, which the "UART auto" version reads as processed-value
+// mode, so wiring these is harmless for either version.
+constexpr int SONAR_FRONT_TRIG_PIN = 17;  // ESP32 GPIO 17 -> front sensor RX
+constexpr int SONAR_LEFT_TRIG_PIN = 25;   // ESP32 GPIO 25 -> left sensor RX
+constexpr int SONAR_RIGHT_TRIG_PIN = 27;  // ESP32 GPIO 27 -> right sensor RX
+constexpr uint8_t SONAR_TRIGGER_BYTE = 0x55;
+// One sensor is triggered every 50 ms in turn, so each measures every 150 ms and
+// no two pings leave at the same moment.
+constexpr unsigned long SONAR_TRIGGER_STEP_MS = 50;
 constexpr uint32_t SONAR_BAUD = 9600;
-// Processed-value mode answers within 300 ms; give each side a little longer.
-constexpr unsigned long SONAR_SIDE_SLOT_MS = 350;
 constexpr int SONAR_MAX_MM = 4500;
 // 1 prints the three distances once a second on the serial monitor (bench check).
+// 1 reads the sonars in their own FreeRTOS task on core 0; 0 reads them from loop().
+#ifndef SONAR_TASK
+#define SONAR_TASK 1
+#endif
 #ifndef SONAR_DEBUG_PRINT
 #define SONAR_DEBUG_PRINT 0
 #endif
@@ -121,8 +138,7 @@ struct SonarChannel {
 SonarChannel sonarFront = {"front", SONAR_FRONT_RX_PIN, {0}, 0, -1, 0, 0, 0};
 SonarChannel sonarLeft = {"left", SONAR_LEFT_RX_PIN, {0}, 0, -1, 0, 0, 0};
 SonarChannel sonarRight = {"right", SONAR_RIGHT_RX_PIN, {0}, 0, -1, 0, 0, 0};
-SonarChannel* sonarSideActive = &sonarLeft;
-unsigned long sonarSideSlotStartedAt = 0;
+EspSoftwareSerial::UART sonarRightSerial;
 
 // Slides a 4-byte window over the stream so a frame is found even when the
 // UART was attached mid-frame. Returns true when a valid frame was stored.
@@ -153,32 +169,44 @@ bool feedSonar(SonarChannel& channel, uint8_t value) {
   return true;
 }
 
-void attachSideSonar(SonarChannel& channel) {
-  Serial1.end();
-  Serial1.begin(SONAR_BAUD, SERIAL_8N1, channel.rxPin, -1);
-  channel.filled = 0;
-  sonarSideActive = &channel;
-  sonarSideSlotStartedAt = millis();
-}
+#if SONAR_TASK
+portMUX_TYPE sonarMux = portMUX_INITIALIZER_UNLOCKED;
+#define SONAR_LOCK() portENTER_CRITICAL(&sonarMux)
+#define SONAR_UNLOCK() portEXIT_CRITICAL(&sonarMux)
+#else
+#define SONAR_LOCK()
+#define SONAR_UNLOCK()
+#endif
+
+constexpr size_t SONAR_COUNT = 3;
+Stream* const sonarPorts[SONAR_COUNT] = {&Serial2, &Serial1, &sonarRightSerial};
+SonarChannel* const sonarChannels[SONAR_COUNT] = {&sonarFront, &sonarLeft, &sonarRight};
+size_t sonarNextTrigger = 0;
+unsigned long sonarTriggeredAt = 0;
 
 void beginSonars() {
-  Serial2.begin(SONAR_BAUD, SERIAL_8N1, SONAR_FRONT_RX_PIN, -1);
-  attachSideSonar(sonarLeft);
+  Serial2.begin(SONAR_BAUD, SERIAL_8N1, SONAR_FRONT_RX_PIN, SONAR_FRONT_TRIG_PIN);
+  Serial1.begin(SONAR_BAUD, SERIAL_8N1, SONAR_LEFT_RX_PIN, SONAR_LEFT_TRIG_PIN);
+  // Bytes are captured by a pin interrupt, so frames keep arriving while loop() is busy.
+  sonarRightSerial.begin(SONAR_BAUD, SWSERIAL_8N1, SONAR_RIGHT_RX_PIN, SONAR_RIGHT_TRIG_PIN,
+                         false, 64);
 }
 
 void pollSonars() {
-  while (Serial2.available()) feedSonar(sonarFront, static_cast<uint8_t>(Serial2.read()));
-
-  bool sideDone = false;
-  while (Serial1.available()) {
-    if (feedSonar(*sonarSideActive, static_cast<uint8_t>(Serial1.read()))) {
-      sideDone = true;
-      break;
-    }
+  // "UART controlled" sensors measure once per trigger byte; "UART auto" ones ignore it.
+  if (millis() - sonarTriggeredAt >= SONAR_TRIGGER_STEP_MS) {
+    sonarTriggeredAt = millis();
+    sonarPorts[sonarNextTrigger]->write(SONAR_TRIGGER_BYTE);
+    sonarNextTrigger = (sonarNextTrigger + 1) % SONAR_COUNT;
   }
-  // Switch sides after one reading, or when a side stays silent (unplugged sensor).
-  if (sideDone || millis() - sonarSideSlotStartedAt >= SONAR_SIDE_SLOT_MS) {
-    attachSideSonar(sonarSideActive == &sonarLeft ? sonarRight : sonarLeft);
+  for (size_t i = 0; i < SONAR_COUNT; ++i) {
+    Stream& port = *sonarPorts[i];
+    while (port.available()) {
+      const uint8_t value = static_cast<uint8_t>(port.read());
+      SONAR_LOCK();
+      feedSonar(*sonarChannels[i], value);
+      SONAR_UNLOCK();
+    }
   }
 
 #if SONAR_DEBUG_PRINT
@@ -213,7 +241,26 @@ void pollSonars() {
 #endif
 }
 
-void writeSonar(JsonObject ranges, const SonarChannel& channel) {
+#if SONAR_TASK
+// Sonar runs in its own FreeRTOS task on core 0, apart from loop() on core 1, so a slow
+// HTTP client or Wi-Fi recovery never delays reading. The lock guards the channel
+// fields the task writes and the HTTP handlers read.
+void sonarTask(void*) {
+  for (;;) {
+    pollSonars();
+    vTaskDelay(pdMS_TO_TICKS(5));
+  }
+}
+
+void startSonarTask() {
+  xTaskCreatePinnedToCore(sonarTask, "sonar", 4096, nullptr, 2, nullptr, 0);
+}
+#endif
+
+void writeSonar(JsonObject ranges, const SonarChannel& live) {
+  SONAR_LOCK();
+  const SonarChannel channel = live;
+  SONAR_UNLOCK();
   JsonObject sample = ranges.createNestedObject(channel.id);
   if (channel.lastMm < 0) {
     sample["mm"] = nullptr;
@@ -311,9 +358,20 @@ PasswordCheck checkUnlockPassword(const String& provided) {
   return PasswordCheck::WRONG;
 }
 
+// Start at boot: association can succeed even when the first request never arrives.
+uint32_t lastClientAt = 0;
+bool clientRadioReset = false;
+RTC_NOINIT_ATTR uint32_t recoveryMarker;
+constexpr uint32_t RECOVERY_MARKER = 0x57494649;
+bool recoveryBoot = false;
+
 bool authorized() {
   if (!server.hasHeader("Authorization")) return false;
-  return secureTokenEquals(server.header("Authorization"));
+  if (!secureTokenEquals(server.header("Authorization"))) return false;
+  lastClientAt = millis();
+  clientRadioReset = false;
+  recoveryMarker = 0;
+  return true;
 }
 
 String doorState() {
@@ -702,6 +760,16 @@ void pollSerial() {
 }
 
 constexpr unsigned long WIFI_RETRY_MS = 10000;
+constexpr uint32_t WIFI_RESET_MS = 60000;
+constexpr uint32_t WIFI_REBOOT_MS = 180000;
+// temi normally polls every 30 s. Allow time for address discovery.
+constexpr uint32_t CLIENT_RESET_MS = 180000;
+constexpr uint32_t CLIENT_REBOOT_MS = 360000;
+uint32_t offlineSince = 0;
+uint32_t lastRadioResetAt = 0;
+uint32_t radioResets = 0;
+bool offlineRadioReset = false;
+bool routesRegistered = false;
 bool serverStarted = false;
 bool wifiWasConnected = false;
 unsigned long wifiAttemptAt = 0;
@@ -740,6 +808,8 @@ void handleDiagnostics() {
   data["rssiDbm"] = WiFi.RSSI();
   data["ip"] = WiFi.localIP().toString();
   data["wifiReconnects"] = wifiReconnects;
+  data["radioResets"] = radioResets;
+  data["recoveryBoot"] = recoveryBoot;
   data["freeHeapBytes"] = ESP.getFreeHeap();
   data["otaReady"] = otaStarted;
   JsonObject ranges = data.createNestedObject("ranges");
@@ -787,11 +857,11 @@ void printWifiFailure() {
   Serial.print(static_cast<int>(status));
   Serial.print(": ");
   Serial.print(wifiStatusName(status));
-  Serial.println("); retrying every 10 s, actuator remains locked.");
+  Serial.println("); retrying every 10 s.");
 }
 
-void startServerOnce() {
-  if (serverStarted) return;
+void registerRoutesOnce() {
+  if (routesRegistered) return;
   const char* headerKeys[] = {"Authorization"};
   server.collectHeaders(headerKeys, 1);
   server.on("/api/v1/basket/status", HTTP_GET, handleStatus);
@@ -799,6 +869,12 @@ void startServerOnce() {
   server.on("/api/v1/ranges", HTTP_GET, handleRanges);
   server.on("/api/v1/diagnostics", HTTP_GET, handleDiagnostics);
   server.onNotFound([]() { sendError(404, "not_found", "요청한 바구니 API가 없습니다."); });
+  routesRegistered = true;
+}
+
+void startServerOnce() {
+  if (serverStarted) return;
+  registerRoutesOnce();
   server.begin();
   serverStarted = true;
   beginOtaOnce();
@@ -813,23 +889,74 @@ void announceAddress() {
   Serial.println(" dBm)");
 }
 
-// setup() gives up after 20 s; this keeps trying so a late or dropped Wi-Fi
-// does not leave the board unreachable until someone presses reset.
+void beginStation() {
+  WiFi.mode(WIFI_STA);
+  // ESP32 core 3.x (ESP-IDF 5) defaults to country "01": channels 1-11 only. The school AP
+  // (AI_05) sits on 2.4 GHz channel 13, so without Korea's 1-13 the ESP32 never finds it.
+  esp_wifi_set_country_code("KR", true);
+  WiFi.setSleep(false);
+  WiFi.setAutoReconnect(true);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  wifiAttemptAt = millis();
+}
+
+void resetRadio() {
+  if (serverStarted) server.stop();
+  if (otaStarted) ArduinoOTA.end();
+  serverStarted = otaStarted = wifiWasConnected = false;
+  WiFi.mode(WIFI_OFF);
+  delay(100);
+  beginStation();
+  lastRadioResetAt = wifiAttemptAt;
+  ++radioResets;
+}
+
 void maintainWifi() {
-  if (WiFi.status() == WL_CONNECTED) {
+  const uint32_t now = millis();
+  const bool online = WiFi.status() == WL_CONNECTED && uint32_t(WiFi.localIP()) != 0;
+  if (online) {
     if (!wifiWasConnected) {
+      // After a long outage let the first poll reach the newly started server.
+      if (offlineRadioReset && !clientRadioReset) lastClientAt = now;
+      offlineRadioReset = false;
       startServerOnce();
       announceAddress();  // DHCP may hand out a different address after a reconnect.
     }
-    return;
-  }
-  if (wifiWasConnected) {
+  } else if (wifiWasConnected) {
     wifiWasConnected = false;
+    offlineSince = now;
     ++wifiReconnects;
     Serial.println("Wi-Fi disconnected; reconnecting...");
   }
-  if (millis() - wifiAttemptAt < WIFI_RETRY_MS) return;
-  wifiAttemptAt = millis();
+  const uint32_t offlineMs = now - offlineSince;
+  const uint32_t quietMs = now - lastClientAt;
+  const bool lostWifi = !online && offlineMs >= WIFI_RESET_MS;
+  const bool lostClient = quietMs >= CLIENT_RESET_MS;
+  if ((lostWifi && !offlineRadioReset) || (lostClient && !clientRadioReset && online)) {
+    if (solenoidActive) return;
+    Serial.println(lostWifi ? "Recovery: Wi-Fi offline, cycling radio" :
+                              "Recovery: no authenticated traffic, cycling radio");
+    if (online) offlineSince = now;
+    offlineRadioReset = true;
+    clientRadioReset = lostClient;
+    resetRadio();
+    return;
+  }
+
+  const bool rebootDue = (!online && offlineRadioReset && offlineMs >= WIFI_REBOOT_MS) ||
+                         (clientRadioReset && quietMs >= CLIENT_REBOOT_MS);
+  // Do not reboot repeatedly during a long outage. A verified request re-arms it.
+  if (rebootDue && recoveryMarker != RECOVERY_MARKER && !solenoidActive &&
+      now - lastRadioResetAt >= WIFI_RESET_MS) {
+    Serial.println("Recovery: restarting ESP32 after radio reset failed");
+    recoveryMarker = RECOVERY_MARKER;
+    releaseSolenoid();
+    Serial.flush();
+    ESP.restart();
+    return;
+  }
+  if (online || now - wifiAttemptAt < WIFI_RETRY_MS) return;
+  wifiAttemptAt = now;
   printWifiFailure();
   WiFi.disconnect();
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
@@ -842,17 +969,20 @@ void setup() {
   bootMillis = millis();
   pinMode(DOOR_SENSOR_PIN, INPUT_PULLUP);
   beginSonars();
+#if SONAR_TASK
+  startSonarTask();
+#endif
   preparedMissionId = "";
   preparedStopId = "";
   preparedQuantity = 0;
   Serial.println("비밀번호 입력 = 열기");
 
-  WiFi.mode(WIFI_STA);
-  // Modem sleep delays incoming HTTP requests long enough for the temi app to time out.
-  WiFi.setSleep(false);
-  WiFi.setAutoReconnect(true);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  wifiAttemptAt = millis();
+  recoveryBoot = esp_reset_reason() == ESP_RST_SW && recoveryMarker == RECOVERY_MARKER;
+  if (!recoveryBoot) recoveryMarker = 0;
+  else Serial.println("Recovery: boot after connectivity failure");
+  offlineSince = millis();
+  lastClientAt = offlineSince;
+  beginStation();
   Serial.print("Connecting to Wi-Fi ");
   Serial.print(WIFI_SSID);
   const unsigned long deadline = millis() + 20'000;
@@ -876,7 +1006,9 @@ void loop() {
   wasActive = active;
 
   pollSerial();
+#if !SONAR_TASK
   pollSonars();
+#endif
   maintainWifi();
   if (serverStarted) server.handleClient();
   if (otaStarted) ArduinoOTA.handle();

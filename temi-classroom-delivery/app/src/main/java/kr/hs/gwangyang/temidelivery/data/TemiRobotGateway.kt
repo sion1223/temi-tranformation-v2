@@ -99,6 +99,7 @@ class TemiRobotGateway(
         val ready = robot.isReady
         if (ready) {
             applyStartupSafetyStop()
+            disableLauncherWakeWord()
             applyDefaultMovementSpeeds()
             hideNavigationBillboard()
         }
@@ -108,6 +109,16 @@ class TemiRobotGateway(
         } else {
             emptyList()
         }
+    }
+
+    // The app listens for “테미야” through its own recorder, independently of Launcher.
+    private fun disableLauncherWakeWord() {
+        runCatching {
+            if (!robot.wakeupWordDisabled) {
+                robot.toggleWakeup(true)
+            }
+            Log.d(TAG, "Launcher wakeup disabled=${robot.wakeupWordDisabled}")
+        }.onFailure { Log.w(TAG, "Cannot disable Launcher wakeup", it) }
     }
 
     override fun currentPose(): RobotPose? {

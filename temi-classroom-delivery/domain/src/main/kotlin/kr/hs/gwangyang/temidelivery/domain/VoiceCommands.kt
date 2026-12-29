@@ -76,6 +76,48 @@ class VoiceCommandInterpreter {
         }
     }
 
+    /** Maps a place name the AI heard to home base or a location actually saved on the temi map. */
+    fun resolveLocation(spokenName: String, savedLocations: List<String>): VoiceRobotCommand? {
+        val name = spokenName.normalizedSpeech().withoutCallWord()
+        if (name.isEmpty()) return null
+        if (name in HOME_BASE_ALIASES) return VoiceRobotCommand.GoToHomeBase
+        return savedLocations.firstOrNull { it.normalizedSpeech() == name }
+            ?.let(VoiceRobotCommand::GoToSavedLocation)
+    }
+
+    /** Only for robot-command routes. Keep the original text for the normal parser on ambiguity. */
+    fun commandPhrase(transcript: String, savedLocations: List<String>): String {
+        val speech = transcript.normalizedSpeech()
+        val sentences = transcript.split(SENTENCE_END)
+        if (sentences.any { it.normalizedSpeech().withoutCallWord() in STOP_COMMANDS }) return "멈춰"
+        if (BLOCK_CONTEXT.containsMatchIn(speech) || QUOTED.containsMatchIn(transcript)) return transcript
+        val names = savedLocations.map { it.normalizedSpeech() }.filter { it.isNotBlank() && it in speech }
+        val name = names.maxByOrNull { it.length } ?: return transcript
+        // A shorter overlapping name (교사실 in 정보 교사실) belongs to the longer match.
+        val rest = speech.replaceFirst(name, "")
+        if (names.count { it == name } != 1 || names.any { it in rest } ||
+            HOME_BASE_ALIASES.any { it in rest }) return transcript
+        for (sentence in sentences) {
+            val compact = sentence.normalizedSpeech()
+            val start = compact.indexOf(name)
+            if (start < 0) continue
+            val raw = compact.substring(start)
+            // STT also transcribes 가 줘 as 가죠. Never reinterpret a question this way.
+            val phrase = if (raw.endsWith("가죠") && '?' !in transcript && '？' !in transcript) {
+                raw.dropLast(2) + "가줘"
+            } else raw
+            val ending = phrase.removePrefix(name)
+            if (ending !in KOREAN_NAVIGATION_SUFFIXES ||
+                (!ending.endsWith("줘") && !ending.endsWith("세요"))) continue
+            // Do not turn an unknown place (신교무실) into 교무실.
+            val offset = sentence.indices.filter { sentence[it].isLetterOrDigit() }.getOrNull(start) ?: continue
+            if (offset > 0 && sentence[offset - 1].isLetterOrDigit() &&
+                CALL_WORDS.none(compact.take(start)::endsWith)) continue
+            return phrase
+        }
+        return transcript
+    }
+
     /** "테미야 따라와" is the same command as "따라와"; the call word is not part of it. */
     private fun String.withoutCallWord(): String {
         val callWord = CALL_WORDS.firstOrNull(::startsWith) ?: return this
@@ -108,6 +150,11 @@ class VoiceCommandInterpreter {
         lowercase(Locale.ROOT).filter(Char::isLetterOrDigit)
 
     private companion object {
+        val SENTENCE_END = Regex("[.!。！]+")
+        val QUOTED = Regex("[“”‘’「」'\"]|[.!。！]\\s*(?:라고|하고|라는|하지|말고|취소)")
+        val BLOCK_CONTEXT = Regex(
+            "멈춰|정지|스톱|그만|취소|아니야|아니고|말고|지마|지말|안가|안돼|하지않|라고|라는말|예를들|인용|따라와|어떻게|왜|언제|누가",
+        )
         // Longest first. Spellings speech-to-text uses for "테미야" (see CallWord in ai-guide-client).
         val CALL_WORDS = listOf(
             "헤이테미야", "하이테미야", "heytemi", "hitemi", "헤이테미", "하이테미",
@@ -313,6 +360,9 @@ class HandleVoiceCommandUseCase(
     private val deliveryCoordinator: DeliveryCoordinator,
     private val robotGateway: RobotGateway,
 ) {
+    fun commandPhrase(transcript: String): String =
+        interpreter.commandPhrase(transcript, robotGateway.savedLocations.value)
+
     fun interpret(transcript: String): VoiceCommandInterpretation =
         interpreter.interpret(transcript, robotGateway.savedLocations.value)
 
@@ -346,7 +396,7 @@ class HandleVoiceCommandUseCase(
             interpretation = interpreter.interpret(transcript, robotGateway.savedLocations.value)
             if (interpretation is VoiceCommandInterpretation.UnknownDestination) {
                 return VoiceCommandResult.Rejected(
-                    "말씀하신 목적지가 temi 지도에 저장되어 있지 않습니다.",
+                    "지도에서 목적지를 찾지 못했어요. 테미야, 장소 이름, 가 줘 순서로 다시 말씀해 주세요.",
                 )
             }
         }
@@ -354,7 +404,37 @@ class HandleVoiceCommandUseCase(
         val command = (interpretation as? VoiceCommandInterpretation.Matched)?.command
             ?: return VoiceCommandResult.NotACommand
         if (command == VoiceRobotCommand.StopMovement) return stopMovement()
+        return startMotion(command)
+    }
 
+    /**
+     * Runs the command the AI router chose, without matching the spoken sentence against the
+     * phrase list. Stop always runs; movement still needs the setting, a ready temi and a
+     * place that exists on the map.
+     */
+    fun execute(command: VoiceRobotCommand, movementControlsEnabled: Boolean): VoiceCommandResult {
+        if (command == VoiceRobotCommand.StopMovement) return stopMovement()
+        if (!movementControlsEnabled) {
+            return VoiceCommandResult.Rejected(
+                "음성 주행 명령을 사용하려면 기능 설정에서 배부·주행 제어 기능을 켜 주세요.",
+            )
+        }
+        if (command !is VoiceRobotCommand.GoToSavedLocation) return startMotion(command)
+
+        val refreshFailure = runCatching { robotGateway.refreshRobotState() }.exceptionOrNull()
+        if (refreshFailure != null) {
+            return VoiceCommandResult.Failed(
+                "temi 저장 위치를 확인하지 못했습니다: ${refreshFailure.safeMessage()}",
+            )
+        }
+        val resolved = interpreter.resolveLocation(command.location, robotGateway.savedLocations.value)
+            ?: return VoiceCommandResult.Rejected(
+                "지도에서 ${command.location} 위치를 찾지 못했어요. 저장된 장소 이름으로 다시 말씀해 주세요.",
+            )
+        return startMotion(resolved)
+    }
+
+    private fun startMotion(command: VoiceRobotCommand): VoiceCommandResult {
         val refreshFailure = runCatching { robotGateway.refreshRobotState() }.exceptionOrNull()
         if (refreshFailure != null) {
             return VoiceCommandResult.Failed(

@@ -33,7 +33,7 @@ test("Soniox transcriber submits WAV multipart and polls until completed", async
   const client = fakeGateway({
     "POST /audio/transcriptions/": init => {
       const form = init?.body as FormData;
-      assert.equal(form.get("model"), "stt-async-v5");
+      assert.equal(form.get("model"), "stt-async-v6");
       assert.deepEqual(form.getAll("language_hints"), ["ko", "en"]);
       assert.equal(form.get("enable_speaker_diarization"), "false");
       assert.ok(form.get("file") instanceof Blob);
@@ -46,9 +46,9 @@ test("Soniox transcriber submits WAV multipart and polls until completed", async
         : { operation_id: "soniox:abc", status: "completed", text: " 홈베이스로 가 " });
     },
   });
-  const result = await new SonioxSpeechTranscriber(client, "stt-async-v5", 30_000, noSleep)
+  const result = await new SonioxSpeechTranscriber(client, "stt-async-v6", 30_000, noSleep)
     .transcribe(new Uint8Array([1, 2, 3]), "audio/wav");
-  assert.deepEqual(result, { text: "홈베이스로 가", model: "stt-async-v5" });
+  assert.deepEqual(result, { text: "홈베이스로 가", model: "stt-async-v6" });
   assert.equal(polls, 2);
 });
 
@@ -57,18 +57,18 @@ test("Soniox failure and empty transcript are reported as transcription errors",
     "POST /audio/transcriptions/": () => Response.json({ operation_id: "op1" }),
     "GET /audio/transcriptions/op1/": () => Response.json({ status: "failed", error: "decode" }),
   });
-  await assert.rejects(new SonioxSpeechTranscriber(failed, "stt-async-v5", 30_000, noSleep).transcribe(new Uint8Array([1]), "audio/wav"),
+  await assert.rejects(new SonioxSpeechTranscriber(failed, "stt-async-v6", 30_000, noSleep).transcribe(new Uint8Array([1]), "audio/wav"),
     { name: "SpeechTranscriptionError" });
   const empty = fakeGateway({
     "POST /audio/transcriptions/": () => Response.json({ operation_id: "op2" }),
     "GET /audio/transcriptions/op2/": () => Response.json({ status: "completed", text: "  " }),
   });
-  await assert.rejects(new SonioxSpeechTranscriber(empty, "stt-async-v5", 30_000, noSleep).transcribe(new Uint8Array([1]), "audio/wav"),
+  await assert.rejects(new SonioxSpeechTranscriber(empty, "stt-async-v6", 30_000, noSleep).transcribe(new Uint8Array([1]), "audio/wav"),
     { name: "SpeechTranscriptionError" });
 });
 
 test("router sends the Soniox transcript to Gemini and keeps Soniox text as transcript", async () => {
-  const transcriber = { transcribe: async () => ({ text: "볼륨 5로 설정해 줘", model: "stt-async-v5" }) };
+  const transcriber = { transcribe: async () => ({ text: "볼륨 5로 설정해 줘", model: "stt-async-v6" }) };
   const client = fakeGateway({
     "POST /gemini/v1beta/models/gemini-3.8-flash:generateContent": init => {
       const body = JSON.parse(String(init?.body)) as {
@@ -85,13 +85,13 @@ test("router sends the Soniox transcript to Gemini and keeps Soniox text as tran
   assert.deepEqual(route, {
     transcript: "볼륨 5로 설정해 줘",
     destination: "device_command",
-    model: "stt-async-v5+gemini-3.8-flash",
+    model: "stt-async-v6+gemini-3.8-flash",
     deviceCommand: { action: "volume_set", level: 5 },
   });
 });
 
 test("router returns Gemini answer for general conversation and rejects invalid destinations", async () => {
-  const transcriber = { transcribe: async () => ({ text: "안녕", model: "stt-async-v5" }) };
+  const transcriber = { transcribe: async () => ({ text: "안녕", model: "stt-async-v6" }) };
   const ok = fakeGateway({
     "POST /gemini/v1beta/models/gemini-3.8-flash:generateContent": () =>
       geminiJson({ destination: "assistant", answer: "안녕하세요!", deviceCommand: null }),

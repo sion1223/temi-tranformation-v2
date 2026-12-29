@@ -22,9 +22,7 @@ internal fun migrateLegacyBasketBaseUrl(value: String): String =
     }
 
 /**
- * How the on-screen voice button works. Saying "테미야" also starts a voice turn in every mode
- * (the app overhears for it itself, since temi's own wake word never reaches the app); a stored
- * "TEMI_WAKE_WORD" now reads as [TAP_TO_TALK].
+ * The on-screen button mode is independent of wake word detection.
  */
 enum class VoiceActivationMode {
     TAP_TO_TALK,
@@ -41,6 +39,7 @@ data class FeatureSettings(
     val aiAssistantEnabled: Boolean = true,
     val speechOutputEnabled: Boolean = true,
     val voiceInputEnabled: Boolean = true,
+    val wakeWordEnabled: Boolean = true,
     val voiceActivationMode: VoiceActivationMode = VoiceActivationMode.TAP_TO_TALK,
     val keepScreenOnEnabled: Boolean = true,
     val immersiveModeEnabled: Boolean = true,
@@ -48,8 +47,8 @@ data class FeatureSettings(
     val deliveryControlsEnabled: Boolean = true,
     /** Patrol the mapped area after a minute with nobody using temi: 0.7 m/s, 0.2 m/s near obstacles. */
     val autoRoamEnabled: Boolean = true,
-    /** Follow (temi beWithMe) whoever steps up in front of an idle temi. */
-    val followPersonEnabled: Boolean = true,
+    /** Follow (temi beWithMe) whoever steps up in front of an idle temi. Off unless switched on. */
+    val followPersonEnabled: Boolean = false,
     val headAngleHoldEnabled: Boolean = false,
     val headAngleDegrees: Int = 0,
     // Null leaves the robot's existing tracking preference alone until the user chooses.
@@ -69,6 +68,8 @@ data class FeatureSettings(
      */
     val frontSonarOnScreen: Boolean = false,
 ) {
+    val canListenForWakeWord: Boolean get() = voiceInputEnabled && wakeWordEnabled
+
     fun toBasketClientConfig() = BasketClientConfig(
         enabled = basketIntegrationEnabled,
         baseUrl = basketBaseUrl.trim().trimEnd('/'),
@@ -89,6 +90,7 @@ class FeatureSettingsStore(context: Context) {
             putBoolean(KEY_AI_ASSISTANT, settings.aiAssistantEnabled)
             putBoolean(KEY_SPEECH_OUTPUT, settings.speechOutputEnabled)
             putBoolean(KEY_VOICE_INPUT, settings.voiceInputEnabled)
+            putBoolean(KEY_WAKE_WORD, settings.wakeWordEnabled)
             putString(KEY_VOICE_MODE, settings.voiceActivationMode.name)
             putBoolean(KEY_KEEP_SCREEN_ON, settings.keepScreenOnEnabled)
             putBoolean(KEY_IMMERSIVE, settings.immersiveModeEnabled)
@@ -128,6 +130,7 @@ class FeatureSettingsStore(context: Context) {
             aiAssistantEnabled = preferences.getBoolean(KEY_AI_ASSISTANT, true),
             speechOutputEnabled = preferences.getBoolean(KEY_SPEECH_OUTPUT, true),
             voiceInputEnabled = preferences.getBoolean(KEY_VOICE_INPUT, true),
+            wakeWordEnabled = preferences.getBoolean(KEY_WAKE_WORD, true),
             voiceActivationMode = VoiceActivationMode.fromStoredValue(
                 preferences.getString(KEY_VOICE_MODE, null),
             ),
@@ -136,7 +139,7 @@ class FeatureSettingsStore(context: Context) {
             blockBackEnabled = preferences.getBoolean(KEY_BLOCK_BACK, true),
             deliveryControlsEnabled = preferences.getBoolean(KEY_DELIVERY_CONTROLS, true),
             autoRoamEnabled = preferences.getBoolean(KEY_AUTO_ROAM, true),
-            followPersonEnabled = preferences.getBoolean(KEY_FOLLOW_PERSON, true),
+            followPersonEnabled = preferences.getBoolean(KEY_FOLLOW_PERSON, false),
             headAngleHoldEnabled = preferences.getBoolean(KEY_HEAD_ANGLE_HOLD, false),
             headAngleDegrees = preferences.getInt(KEY_HEAD_ANGLE_DEGREES, 0),
             personTrackingEnabled = if (preferences.contains(KEY_PERSON_TRACKING)) {
@@ -156,13 +159,15 @@ class FeatureSettingsStore(context: Context) {
         const val KEY_AI_ASSISTANT = "ai_assistant_enabled"
         const val KEY_SPEECH_OUTPUT = "speech_output_enabled"
         const val KEY_VOICE_INPUT = "voice_input_enabled"
+        const val KEY_WAKE_WORD = "wake_word_enabled"
         const val KEY_VOICE_MODE = "voice_activation_mode"
         const val KEY_KEEP_SCREEN_ON = "keep_screen_on_enabled"
         const val KEY_IMMERSIVE = "immersive_mode_enabled"
         const val KEY_BLOCK_BACK = "block_back_enabled"
         const val KEY_DELIVERY_CONTROLS = "delivery_controls_enabled"
         const val KEY_AUTO_ROAM = "auto_roam_enabled"
-        const val KEY_FOLLOW_PERSON = "follow_person_enabled"
+        // v2: a new key so temis that saved "on" start with following off.
+        const val KEY_FOLLOW_PERSON = "follow_person_enabled_v2"
         const val KEY_HEAD_ANGLE_HOLD ="head_angle_hold_enabled"
         const val KEY_HEAD_ANGLE_DEGREES = "head_angle_degrees"
         const val KEY_PERSON_TRACKING = "person_tracking_enabled"

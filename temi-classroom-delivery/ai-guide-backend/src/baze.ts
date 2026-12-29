@@ -6,7 +6,7 @@ import { VoiceRoutingError, type DeviceCommand, type VoiceRoute, type VoiceRoute
 
 /** BAZE(factchat) API Gateway: Soniox STT + Gemini native passthrough + Gemini TTS behind one key. */
 export const BAZE_DEFAULT_BASE_URL = "https://factchat.mindlogic-kr-api.com/v1/gateway";
-export const SONIOX_STT_MODEL = "stt-async-v5";
+export const SONIOX_STT_MODEL = "stt-async-v6";
 export const BAZE_GEMINI_TTS_MODEL = "gemini-3.1-flash-tts-preview";
 const TTS_SAMPLE_RATE = 24_000;
 

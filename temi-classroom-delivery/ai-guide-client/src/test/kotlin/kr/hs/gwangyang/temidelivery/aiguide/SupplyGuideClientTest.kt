@@ -11,6 +11,22 @@ import java.net.InetSocketAddress
 
 class SupplyGuideClientTest {
     @Test
+    fun `Gemini robot command route carries the structured command`() {
+        fun parse(json: String) = BazeVoiceRoutingGateway.parseGeminiRoute(json, "교무실로 데려다줄래", 1000, "m")
+
+        val goTo = parse("""{"destination":"robot_command","answer":"","deviceCommand":null,
+            "robotCommand":{"action":"go_to","location":"교무실"}}""")
+        val stop = parse("""{"destination":"robot_command","answer":"","deviceCommand":null,
+            "robotCommand":{"action":"stop","location":null}}""")
+        val answer = parse("""{"destination":"assistant","answer":"안녕하세요","deviceCommand":null,
+            "robotCommand":{"action":"stop","location":null}}""")
+
+        assertEquals(AiRobotCommand(RobotCommandAction.GO_TO, "교무실"), goTo.robotCommand)
+        assertEquals(AiRobotCommand(RobotCommandAction.STOP), stop.robotCommand)
+        assertEquals(null, answer.robotCommand)
+    }
+
+    @Test
     fun `bundled school guide parses and keeps visit purposes`() {
         val raw = java.io.File("../app/src/main/assets/school_guide.json").readText(Charsets.UTF_8)
         val compact = JSONObject(SupplyGuideClientFactory.parseSchoolGuide(raw))
@@ -23,11 +39,27 @@ class SupplyGuideClientTest {
     @Test
     fun `voice routing sends the school guide and today's date to Gemini`() = runBlocking {
         val bodies = mutableListOf<String>()
+        val requests = mutableListOf<String>()
+        var heard = "행정실은 어디서 뭐 해요"
+        var decision = ""
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+            createContext("/audio/transcriptions/") { exchange ->
+                requests += exchange.requestMethod + " " + exchange.requestURI.rawPath
+                val response = when (requests.size) {
+                    1 -> {
+                        bodies += exchange.requestBody.use { it.readBytes().toString(Charsets.UTF_8) }
+                        """{"operation_id":"job/1"}"""
+                    }
+                    2 -> """{"status":"processing"}"""
+                    else -> """{"status":"completed","text":"$heard"}"""
+                }.toByteArray()
+                exchange.sendResponseHeaders(200, response.size.toLong())
+                exchange.responseBody.use { it.write(response) }
+            }
             createContext("/gemini/v1beta/models/") { exchange ->
                 bodies += exchange.requestBody.use { it.readBytes().toString(Charsets.UTF_8) }
-                val text = if (bodies.size == 1) "행정실은 어디서 뭐 해요" else
-                    """{"destination":"assistant","deviceCommand":null,"answer":"행정실은 방문객 접수를 해요."}"""
+                val text =
+                    """{$decision"destination":"assistant","deviceCommand":null,"answer":"행정실은 방문객 접수를 해요."}"""
                 val bytes = JSONObject().put("candidates", org.json.JSONArray().put(JSONObject().put("content",
                     JSONObject().put("parts", org.json.JSONArray().put(JSONObject().put("text", text))))))
                     .toString().toByteArray(Charsets.UTF_8)
@@ -46,6 +78,11 @@ class SupplyGuideClientTest {
 
             assertEquals(VoiceRouteDestination.ASSISTANT, route.destination)
             assertEquals("행정실은 방문객 접수를 해요.", route.answer)
+            assertEquals(listOf("POST /audio/transcriptions/", "GET /audio/transcriptions/job%2F1/",
+                "GET /audio/transcriptions/job%2F1/"), requests)
+            assertTrue(bodies.first().contains("name=\"model\"\r\n\r\nstt-async-v6\r\n"))
+            assertTrue(bodies.first().contains("Content-Type: audio/wav"))
+            assertTrue(bodies[1].contains("행정실은 어디서 뭐 해요"))
             val routing = JSONObject(bodies[1])
             val system = routing.getJSONObject("systemInstruction").getJSONArray("parts")
                 .getJSONObject(0).getString("text")
@@ -54,6 +91,22 @@ class SupplyGuideClientTest {
             val user = JSONObject(routing.getJSONArray("contents").getJSONObject(0)
                 .getJSONArray("parts").getJSONObject(0).getString("text"))
             assertEquals("2026-11-13", user.getString("today"))
+            suspend fun ambient(clip: String): Result<VoiceRoute> {
+                requests.clear()
+                heard = clip
+                return gateway.routeWavIfCalled(ByteArray(3244))
+            }
+            for (clip in listOf("테미야!", "홈베이스로 가", "태민이야, 움직여")) {
+                assertTrue(ambient(clip).exceptionOrNull() is NotCalledException)
+            }
+            val quote = "테미야 행정실 어디야 이렇게 물어봐"
+            assertTrue(ambient(quote).exceptionOrNull() is NotCalledException)
+            assertTrue(bodies.last().contains(quote))
+            assertTrue(bodies.last().contains("addressedToTemi"))
+            decision = """"addressedToTemi":false,"""
+            assertTrue(ambient(quote).exceptionOrNull() is NotCalledException)
+            decision = """"addressedToTemi":true,"""
+            assertTrue(ambient("테미야 행정실 어디야").isSuccess)
         } finally {
             server.stop(0)
         }

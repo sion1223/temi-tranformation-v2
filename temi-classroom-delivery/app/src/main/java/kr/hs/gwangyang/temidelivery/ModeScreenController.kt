@@ -120,6 +120,15 @@ class ModeScreenController(
         render()
     }
 
+    /** For laptop control (PcAppCommands): the mode the big screen shows right now. */
+    val currentMode: RobotMode get() = mode
+    val adminOpen: Boolean get() = adminRequested
+
+    /** Same as pressing the big Stop/Resume button on the mode screen. */
+    fun pressStop() = onStopPressed()
+
+    fun openAdminScreen() = openAdmin()
+
     fun showModeScreen() {
         adminRequested = false
         updateVisibility()
@@ -191,6 +200,11 @@ class ModeScreenController(
 
             btnModeDeliver.alpha = if (canStartDelivery()) 1f else 0.4f
 
+            btnModeVoice.isVisible = state.featureSettings.voiceInputEnabled
+            val wakeWord = state.featureSettings.canListenForWakeWord
+            tvVoiceHintTitle.setText(if (wakeWord) R.string.mode_voice_hint_title else R.string.mode_voice_button_title)
+            tvVoiceHintBody.setText(if (wakeWord) R.string.mode_voice_hint_body else R.string.mode_voice_button_body)
+
             val roamOn = state.featureSettings.autoRoamEnabled
             btnModeRoamToggle.setText(if (roamOn) R.string.mode_action_roam_off else R.string.mode_action_roam_on)
 
@@ -233,7 +247,8 @@ class ModeScreenController(
             if (seconds != null) {
                 ModeContent(roam.message, "순찰 시작까지", "${seconds}초", percentOf(IDLE_SECONDS - seconds, IDLE_SECONDS))
             } else {
-                ModeContent(roam.message, "화면을 누르거나 “테미야”라고 불러 주세요", "", 0)
+                val hint = if (state.featureSettings.canListenForWakeWord) R.string.mode_idle_call else R.string.mode_idle_touch
+                ModeContent(roam.message, activity.getString(hint), "", 0)
             }
         }
 

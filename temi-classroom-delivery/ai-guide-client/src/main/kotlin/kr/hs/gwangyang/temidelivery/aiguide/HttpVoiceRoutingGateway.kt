@@ -88,6 +88,9 @@ class HttpVoiceRoutingGateway(
             durationMs = durationMs,
             warning = data.optNullableString("warning"),
             deviceCommand = deviceCommand,
+            // Older servers send no robotCommand; the app then falls back to its phrase parser.
+            robotCommand = if (destination == VoiceRouteDestination.ROBOT_COMMAND && data.has("robotCommand") &&
+                !data.isNull("robotCommand")) AiRobotCommand.parse(data.getJSONObject("robotCommand")) else null,
             answer = data.optNullableString("answer").also {
                 if (destination == VoiceRouteDestination.ASSISTANT) require(!it.isNullOrBlank() && it.length <= 1200) { "Gemini 답변이 비어 있거나 너무 깁니다." }
             },

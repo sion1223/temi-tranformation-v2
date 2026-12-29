@@ -24,13 +24,18 @@ object SupplyGuideClientFactory {
             )
         }
 
+        val schoolGuideRaw = runCatching { context.readUtf8Asset(schoolGuideAssetName) }.getOrNull()
+        val contactDirectory = schoolGuideRaw
+            ?.let { runCatching { SchoolContactDirectory.parse(it) }.getOrNull() }
+            ?: SchoolContactDirectory.EMPTY
         val localSupplyGateway = BundledSupplyGuideGateway(bundledData.items)
-        val localSchoolGateway = BundledSchoolAnswerGateway(bundledData.teachers)
+        val localSchoolGateway = BundledSchoolAnswerGateway(bundledData.teachers, contactDirectory)
 
         // Robot-direct BAZE takes priority: no PC server has to be running.
         if (bazeApiKey.isNotBlank()) {
             val baze = BazeDirectClient(bazeApiKey)
             return SupplyGuideClientBundle(
+                contactDirectory = contactDirectory,
                 gateway = ResilientSupplyGuideGateway(
                     remote = BazeSupplyGuideGateway(baze, bundledData.items),
                     local = localSupplyGateway,
@@ -43,7 +48,7 @@ object SupplyGuideClientFactory {
                 ),
                 speechSynthesisGateway = BazeSpeechSynthesisGateway(baze),
                 voiceRoutingEnabled = true,
-                voiceRoutingStatusMessage = "Gemini 받아쓰기 · 답변·음성 사용 가능 (PC 불필요)",
+                voiceRoutingStatusMessage = "Soniox v6 음성 인식 · Gemini 답변·음성 사용 가능 (PC 불필요)",
                 enabled = true,
                 statusMessage = "로봇 직접 연결 · Gemini (PC 서버 불필요)",
             )
@@ -62,6 +67,7 @@ object SupplyGuideClientFactory {
         return runCatching {
             val availability = RemoteAvailabilityGate()
             SupplyGuideClientBundle(
+                contactDirectory = contactDirectory,
                 gateway = ResilientSupplyGuideGateway(
                     remote = HttpSupplyGuideGateway(
                         config = config,
@@ -145,6 +151,8 @@ object SupplyGuideClientFactory {
         schoolGateway: SchoolAnswerGateway,
         statusMessage: String,
     ) = SupplyGuideClientBundle(
+        contactDirectory = (schoolGateway as? BundledSchoolAnswerGateway)?.contactDirectory
+            ?: SchoolContactDirectory.EMPTY,
         gateway = supplyGateway,
         schoolAnswerGateway = schoolGateway,
         voiceRoutingGateway = DisabledVoiceRoutingGateway(VOICE_ROUTER_DISABLED_MESSAGE),

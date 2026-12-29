@@ -13,6 +13,7 @@ class FeatureSettingsTest {
         assertTrue(settings.aiAssistantEnabled)
         assertTrue(settings.speechOutputEnabled)
         assertTrue(settings.voiceInputEnabled)
+        assertTrue(settings.canListenForWakeWord)
         assertTrue(settings.keepScreenOnEnabled)
         assertTrue(settings.immersiveModeEnabled)
         assertTrue(settings.blockBackEnabled)
@@ -21,8 +22,20 @@ class FeatureSettingsTest {
         assertEquals("http://192.168.105.177", settings.basketBaseUrl)
         assertEquals("basket-01", settings.basketDeviceId)
         assertEquals(VoiceActivationMode.TAP_TO_TALK, settings.voiceActivationMode)
-        assertTrue(settings.followPersonEnabled)
+        assertFalse(settings.followPersonEnabled)
         assertEquals(20_000L, MAX_VOICE_RECORDING_MILLIS)
+    }
+
+    @Test
+    fun `wake word can be disabled independently of the voice button`() {
+        for (mode in VoiceActivationMode.entries) {
+            val manual = FeatureSettings(voiceActivationMode = mode, wakeWordEnabled = false)
+            assertTrue(manual.voiceInputEnabled)
+            assertFalse(manual.canListenForWakeWord)
+            val handsFree = manual.copy(wakeWordEnabled = true)
+            assertTrue(handsFree.canListenForWakeWord)
+            assertFalse(handsFree.copy(voiceInputEnabled = false).canListenForWakeWord)
+        }
     }
 
     @Test

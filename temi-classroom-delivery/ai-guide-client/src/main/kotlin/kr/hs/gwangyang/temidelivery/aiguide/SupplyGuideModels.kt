@@ -32,6 +32,8 @@ data class SchoolAnswer(
     val model: String?,
     val warning: String?,
     val matches: List<TeacherMatch>,
+    /** Department phone lines from school_guide.json, shown under the answer. */
+    val contacts: List<SchoolContact> = emptyList(),
 )
 
 enum class VoiceRouteDestination {
@@ -50,11 +52,39 @@ data class VoiceRoute(
     val warning: String?,
     val answer: String? = null,
     val deviceCommand: DeviceCommand? = null,
+    /** The movement the AI chose for a robot_command route; the app runs it as given. */
+    val robotCommand: AiRobotCommand? = null,
     /** Wall time of the speech-to-text call, for the on-robot voice log. */
     val transcribeMs: Long? = null,
     /** Wall time of the routing/answer call, for the on-robot voice log. */
     val routeMs: Long? = null,
 )
+
+enum class RobotCommandAction { STOP, FOLLOW_ME, GO_HOME, GO_TO }
+
+/** A body movement chosen by the AI router. [location] is the spoken place name, only for GO_TO. */
+data class AiRobotCommand(val action: RobotCommandAction, val location: String? = null) {
+    init {
+        require(if (action == RobotCommandAction.GO_TO) !location.isNullOrBlank() else location == null) {
+            "장소 이동 명령에만 장소 이름이 있어야 합니다."
+        }
+    }
+
+    internal companion object {
+        /** Parses the JSON robotCommand object both the direct and server routers return. */
+        fun parse(command: org.json.JSONObject): AiRobotCommand {
+            val action = when (command.getString("action")) {
+                "stop" -> RobotCommandAction.STOP
+                "follow_me" -> RobotCommandAction.FOLLOW_ME
+                "go_home" -> RobotCommandAction.GO_HOME
+                "go_to" -> RobotCommandAction.GO_TO
+                else -> error("허용되지 않은 로봇 명령입니다.")
+            }
+            val location = if (command.isNull("location")) null else command.optString("location").trim().ifBlank { null }
+            return AiRobotCommand(action, if (action == RobotCommandAction.GO_TO) location else null)
+        }
+    }
+}
 
 enum class DeviceCommandAction { VOLUME_UP, VOLUME_DOWN, VOLUME_SET }
 
@@ -84,38 +114,23 @@ interface SchoolAnswerGateway {
 interface VoiceRoutingGateway {
     suspend fun routeWav(wavBytes: ByteArray): Result<VoiceRoute>
 
-    /**
-     * For audio overheard without a button press: routes it only when it opens with the call word.
-     * Fails with [NotCalledException] for other speech and [CalledWithoutCommandException] when
-     * the call word is all that was said. [onCalled] runs (on a background thread) as soon as the
-     * call word is heard with a command, before the slower answer is worked out.
-     */
-    suspend fun routeWavIfCalled(wavBytes: ByteArray, onCalled: () -> Unit = {}): Result<VoiceRoute> =
+    /** Reject overheard speech with [NotCalledException] unless it is addressed to this robot. */
+    suspend fun routeWavIfCalled(wavBytes: ByteArray): Result<VoiceRoute> =
         Result.failure(UnsupportedOperationException("이 연결은 호출어 감지를 지원하지 않습니다."))
 }
 
 /** Overheard speech that was not addressed to temi; [transcript] is kept for tuning the matcher. */
-class NotCalledException(val transcript: String) : Exception("호출어가 없는 발화입니다.")
+class NotCalledException(val transcript: String) : Exception("테미에게 직접 한 요청이 아닙니다.")
 
-/** Someone said only the call word, so the app should start listening for the command. */
-class CalledWithoutCommandException(val transcript: String) : Exception("호출어만 들었습니다.")
-
-/**
- * temi's own wake word engine never opens the microphone on this robot, so the call word is found
- * in the transcript instead. Only the start of the utterance counts, so talking *about* temi does
- * not trigger it; the vowel/ending variants cover how speech-to-text spells "테미야".
- */
+/** Accept the Korean vocative and its common STT spelling only at the start of speech. */
 object CallWord {
-    // "테미는…" (talking about temi) must not match, hence no Hangul right after the call word.
-    private val pattern = Regex(
-        "^[\\s\"“‘']*(?:(?:헤이|하이|hey|hi|야|저기)[\\s,]*)?(?:[테태][미민](?:이야|야|아|여)?|temi|테이미야?)(?![가-힣A-Za-z])",
-        RegexOption.IGNORE_CASE,
-    )
+    private val pattern = Regex("""^[\s"“‘']*[테태]미야(?=$|[\s,，.!?…:])""")
 
-    /** The command after the call word, or null when the utterance does not start with it. */
+    /** A bare wake word must never arm the next recording. */
     fun commandAfter(transcript: String): String? {
         val match = pattern.find(transcript) ?: return null
-        return transcript.substring(match.range.last + 1).trim(' ', ',', '.', '!', '?', '~', '"', '”', '’', '\'')
+        val command = transcript.substring(match.range.last + 1).trim { !it.isLetterOrDigit() }
+        return command.takeIf { it.isNotEmpty() && !pattern.matches(it) }
     }
 }
 
@@ -134,4 +149,6 @@ data class SupplyGuideClientBundle(
     val enabled: Boolean,
     val statusMessage: String,
     val speechSynthesisGateway: SpeechSynthesisGateway? = null,
+    /** Works offline; used to show phone numbers whatever answered the question. */
+    val contactDirectory: SchoolContactDirectory = SchoolContactDirectory.EMPTY,
 )

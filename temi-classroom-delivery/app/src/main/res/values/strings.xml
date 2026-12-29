@@ -22,6 +22,7 @@
     <string name="setting_ai_assistant">AI 담당자·물품 안내</string>
     <string name="setting_speech_output">답변을 temi 음성으로 읽기</string>
     <string name="setting_voice_input">음성 명령·질문 입력</string>
+    <string name="setting_wake_word">“테미야”와 명령을 한 번에 말하기</string>
     <string name="setting_keep_screen_on">화면 계속 켜기</string>
     <string name="setting_immersive">전체 화면·내비게이션 숨김</string>
     <string name="setting_block_back">뒤로가기 차단</string>
@@ -55,7 +56,7 @@
 
 오류: %1$s</string>
     <string name="school_assistant_title">학교 담당자 찾기</string>
-    <string name="school_assistant_description">업무나 과목을 입력하면 로봇에 저장된 공개 교직원 명단을 먼저 검색합니다. PC 서버는 선택 사항입니다.</string>
+    <string name="school_assistant_description">부서 이름, 업무, 과목, 학년·반을 입력하면 학교 홈페이지 교직원소개 기준 전화번호를 보여 줍니다. 인터넷이 없어도 작동합니다.</string>
     <string name="school_question_hint">예: 진로 상담은 어떤 선생님을 찾아야 하나요?</string>
     <string name="find_teacher">담당자 찾기 · 듣기</string>
     <string name="voice_question_start">음성 명령·질문 시작</string>

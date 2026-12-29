@@ -154,19 +154,33 @@ internal class BundledSupplyGuideGateway(
 
 internal class BundledSchoolAnswerGateway(
     private val teachers: List<BundledTeacherProfile>,
+    private val contacts: SchoolContactDirectory = SchoolContactDirectory.EMPTY,
 ) : SchoolAnswerGateway {
+    val contactDirectory: SchoolContactDirectory get() = contacts
+
     override suspend fun answer(question: String): Result<SchoolAnswer> = runCatching {
         val normalizedQuestion = question.trim()
         require(normalizedQuestion.isNotEmpty()) { "학교 안내 질문을 입력해 주세요." }
         require(normalizedQuestion.length <= 300) { "학교 안내 질문은 300자 이하여야 합니다." }
 
         val matchedTeachers = search(normalizedQuestion)
-        if (matchedTeachers.isEmpty()) {
+        val matchedContacts = if (matchedTeachers.isEmpty()) contacts.find(normalizedQuestion) else emptyList()
+        if (matchedContacts.isNotEmpty()) {
             SchoolAnswer(
-                answer = "로봇에 저장된 공개 교직원 명단에서 질문과 관련된 담당자를 찾지 못했습니다. 선생님께 확인해 주세요.",
+                answer = buildContactAnswer(matchedContacts),
                 source = SupplyGuideSource.LOCAL_DEVICE,
                 model = null,
-                warning = "등록된 공개 교직원 정보와 일치하는 담당자가 없습니다.",
+                warning = null,
+                matches = emptyList(),
+                contacts = matchedContacts,
+            )
+        } else if (matchedTeachers.isEmpty()) {
+            SchoolAnswer(
+                answer = "로봇에 저장된 학교 자료에서 질문과 관련된 담당자를 찾지 못했습니다. " +
+                    "교무실 061-762-3338로 문의해 주세요.",
+                source = SupplyGuideSource.LOCAL_DEVICE,
+                model = null,
+                warning = "부서 이름이나 업무(예: 수리과학부, 생활지도, 2학년 3반 담임)로 다시 물어봐 주세요.",
                 matches = emptyList(),
             )
         } else {
@@ -232,6 +246,17 @@ internal class BundledSchoolAnswerGateway(
                 "${responsibilities}을(를) 담당하고, ${teacher.location}에 있습니다."
         }
         return "$facts 로봇에 등록된 정보만 안내했으며, 구체적인 담당 여부는 선생님께 확인해 주세요."
+    }
+
+    private fun buildContactAnswer(matches: List<SchoolContact>): String {
+        val first = matches.first()
+        val departments = matches.map(SchoolContact::department).distinct()
+        return if (departments.size == 1) {
+            "${first.department} ${first.label} 번호는 ${first.phone}입니다." +
+                if (matches.size > 1) " 화면에 ${first.department} 연락처 ${matches.size}개를 모두 표시했습니다." else ""
+        } else {
+            "관련 연락처 ${matches.size}개를 화면에 표시했습니다. 먼저 ${first.department} ${first.phone}로 전화해 보세요."
+        }
     }
 
     private fun BundledTeacherProfile.toPublicMatch() = TeacherMatch(

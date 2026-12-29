@@ -28,12 +28,32 @@ data class RangeReading(
     val receivedAtMillis: Long,
 )
 
-enum class RangeBlock(val spoken: String, val reason: String) {
-    FRONT("앞에 장애물이 있어 잠시 멈출게요.", "초음파 센서가 앞쪽 장애물을 감지했습니다"),
-    LEFT("왼쪽이 너무 가까워 잠시 멈출게요.", "초음파 센서가 왼쪽에 너무 가까운 물체를 감지했습니다"),
-    RIGHT("오른쪽이 너무 가까워 잠시 멈출게요.", "초음파 센서가 오른쪽에 너무 가까운 물체를 감지했습니다"),
-    SENSOR_LOST("초음파 센서 값을 받지 못해 잠시 멈출게요.", "초음파 센서 값을 받지 못했습니다"),
-    FRONT_AIMING("화면 각도를 맞춘 뒤 출발할게요.", "앞 초음파 센서가 달린 화면이 0°에 있지 않습니다"),
+enum class RangeBlock(val spoken: String, val reason: String, val followSpoken: String) {
+    FRONT(
+        "앞에 장애물이 있어 잠시 멈출게요.",
+        "초음파 센서가 앞쪽 장애물을 감지했습니다",
+        "앞이 너무 가까워 따라가기를 멈출게요.",
+    ),
+    LEFT(
+        "왼쪽이 너무 가까워 잠시 멈출게요.",
+        "초음파 센서가 왼쪽에 너무 가까운 물체를 감지했습니다",
+        "왼쪽이 너무 가까워 따라가기를 멈출게요.",
+    ),
+    RIGHT(
+        "오른쪽이 너무 가까워 잠시 멈출게요.",
+        "초음파 센서가 오른쪽에 너무 가까운 물체를 감지했습니다",
+        "오른쪽이 너무 가까워 따라가기를 멈출게요.",
+    ),
+    SENSOR_LOST(
+        "초음파 센서 값을 받지 못해 잠시 멈출게요.",
+        "초음파 센서 값을 받지 못했습니다",
+        "초음파 센서 값을 받지 못해 따라가기를 멈출게요.",
+    ),
+    FRONT_AIMING(
+        "화면 각도를 맞춘 뒤 출발할게요.",
+        "앞 초음파 센서가 달린 화면이 0°에 있지 않습니다",
+        "화면 각도가 맞지 않아 따라가기를 멈출게요.",
+    ),
 }
 
 data class RangeGuardConfig(
@@ -63,6 +83,11 @@ data class RangeGuardConfig(
      * is ignored, so temi can finish its approach; the sides are still checked.
      */
     val arrivalZoneMeters: Float = 0.6f,
+    /**
+     * Front stop distance while following (beWithMe). The person being followed is ahead on
+     * purpose, so this is only the "about to touch" distance, not the speed-dependent goTo one.
+     */
+    val followFrontStopMm: Int = 300,
 )
 
 data class RangeGuardState(
@@ -70,6 +95,8 @@ data class RangeGuardState(
     val reading: RangeReading? = null,
     /** A goTo is in progress (driving or held by the guard). */
     val guarding: Boolean = false,
+    /** temi is following someone (beWithMe) and the sensors are watched. */
+    val followGuarding: Boolean = false,
     val pausedBy: RangeBlock? = null,
     val pausedForMillis: Long = 0,
 )
@@ -88,7 +115,14 @@ const val RANGE_GUARD_ABORT_ID = 9_001
  * for [RangeGuardConfig.giveUpAfterMillis] they get an ABORT with [RANGE_GUARD_ABORT_ID].
  *
  * Fails closed: while enabled, a goTo does not start or continue without fresh readings from all
- * three sensors. Follow mode (beWithMe) is not guarded because the person ahead is the target.
+ * three sensors.
+ *
+ * Follow mode (beWithMe) is guarded too, but differently: the person ahead is the target, so the
+ * front only stops temi at [RangeGuardConfig.followFrontStopMm], and only while the front sensor
+ * is aimed (beWithMe tilts the screen to look at the person). A follow that would start blocked is
+ * refused with an exception; one that gets blocked is ended (wheels stopped, temi then reports
+ * its beWithMe ABORT) rather than resumed, because by the time the way is clear temi may lock on to
+ * someone else.
  */
 class RangeGuardedRobotGateway(
     private val delegate: RobotGateway,
@@ -113,6 +147,7 @@ class RangeGuardedRobotGateway(
         data class Pause(val block: RangeBlock, val stopWheels: Boolean) : Action
         data class Resume(val leg: Leg) : Action
         data class GiveUp(val leg: Leg, val block: RangeBlock) : Action
+        data class EndFollow(val block: RangeBlock) : Action
     }
 
     private val lock = Any()
@@ -126,6 +161,8 @@ class RangeGuardedRobotGateway(
     private var clearSince: Long? = null
     /** When the guard stopped a running goal whose ABORT temi has not reported yet. */
     private var stopIssuedAt: Long? = null
+    /** temi is following someone (beWithMe) under the guard's watch. */
+    private var following = false
 
     /** Called with [lock] held. */
     private fun awaitingStopAbort(): Boolean =
@@ -152,6 +189,7 @@ class RangeGuardedRobotGateway(
         val resume = synchronized(lock) {
             if (enabled == value) return
             enabled = value
+            if (!value) following = false
             val held = leg
             if (!value && pausedSince != null && held != null) {
                 clearPause()
@@ -178,7 +216,7 @@ class RangeGuardedRobotGateway(
     }
 
     /** Whether a goTo is being guarded, so the caller can poll the sensors faster. */
-    val isGuarding: Boolean get() = synchronized(lock) { leg != null && enabled }
+    val isGuarding: Boolean get() = synchronized(lock) { (leg != null || following) && enabled }
 
     internal fun onDelegateEvent(event: NavigationEvent) {
         val forward = synchronized(lock) {
@@ -208,6 +246,7 @@ class RangeGuardedRobotGateway(
         val next = Leg(destination, speed, highAccuracyArrival)
         var stopPreviousGoal = false
         val newPause = synchronized(lock) {
+            following = false
             val continuingHold = pausedSince != null && leg?.destination == destination
             val wasDriving = legIssued
             leg = next
@@ -251,15 +290,28 @@ class RangeGuardedRobotGateway(
     }
 
     override fun stopMovement() {
-        synchronized(lock) { clearLeg() }
+        synchronized(lock) {
+            clearLeg()
+            following = false
+        }
         publish()
         delegate.stopMovement()
     }
 
     override fun followMe(speed: DeliverySpeed) {
-        synchronized(lock) { clearLeg() }
+        val block = synchronized(lock) {
+            clearLeg()
+            following = false
+            if (enabled) followBlockage() else null
+        }
         publish()
+        if (block != null) {
+            runCatching { delegate.speak(block.followSpoken) }
+            throw IllegalStateException("${block.reason}. 따라가기를 시작하지 않았습니다.")
+        }
         delegate.followMe(speed)
+        synchronized(lock) { following = enabled }
+        publish()
     }
 
     override fun speak(text: String) = delegate.speak(text)
@@ -268,8 +320,13 @@ class RangeGuardedRobotGateway(
 
     /** Called with [lock] held. */
     private fun evaluate(): Action? {
-        val current = leg ?: return null
         if (!enabled) return null
+        if (following) {
+            val block = followBlockage() ?: return null
+            following = false
+            return Action.EndFollow(block)
+        }
+        val current = leg ?: return null
         val t = now()
         val since = pausedSince
         if (since == null) {
@@ -321,6 +378,11 @@ class RangeGuardedRobotGateway(
                 }
             }
 
+            is Action.EndFollow -> {
+                runCatching { haltWheels() }
+                runCatching { delegate.speak(action.block.followSpoken) }
+            }
+
             is Action.GiveUp -> {
                 val seconds = config.giveUpAfterMillis / 1_000
                 emitAbort(action.leg, "${action.block.reason}. ${seconds}초 동안 길이 열리지 않아 이동을 중단했습니다.")
@@ -364,6 +426,20 @@ class RangeGuardedRobotGateway(
         return null
     }
 
+    /** Called with [lock] held. Follow rules: front only when aimed, at the touch distance. */
+    private fun followBlockage(): RangeBlock? {
+        val latest = reading ?: return RangeBlock.SENSOR_LOST
+        if (now() - latest.receivedAtMillis > config.maxReadingAgeMillis) return RangeBlock.SENSOR_LOST
+        val front = latest.front.trustedMm() ?: return RangeBlock.SENSOR_LOST
+        val left = latest.left.trustedMm() ?: return RangeBlock.SENSOR_LOST
+        val right = latest.right.trustedMm() ?: return RangeBlock.SENSOR_LOST
+        val aimed = runCatching(frontSensorAimed).getOrDefault(false)
+        if (aimed && front <= config.followFrontStopMm) return RangeBlock.FRONT
+        if (left <= config.sideStopMm) return RangeBlock.LEFT
+        if (right <= config.sideStopMm) return RangeBlock.RIGHT
+        return null
+    }
+
     private fun RangeSample.trustedMm(): Int? {
         val mm = distanceMm ?: return null
         val age = ageMillis ?: return null
@@ -401,6 +477,7 @@ class RangeGuardedRobotGateway(
                 enabled = enabled,
                 reading = reading,
                 guarding = leg != null && enabled,
+                followGuarding = following && enabled,
                 pausedBy = pausedBy,
                 pausedForMillis = pausedSince?.let { now() - it } ?: 0,
             )

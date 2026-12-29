@@ -275,6 +275,107 @@ class RangeGuardedRobotGatewayTest {
         assertEquals(1, robot.goals.size)
     }
 
+    @Test
+    fun `follow starts when the sensors are clear`() {
+        read(front = 600)
+
+        guard.followMe(DeliverySpeed.SLOW)
+
+        assertEquals(1, robot.follows)
+        assertTrue(guard.state.value.followGuarding)
+        assertTrue(guard.isGuarding)
+    }
+
+    @Test
+    fun `follow is refused without sensor data`() {
+        val failure = runCatching { guard.followMe(DeliverySpeed.SLOW) }.exceptionOrNull()
+
+        assertTrue(failure is IllegalStateException)
+        assertEquals(0, robot.follows)
+        assertEquals(listOf(RangeBlock.SENSOR_LOST.followSpoken), robot.spoken)
+    }
+
+    @Test
+    fun `follow ignores the person at a normal distance but stops when about to touch`() {
+        read(front = 2_000)
+        guard.followMe(DeliverySpeed.SLOW)
+
+        read(front = 450)
+        assertEquals(0, halts)
+
+        read(front = 250)
+        assertEquals(1, halts)
+        assertEquals(listOf(RangeBlock.FRONT.followSpoken), robot.spoken)
+        assertFalse(guard.state.value.followGuarding)
+
+        // Ended, not held: a clear way does not restart the follow by itself.
+        advance(5_000)
+        read(front = 2_000)
+        assertEquals(1, robot.follows)
+        assertEquals(1, halts)
+    }
+
+    @Test
+    fun `follow stops when a side gets too close`() {
+        read(front = 2_000)
+        guard.followMe(DeliverySpeed.SLOW)
+
+        read(front = 2_000, left = 100)
+
+        assertEquals(1, halts)
+        assertEquals(listOf(RangeBlock.LEFT.followSpoken), robot.spoken)
+    }
+
+    @Test
+    fun `follow stops when readings stop arriving`() {
+        read(front = 2_000)
+        guard.followMe(DeliverySpeed.SLOW)
+
+        advance(1_200)
+        guard.onReading(null)
+
+        assertEquals(1, halts)
+        assertEquals(listOf(RangeBlock.SENSOR_LOST.followSpoken), robot.spoken)
+    }
+
+    @Test
+    fun `follow skips the front sensor while the screen looks at the person`() {
+        read(front = 2_000)
+        guard.followMe(DeliverySpeed.SLOW)
+
+        screenLevel = false
+        read(front = 100)
+        assertEquals(0, halts)
+
+        read(front = 100, right = 80)
+        assertEquals(1, halts)
+    }
+
+    @Test
+    fun `stop and disabling end follow guarding`() {
+        read(front = 2_000)
+        guard.followMe(DeliverySpeed.SLOW)
+        guard.stopMovement()
+        read(front = 100)
+        assertEquals(0, halts)
+
+        read(front = 2_000)
+        guard.followMe(DeliverySpeed.SLOW)
+        guard.setEnabled(false)
+        read(front = 100)
+        assertEquals(0, halts)
+        assertFalse(guard.state.value.followGuarding)
+    }
+
+    @Test
+    fun `disabled guard follows without sensors`() {
+        guard.setEnabled(false)
+
+        guard.followMe(DeliverySpeed.SLOW)
+
+        assertEquals(1, robot.follows)
+    }
+
     private fun advance(millis: Long) {
         clock += millis
     }
@@ -298,6 +399,7 @@ class RangeGuardedRobotGatewayTest {
         val goals = mutableListOf<Destination>()
         val spoken = mutableListOf<String>()
         var stops = 0
+        var follows = 0
         var pose: RobotPose? = null
 
         fun emit(event: NavigationEvent) {
@@ -316,7 +418,9 @@ class RangeGuardedRobotGatewayTest {
             stops += 1
         }
 
-        override fun followMe(speed: DeliverySpeed) = Unit
+        override fun followMe(speed: DeliverySpeed) {
+            follows += 1
+        }
 
         override fun speak(text: String) {
             spoken += text

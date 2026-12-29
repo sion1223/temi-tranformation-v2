@@ -45,6 +45,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var kioskBackCallback: OnBackPressedCallback
     private lateinit var personDetectionController: PersonDetectionController
     private lateinit var modeController: ModeScreenController
+    private var pcCommandHandler: ((String, android.content.Intent) -> org.json.JSONObject)? = null
     private val autoRoam get() = (application as TemiDeliveryApplication).container.autoRoam
     private val recorder by lazy { Pcm16WavRecorder() }
     /** Always-on listener for "테미야"; temi's own wake word engine never opens the microphone. */
@@ -78,6 +79,8 @@ class MainActivity : AppCompatActivity() {
     private var settingsFormInitialized = false
     private var shownBasketUrl: String? = null
     private var basketPasswordDialog: AlertDialog? = null
+    private var pickupKeypad = false
+    private val keypadVoice = KeypadVoiceGate(SystemClock::elapsedRealtime)
     private var basketPasswordPromptedStopId: String? = null
     private var activityStarted = false
     private var startAfterPermission = false
@@ -230,6 +233,24 @@ class MainActivity : AppCompatActivity() {
         )
         binding.btnShowModeScreen.setOnClickListener { modeController.showModeScreen() }
 
+        val pcCommands = PcAppCommands(
+            viewModel = viewModel,
+            container = container,
+            modeController = modeController,
+            startDelivery = {
+                binding.btnStart.isEnabled.also { enabled -> if (enabled) binding.btnStart.performClick() }
+            },
+            startVoice = { requestMicrophoneStart(resumeAfterPermission = true) },
+            cancelVoice = {
+                if (recorder.isRecording) recorder.cancel()
+                viewModel.cancelPendingVoiceResponse()
+                viewModel.updateVoiceStatus("노트북에서 음성 입력을 취소했습니다.")
+            },
+            refreshSettingsForm = { populateSettingsForm(it) },
+        )
+        pcCommandHandler = pcCommands::handle
+        container.pcCommandHandler = pcCommandHandler
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.uiState.collect(::render) }
@@ -287,6 +308,12 @@ class MainActivity : AppCompatActivity() {
         super.onStop()
     }
 
+    override fun onDestroy() {
+        val container = (application as TemiDeliveryApplication).container
+        if (container.pcCommandHandler === pcCommandHandler) container.pcCommandHandler = null
+        super.onDestroy()
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) applyScreenPolicy(currentSettings)
@@ -332,6 +359,7 @@ class MainActivity : AppCompatActivity() {
         switchAiAssistant.isChecked = settings.aiAssistantEnabled
         switchSpeechOutput.isChecked = settings.speechOutputEnabled
         switchVoiceInput.isChecked = settings.voiceInputEnabled
+        switchWakeWord.isChecked = settings.wakeWordEnabled
         switchKeepScreenOn.isChecked = settings.keepScreenOnEnabled
         switchImmersive.isChecked = settings.immersiveModeEnabled
         switchBlockBack.isChecked = settings.blockBackEnabled
@@ -357,6 +385,7 @@ class MainActivity : AppCompatActivity() {
             aiAssistantEnabled = binding.switchAiAssistant.isChecked,
             speechOutputEnabled = binding.switchSpeechOutput.isChecked,
             voiceInputEnabled = binding.switchVoiceInput.isChecked,
+            wakeWordEnabled = binding.switchWakeWord.isChecked,
             voiceActivationMode = mode,
             keepScreenOnEnabled = binding.switchKeepScreenOn.isChecked,
             immersiveModeEnabled = binding.switchImmersive.isChecked,
@@ -436,6 +465,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun requestMicrophoneStart(resumeAfterPermission: Boolean) {
+        if (keypadVoice.blocked) return
         if (!currentSettings.voiceInputEnabled || !voiceRoutingAvailable || recorder.isRecording) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !=
             PackageManager.PERMISSION_GRANTED
@@ -471,13 +501,14 @@ class MainActivity : AppCompatActivity() {
     private fun updateAmbientListening() {
         val container = (application as TemiDeliveryApplication).container
         val speechOutput = container.speechOutput
-        val wanted = activityStarted && currentSettings.voiceInputEnabled && voiceRoutingAvailable &&
+        val wanted = activityStarted && !keypadVoice.blocked && currentSettings.canListenForWakeWord && voiceRoutingAvailable &&
             !recorder.isRecording && !voiceBusy && speechOutput.activity.value.stage == SpeechStage.SILENT &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         if (wanted != lastAmbientWanted) {
             lastAmbientWanted = wanted
             container.voiceLog.record("ambient_state", mapOf(
                 "listening" to wanted, "started" to activityStarted, "voiceInput" to currentSettings.voiceInputEnabled,
+                "wakeWord" to currentSettings.wakeWordEnabled,
                 "routing" to voiceRoutingAvailable, "buttonRecording" to recorder.isRecording, "voiceBusy" to voiceBusy,
                 "speech" to speechOutput.activity.value.stage.name,
             ))
@@ -487,13 +518,10 @@ class MainActivity : AppCompatActivity() {
             return
         }
         if (ambientRecorder.isRecording) return
+        val generation = keypadVoice.generation
         ambientRecorder.start { result ->
-            result.onSuccess { wav ->
-                viewModel.checkAmbientVoice(wav) { calledWithoutCommand ->
-                    // Only the call word was said: give the speaker a normal listening turn.
-                    if (calledWithoutCommand && activityStarted) requestMicrophoneStart(resumeAfterPermission = false)
-                }
-            }
+            if (!keypadVoice.accepts(generation)) return@start
+            result.onSuccess(viewModel::checkAmbientVoice)
             // A microphone error waits for the next clock tick instead of retrying in a tight loop.
             if (result.isSuccess || result.exceptionOrNull() is NoSpeechException) {
                 updateAmbientListening()
@@ -536,11 +564,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startMicrophoneRecording() {
+        if (keypadVoice.blocked) return
         if (ambientRecorder.isRecording) ambientRecorder.cancel()
         viewModel.cancelPendingVoiceResponse()
         val speechOutput = (application as TemiDeliveryApplication).container.speechOutput
         speechOutput.setPaused(true)
+        val generation = keypadVoice.generation
         recorder.start { result ->
+            if (!keypadVoice.accepts(generation)) return@start
             if (!activityStarted) return@start
             speechOutput.setPaused(false)
             result.onSuccess(viewModel::routeVoice)
@@ -551,6 +582,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun stopMicrophoneRecording() {
+        if (keypadVoice.blocked) return
         (application as TemiDeliveryApplication).container.speechOutput.setPaused(false)
         recorder.stop()
             .onSuccess(viewModel::routeVoice)
@@ -570,18 +602,32 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showBasketPasswordDialog(
-        onSubmit: (String) -> Unit = viewModel::requestBasketUnlock,
+        onSubmit: ((String) -> Unit)? = null,
     ) {
-        if (basketPasswordDialog?.isShowing == true) return
+        if (basketPasswordDialog != null) return
+        pickupKeypad = onSubmit == null
+        keypadVoice.open()
+        startAfterPermission = false
+        updateAmbientListening()
+        recorder.cancel()
+        if (activityStarted) (application as TemiDeliveryApplication).container.speechOutput.setPaused(false)
+        viewModel.cancelVoiceForKeypad()
         val keypad = BasketKeypad(this)
         basketPasswordDialog = AlertDialog.Builder(this)
             .setTitle(R.string.basket_password_title)
             .setView(keypad.view)
             .setPositiveButton(R.string.basket_password_open) { _, _ ->
-                onSubmit(keypad.text)
+                (onSubmit ?: viewModel::requestBasketUnlock)(keypad.text)
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .setOnDismissListener { basketPasswordDialog = null }
+            .setOnDismissListener {
+                basketPasswordDialog = null
+                keypadVoice.close()
+                lifecycleScope.launch {
+                    delay(KeypadVoiceGate.COOLDOWN_MS)
+                    updateAmbientListening()
+                }
+            }
             .show()
     }
 
@@ -667,6 +713,8 @@ class MainActivity : AppCompatActivity() {
             ui.voiceInput.warning != null -> "${ui.voiceInput.status}\n주의: ${ui.voiceInput.warning}"
             else -> ui.voiceInput.status
         }
+        tvContactCard.isVisible = ui.featureSettings.voiceInputEnabled && ui.voiceInput.contactCard != null
+        tvContactCard.text = ui.voiceInput.contactCard.orEmpty()
         ui.voiceInput.transcript
             ?.takeIf { !ui.voiceInput.handledAsCommand && it != lastRenderedTranscript }
             ?.let { transcript ->
@@ -752,7 +800,7 @@ class MainActivity : AppCompatActivity() {
         }
         if (phase != DeliveryPhase.WAITING_FOR_PICKUP) {
             basketPasswordPromptedStopId = null
-            basketPasswordDialog?.dismiss()
+            if (pickupKeypad) basketPasswordDialog?.dismiss()
         } else if (passwordPromptStopId != null && passwordPromptStopId != basketPasswordPromptedStopId) {
             basketPasswordPromptedStopId = passwordPromptStopId
             showBasketPasswordDialog()

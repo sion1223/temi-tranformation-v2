@@ -293,6 +293,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvVoiceHintTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mode_voice_hint_title"
@@ -300,6 +301,7 @@
                         android:textSize="27sp" />
 
                     <TextView
+                        android:id="@+id/tvVoiceHintBody"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mode_voice_hint_body"

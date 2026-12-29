@@ -92,6 +92,9 @@ class AppContainer(application: Application) {
     }
     val routeRepository = AssetDeliveryRouteRepository(application)
 
+    /** Set by MainActivity while it exists; PcControlReceiver hands app-level commands to it (main thread). */
+    var pcCommandHandler: ((String, android.content.Intent) -> org.json.JSONObject)? = null
+
     init {
         // Before anything collects robotGateway.navigationEvents, so no temi event is lost.
         rangeGuard.start(applicationScope)
