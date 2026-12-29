@@ -5,3 +5,6 @@ __pycache__/
 *.blend1
 *.exe
 basket/smart_lock_box_r3/validation/avr_build/
+
+# Personal self-evaluation documents (keep local only)
+/26년 R&E 자기평가서*.docx
