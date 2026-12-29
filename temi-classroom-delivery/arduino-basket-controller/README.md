@@ -28,7 +28,7 @@ ESP32의 현재 IP 주소, `DEVICE_ID`, 같은 `DEVICE_TOKEN`을 입력하고 Ar
 새 ESP32를 APK만으로 자동 설정할 수는 없으므로 펌웨어 업로드와 같은 네트워크
 연결은 먼저 완료해야 합니다.
 
-토큰은 NVIDIA NIM API 키와 전혀 다른 장치용 Bearer 토큰입니다. 스케치의
+토큰은 AI API 키와 전혀 다른 장치용 Bearer 토큰입니다. 스케치의
 HTTP 서버는 `Authorization: Bearer <device-token>`이 없거나 다르면 401을
 반환합니다. 이 MVP는 TLS를 포함하지 않으므로 학교 내부 WPA2 네트워크에서만
 시험하고 포트 포워딩하지 않아야 합니다. 운영 전에는 HTTPS/mTLS 또는 인증된
@@ -64,7 +64,13 @@ S·V·G 핀이 줄지어 있는 ESP32 확장 보드(쉴드)라면, 위 표의 D 
 | 초록 (TX) | **S** | 신호. 센서가 거리값을 보내는 선 |
 | 빨강 (VCC) | **V** | 전원 + |
 | 검정 (GND) | **G** | 전원 − (그라운드) |
-| 파랑 (RX) | 연결 안 함 | 끝을 테이프로 감아 둡니다 |
+| 파랑 (RX) | 아래 GPIO의 **S** | 측정 신호. ESP32가 센서로 보내는 선 |
+
+| 센서 | 파랑(RX) 선을 꽂을 핀 |
+|---|---|
+| 앞 | D17 (보드에 따라 TX2) |
+| 왼쪽 | D25 |
+| 오른쪽 | D27 |
 
 확장 보드의 V 줄 전압은 보드의 점퍼(3.3V/5V 선택)나 DC 전원 잭에서 옵니다. 점퍼가
 없거나 DC 잭 전원이 필요한 보드는 USB만 꽂으면 V 줄에 전기가 오지 않아 센서가 꺼진
@@ -73,7 +79,9 @@ S·V·G 핀이 줄지어 있는 ESP32 확장 보드(쉴드)라면, 위 표의 D 
 - VCC는 **ESP32 3.3V**, GND는 공통 GND에 연결합니다. 센서는 3.3~5V에서 동작하고
   평균 8mA 이하라 3.3V로 충분합니다. 5V로 공급하면 TX 출력이 5V일 수 있으니
   그때는 TX 선에 분압 저항(예: 1kΩ/2kΩ)을 넣으세요. ESP32 핀은 5V를 견디지 못합니다.
-- 센서 RX 선은 **연결하지 않습니다**(processed 값 모드, 응답 100~300ms).
+- 센서 RX 선은 위 표의 핀에 연결합니다. 펌웨어가 50ms마다 센서 하나씩 측정 신호(0x55)를
+  보내므로 각 센서는 150ms마다 측정합니다. A02YYUW의 'UART controlled' 버전은 이 신호가
+  없으면 측정하지 않습니다. 스스로 측정하는 'UART auto' 버전은 연결해도 문제없습니다.
 - 선 색은 제품 라벨 기준으로 확인하세요. 핀 순서는 VCC, GND, RX, TX입니다.
 - UART0은 USB 시리얼 모니터(비밀번호 입력)용이라 비워 둡니다. ESP32의 하드웨어
   UART는 3개뿐이라 오른쪽 센서는 소프트웨어 시리얼(라이브러리 매니저의
@@ -108,24 +116,27 @@ temi 앱은 **기능 설정 → 초음파 센서로 장애물 감지**를 켜야
   순찰은 다음 지점으로 넘어감
 - 켜져 있는 동안 센서 값이 1초 넘게 안 오거나 한 센서라도 값이 없으면 출발하지
   않고 멈춥니다(안전 우선). 센서 없이 움직이려면 설정에서 끄세요.
-- 사람에게 다가가는 좌표 이동은 목표 60cm 안에서 앞 센서를 무시하고, 따라가기
-  (beWithMe)에는 적용하지 않습니다.
+- 사람에게 다가가는 좌표 이동은 목표 60cm 안에서 앞 센서를 무시합니다.
+- 따라가기(beWithMe)는 앞 30cm, 좌·우 12cm 이하이면 멈추고 따라가기를 끝냅니다. 앞 센서는
+  정면을 향할 때만 봅니다. 길이 열려도 자동으로 다시 따라가지 않습니다.
 
 ## 잠금 동작과 비밀번호
 
-솔레노이드는 열림 명령 한 번에 `OPEN_MS`(2초) 동안만 통전되고 스스로 다시
+솔레노이드는 배부용 열림 명령(`UNLOCK`) 한 번에 `OPEN_MS`(2초) 동안만 통전되고 스스로 다시
 걸립니다. 통전 종료는 타이머가 강제로 수행하며, 다음 열기까지 `COOLDOWN_MS`
 (10초)를 기다려야 합니다. 상태의 `lock: UNLOCKED`는 "이번 수령을 위해 풀어 준
 상태"라는 뜻이고 `LOCK`/`SAFE_STATE`를 받으면 `LOCKED`로 돌아갑니다.
 
-열 수 있는 경로는 두 가지이며 둘 다 비밀번호가 맞아야 합니다.
+열 수 있는 경로는 세 가지이며 모두 비밀번호가 맞아야 합니다.
 
 - temi 앱: 수령 지점에 도착하면 화면에서 비밀번호를 입력받아 `UNLOCK` 명령의
   `password` 필드로 보냅니다. 앱은 비밀번호를 저장하지 않고 펌웨어가 검증합니다.
+- temi 앱의 수동 열기: 배부와 관계없이 `MANUAL_UNLOCK`으로 엽니다. 수동 잠금을 누르거나
+  60초가 지날 때까지 솔레노이드가 계속 통전됩니다. 문·적재 센서는 확인하지 않습니다.
 - 시리얼 모니터(115200 baud): 비밀번호를 입력해 전송하면 솔레노이드만 한 번
   동작합니다. 벤치 시험용이며 앱의 배부 상태는 바뀌지 않습니다.
 
-5번 연속 틀리면 두 경로 모두 30초 동안 거부합니다.
+5번 연속 틀리면 모든 경로를 30초 동안 거부합니다.
 
 적재 센서(HX711/로드셀)는 현재 인터페이스만 예약돼 있습니다. 스케치의
 `BASKET_TEST_MODE`는 센서가 연결되지 않은 벤치 테스트에서만 사용할 수 있고,
@@ -149,18 +160,21 @@ Authorization: Bearer <device-token>
     "status": {
       "protocolVersion": 1,
       "deviceId": "basket-01",
-      "firmwareVersion": "0.1.0",
+      "firmwareVersion": "0.5.1",
       "sequence": 42,
       "uptimeMs": 1234567,
       "door": "CLOSED",
       "lock": "LOCKED",
       "sensor": "OK",
-      "weightGrams": 1040,
-      "loadState": "OK"
+      "weightGrams": null,
+      "loadState": "UNKNOWN"
     }
   }
 }
 ```
+
+적재 센서가 아직 없어 `weightGrams`는 `null`, `loadState`는 `UNKNOWN`입니다. `BASKET_TEST_MODE=1`이면
+각각 `0`과 `OK`를 보냅니다.
 
 `door`는 `OPEN/CLOSED/UNKNOWN`, `lock`은 `LOCKED/UNLOCKED/UNKNOWN`,
 `sensor`와 `loadState`는 `OK/OVERLOAD/UNBALANCED/SENSOR_FAULT/UNKNOWN` 중
@@ -263,8 +277,10 @@ Content-Type: application/json
 | `UNLOCK` | `missionId`, `stopId`, `expectedQuantity`, `password` | 비밀번호 일치, 동일한 준비 작업, 문 닫힘, 잠김, 센서 정상 |
 | `LOCK` | `missionId`, `stopId` | 문 닫힘, 동일한 준비 작업 |
 | `SAFE_STATE` | `reason` | 문 닫힘 확인 후 준비 작업 해제 및 잠금 |
+| `MANUAL_UNLOCK` | `password` | 비밀번호 일치, 쿨다운 아님. 최대 60초 열림 |
+| `MANUAL_LOCK` | 없음 | 항상 허용. 솔레노이드 통전을 끊음 |
 
-`UNLOCK`의 비밀번호 오류는 `400 password_required`(누락),
+`UNLOCK`과 `MANUAL_UNLOCK`의 비밀번호 오류는 `400 password_required`(누락),
 `403 invalid_password`(불일치), `429 password_locked_out`(연속 실패 제한),
 `503 password_not_configured`(펌웨어 미설정)로, 쿨다운 중이면 `409 cooldown`으로
 응답합니다.
@@ -304,7 +320,8 @@ python .\simulator\basket_simulator.py --port 8788 --device-id basket-01
 
 `basket-client` 설정의 `baseUrl`을 `http://127.0.0.1:8788`로 지정합니다.
 시뮬레이터도 실제 펌웨어처럼 기본 잠금, Bearer 인증, 미리 준비된 작업과
-문 닫힘 조건, 중복 `requestId` 처리를 적용합니다.
+문 닫힘 조건, 중복 `requestId` 처리를 적용합니다. `MANUAL_UNLOCK`과 `MANUAL_LOCK`은
+지원하지 않습니다.
 
 ## 센서 확장 순서
 
@@ -314,5 +331,5 @@ python .\simulator\basket_simulator.py --port 8788 --device-id basket-01
 4. 센서 단선·드리프트·과적·불균형은 모두 `UNKNOWN`/오류로 보고 출발을
    차단합니다.
 
-LLM/NIM은 설명과 학교 데이터 질의응답만 담당하며, 잠금 해제나 temi
-   출발 승인에는 사용하지 않습니다.
+LLM은 잠금 해제에 사용하지 않습니다. 음성 이동 명령은 LLM이 고르지만, temi 앱이 안전
+조건과 저장 위치를 확인한 뒤에만 실행합니다.
